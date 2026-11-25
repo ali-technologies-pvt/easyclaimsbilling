@@ -13,8 +13,8 @@ export type ImageEntry = {
   height: number;
 };
 
-const entry = (alt: string, width = 1200, height = 900): ImageEntry => ({
-  src: null,
+const entry = (alt: string, width = 1200, height = 900, src: string | null = null): ImageEntry => ({
+  src,
   alt,
   width,
   height,
@@ -22,18 +22,53 @@ const entry = (alt: string, width = 1200, height = 900): ImageEntry => ({
 
 export const images = {
   megaMenuFeatured: entry(
-    "A billing specialist reviewing practice reports with a provider",
+    "A provider smiling with a parent and child during a clinic visit",
+    1200,
     800,
-    600,
+    "/images/services/provider-with-family.webp",
   ),
   homeHero: entry(
-    "A friendly billing specialist helping a practice manager at a laptop",
+    "A provider sitting with a patient in a bright consulting room",
+    1067,
     1600,
-    2000,
+    "/images/hero/home-hero.webp",
   ),
-  homeWhy: entry("A provider and billing coordinator discussing a patient schedule", 1400, 1400),
-  homeResults: entry("A practice team reviewing monthly billing results together", 2000, 1000),
-  homeCta: entry("A clinic front desk team smiling at the reception counter", 2000, 1000),
+  homeWhy: entry(
+    "A provider reviewing notes at a tidy desk",
+    1400,
+    1400,
+    "/images/about/provider-notes.webp",
+  ),
+  homeResults: entry(
+    "A clinic team member working at a computer with a colleague",
+    1600,
+    1067,
+    "/images/process/billing-workstation.webp",
+  ),
+  homeCta: entry(
+    "A smiling provider talking with colleagues",
+    1600,
+    1067,
+    "/images/cta/smiling-provider.webp",
+  ),
+  aboutHero: entry(
+    "A provider sharing a relaxed moment with a patient",
+    1600,
+    1067,
+    "/images/about/provider-with-patient.webp",
+  ),
+  aboutTeam: entry(
+    "A clinician chatting with an older patient during a home visit",
+    1067,
+    1600,
+    "/images/team/clinician-home-visit.webp",
+  ),
+  blogDefault: entry(
+    "A calculator and stethoscope on a clean desk",
+    1400,
+    934,
+    "/images/blog/calculator-stethoscope.webp",
+  ),
   testimonialT1: entry("Portrait of a practice manager", 400, 400),
   testimonialT2: entry("Portrait of an orthopedic physician", 400, 400),
   testimonialT3: entry("Portrait of a behavioral health administrator", 400, 400),

@@ -32,11 +32,11 @@ Verification after every phase:
 - [ ] Design review pass (see `PROMPTS.md`)
 
 ## Phase 3: Services
-- [ ] `/src/data/services.ts` with unique content for all 12 services
-- [ ] `/services` listing page
-- [ ] `/services/[slug]` template with every section from `SPEC.md`
-- [ ] Per-page SEO and JSON-LD
-- [ ] All 12 service pages verified
+- [x] `/src/data/services.ts` with unique content for all 12 services
+- [x] `/services` listing page
+- [x] `/services/[slug]` template with every section from `SPEC.md`
+- [x] Per-page SEO and JSON-LD
+- [x] All 12 service pages verified
 
 ## Phase 4: Specialties
 - [x] `/src/data/specialties.ts` with all 55 entries and unique descriptions (done in Phase 2)

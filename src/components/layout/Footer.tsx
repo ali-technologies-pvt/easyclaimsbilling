@@ -60,7 +60,7 @@ export function Footer() {
 
   return (
     <footer>
-      <HideOnPaths paths={["/"]}>
+      <HideOnPaths paths={["/", "/services"]} prefixes={["/services/"]}>
         <FooterCta />
       </HideOnPaths>
 

@@ -43,3 +43,32 @@ export const homeFaqs: Faq[] = [
       "Yes, and it is more common than you might think. We plan the move around your current claims so nothing falls through, and we can start with a free analysis to show what a change could mean for your revenue.",
   },
 ];
+
+/** FAQ for the /services listing page. Wording differs from the homepage and service pages. */
+export const servicesFaqs: Faq[] = [
+  {
+    question: "Do I have to buy every service?",
+    answer:
+      "No. Pick only what your practice needs. Some clients hire us for one task, such as credentialing or A/R cleanup, and add more later once they see how we work.",
+  },
+  {
+    question: "Which service should I start with?",
+    answer:
+      "If you are unsure, begin with the no cost billing analysis. It shows where money is leaking and points to the service that would help most.",
+  },
+  {
+    question: "Can services be combined into one package?",
+    answer:
+      "Yes. Eligibility checks, coding, claims and follow-up fit together naturally, and bundling them means one team knows your whole picture.",
+  },
+  {
+    question: "Do you serve practices of every size?",
+    answer:
+      "We work with solo providers, small groups and larger multi-location practices. The scope and price are shaped around your volume and your goals.",
+  },
+  {
+    question: "Will my staff still be involved?",
+    answer:
+      "A little, and only where it helps. Your team keeps the patient relationship while we handle the billing work. You choose how closely you want to be involved.",
+  },
+];

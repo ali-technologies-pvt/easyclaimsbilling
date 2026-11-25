@@ -2,7 +2,7 @@ import { Quote } from "lucide-react";
 import { Carousel } from "@/components/ui/Carousel";
 import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
+import { Section, type SectionTone } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images, type ImageKey } from "@/data/images";
 import { testimonials, type Testimonial } from "@/data/testimonials";
@@ -31,9 +31,9 @@ function Portrait({ testimonial }: { testimonial: Testimonial }) {
   );
 }
 
-export function TestimonialSlider() {
+export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) {
   return (
-    <Section tone="surface" className="overflow-hidden">
+    <Section tone={tone} className="overflow-hidden">
       <Reveal>
         <SectionHeading
           align="center"
