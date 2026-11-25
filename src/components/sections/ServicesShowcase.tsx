@@ -1,41 +1,40 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { ImageSlot } from "@/components/ui/ImageSlot";
-import { Reveal } from "@/components/ui/Reveal";
+import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
+import { Icon } from "@/components/ui/Icon";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images, type ImageKey } from "@/data/images";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
-/** Photos shown in the preview panel. Services share them in turn. */
-const previews: ImageKey[] = [
-  "svcMonitor",
-  "svcNotes",
-  "svcHands",
-  "homeWhy",
-  "aboutHero",
-  "megaMenuFeatured",
+/** The three services most clients start with get a large photo tile. */
+const featured: { slug: string; image: ImageKey; className: string }[] = [
+  {
+    slug: "revenue-cycle-management",
+    image: "homeCta",
+    className: "min-h-[24rem] lg:col-span-7 lg:row-span-2 lg:min-h-[40rem]",
+  },
+  {
+    slug: "medical-billing-and-coding",
+    image: "svcNotes",
+    className: "min-h-[17rem] lg:col-span-5",
+  },
+  {
+    slug: "no-cost-billing-analysis",
+    image: "homeResults",
+    className: "min-h-[17rem] lg:col-span-5",
+  },
 ];
 
-/** Services that have a more fitting photo than the rotating default. */
-const bySlug: Record<string, ImageKey> = {
-  "dental-billing": "svcHands",
-  "provider-credentialing": "svcNotes",
-  "prior-authorization": "svcNotes",
-  "healthcare-bi": "svcMonitor",
-};
-
 export function ServicesShowcase() {
-  const [active, setActive] = useState(0);
-  const activeKey: ImageKey = bySlug[services[active].slug] ?? previews[active % previews.length];
+  const featuredSlugs = featured.map((f) => f.slug);
+  const rest = services.filter((s) => !featuredSlugs.includes(s.slug));
 
   return (
-    <Section tone="background">
+    <Section tone="background" className="pt-24 md:pt-32">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal>
           <SectionHeading
@@ -50,63 +49,60 @@ export function ServicesShowcase() {
         </Reveal>
       </div>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <ul className="lg:col-span-7">
-          {services.map((service, index) => (
-            <li key={service.slug} className="border-border border-t last:border-b">
+      <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-12" stagger={0.1}>
+        {featured.map(({ slug, image, className }) => {
+          const service = services.find((s) => s.slug === slug);
+          if (!service) return null;
+          return (
+            <RevealItem key={slug} className={cn("relative", className)}>
               <Link
-                href={`/services/${service.slug}`}
-                onMouseEnter={() => setActive(index)}
-                onFocus={() => setActive(index)}
-                className="group/row relative flex items-center justify-between gap-6 overflow-hidden py-5 md:py-6"
+                href={`/services/${slug}`}
+                className="group on-dark rounded-panel absolute inset-0 flex flex-col justify-end overflow-hidden"
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "bg-accent-bright ease-out-soft absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 transition-transform duration-500",
-                    active === index && "scale-x-100",
-                  )}
-                />
-                <span className="ease-out-soft transition-transform duration-300 group-hover/row:translate-x-2 group-focus-visible/row:translate-x-2">
-                  <span className="text-h3 text-primary block font-semibold">{service.title}</span>
-                  <span className="text-text-muted mt-1 block max-w-[46ch]">
-                    {service.shortDescription}
+                <div className="ease-out-soft absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
+                  <FullBleedPhoto image={images[image]} sizes="(min-width: 1024px) 60vw, 100vw" />
+                </div>
+                <span className="bg-primary text-background rounded-card relative m-4 flex items-end justify-between gap-6 p-6 md:m-6 md:max-w-[26rem]">
+                  <span>
+                    <span className="text-h4 block font-semibold">{service.title}</span>
+                    <span className="text-background/90 mt-1.5 block">
+                      {service.shortDescription}
+                    </span>
+                  </span>
+                  <span className="bg-background text-primary ease-out-soft grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    <ArrowUpRight aria-hidden="true" className="size-5" />
                   </span>
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="text-primary ease-out-soft size-6 shrink-0 transition-transform duration-300 group-hover/row:translate-x-1 group-hover/row:-translate-y-1"
-                />
               </Link>
-            </li>
-          ))}
-        </ul>
+            </RevealItem>
+          );
+        })}
+      </RevealGroup>
 
-        <div className="hidden lg:col-span-5 lg:block">
-          <div className="sticky top-28">
-            <div
-              aria-hidden="true"
-              className="rounded-panel bg-tint relative aspect-[4/5] w-full overflow-hidden"
+      <RevealGroup
+        as="ul"
+        className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"
+        stagger={0.04}
+      >
+        {rest.map((service) => (
+          <RevealItem as="li" key={service.slug} className="border-border border-t">
+            <Link
+              href={`/services/${service.slug}`}
+              className="group/row flex items-start gap-4 py-6"
             >
-              {previews.map((key) => (
-                <div
-                  key={key}
-                  className={cn(
-                    "ease-out-soft absolute inset-0 transition-opacity duration-500",
-                    activeKey === key ? "opacity-100" : "opacity-0",
-                  )}
-                >
-                  <ImageSlot
-                    image={images[key]}
-                    sizes="(min-width: 1280px) 480px, 40vw"
-                    className="size-full border-0"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+              <Icon name={service.icon} className="text-accent mt-1 size-6 shrink-0" />
+              <span className="ease-out-soft flex-1 transition-transform duration-300 group-hover/row:translate-x-1">
+                <span className="text-primary block text-lg font-semibold">{service.title}</span>
+                <span className="text-text-muted mt-1 block">{service.shortDescription}</span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="text-primary ease-out-soft mt-1 size-5 shrink-0 transition-transform duration-300 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5"
+              />
+            </Link>
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </Section>
   );
 }

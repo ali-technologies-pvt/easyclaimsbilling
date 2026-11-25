@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { heroStats } from "@/data/home";
@@ -15,82 +15,83 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const reduce = useReducedMotion();
   const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 20 },
+    initial: reduce ? false : { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.7, delay, ease },
   });
 
   return (
-    <section className="on-dark bg-primary text-background relative overflow-hidden">
-      <Container className="grid items-end gap-12 pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-24">
-        <div className="pb-4 lg:col-span-7 lg:pb-20">
-          <MaskedLines
-            delay={0.1}
-            lines={["Get paid faster,", "with fewer denials."]}
-            className="text-[clamp(2.5rem,1.3rem+3.7vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
-          />
-          <motion.p
-            {...fade(0.55)}
-            className="text-background/85 mt-8 max-w-[34rem] text-lg text-pretty md:text-xl"
-          >
-            We take care of your claims, follow-up and payer calls, so you can spend your day with
-            patients instead of paperwork.
-          </motion.p>
-          <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href={site.cta.primary.href} variant="inverse" size="lg" arrow>
-              {site.cta.primary.label}
-            </Button>
-            <Button
-              href={site.cta.secondary.href}
-              variant="ghost"
-              size="lg"
-              className="text-background hover:text-background/80 px-4"
-            >
-              {site.cta.secondary.label}
-            </Button>
-          </motion.div>
+    <>
+      <section className="on-dark bg-primary text-background relative">
+        <div className="grid lg:min-h-[44rem] lg:grid-cols-2">
+          <div className="flex items-center px-5 pt-16 pb-24 sm:px-8 lg:pt-24 lg:pr-16 lg:pb-32 lg:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
+            <div className="max-w-[40rem]">
+              <MaskedLines
+                delay={0.1}
+                lines={["Get paid faster,", "with fewer denials."]}
+                className="text-[clamp(2.4rem,1.2rem+3.4vw,4.25rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
+              />
+              <motion.p
+                {...fade(0.5)}
+                className="text-background/85 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
+              >
+                We take care of your claims, follow-up and payer calls, so you can spend your day
+                with patients instead of paperwork.
+              </motion.p>
+              <motion.div {...fade(0.65)} className="mt-9 flex flex-wrap items-center gap-3">
+                <Button href={site.cta.primary.href} variant="inverse" size="lg" arrow>
+                  {site.cta.primary.label}
+                </Button>
+                <Button
+                  href={site.cta.secondary.href}
+                  variant="ghost"
+                  size="lg"
+                  className="text-background hover:text-background/80 px-4"
+                >
+                  {site.cta.secondary.label}
+                </Button>
+              </motion.div>
+            </div>
+          </div>
 
+          <div className="relative min-h-[26rem] overflow-hidden lg:min-h-full">
+            <motion.div
+              className="absolute inset-0"
+              initial={reduce ? false : { scale: 1.08, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.4, ease }}
+            >
+              <FullBleedPhoto
+                image={images.homeHero}
+                priority
+                position="50% 12%"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats bar overlaps the hero edge. Glass is allowed on stat cards. */}
+      <div className="relative z-10 -mt-14 md:-mt-16">
+        <Container>
           <motion.dl
             {...fade(0.9)}
-            className="border-background/20 mt-14 grid max-w-xl grid-cols-3 gap-6 border-t pt-8"
+            className="bg-background shadow-lift rounded-panel divide-border grid grid-cols-3 divide-x"
           >
             {heroStats.map((stat) => (
-              <div key={stat.label}>
-                <dd className="text-h2 leading-none font-semibold">
+              <div key={stat.label} className="px-4 py-6 sm:px-8 md:py-8">
+                <dd className="text-h2 text-primary leading-none font-semibold">
                   <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                 </dd>
-                <dt className="text-background/80 mt-2 text-xs leading-snug sm:text-sm">
+                <dt className="text-text-muted mt-2 text-xs leading-snug sm:text-base">
                   {stat.label}
                 </dt>
               </div>
             ))}
           </motion.dl>
-        </div>
-
-        {/* The photo sits on the bottom edge of the hero and is revealed by a sliding cover. */}
-        <div className="relative lg:col-span-5">
-          <motion.div
-            className="relative"
-            initial={reduce ? false : { scale: 1.08 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.6, ease }}
-          >
-            <ImageSlot
-              image={images.homeHero}
-              priority
-              sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 92vw"
-              className="rounded-t-panel aspect-[4/4.6] w-full border-0 border-b-0 sm:aspect-[4/3.6] lg:aspect-[3/4]"
-            />
-          </motion.div>
-          <motion.div
-            aria-hidden="true"
-            className="bg-primary rounded-t-panel absolute inset-0 origin-top"
-            initial={reduce ? false : { scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: 1.1, delay: 0.25, ease }}
-          />
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </div>
+    </>
   );
 }

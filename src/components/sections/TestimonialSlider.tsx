@@ -7,12 +7,14 @@ import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Section, type SectionTone } from "@/components/ui/Section";
 import { images, type ImageKey } from "@/data/images";
 import { testimonials } from "@/data/testimonials";
+import { cn } from "@/lib/utils";
 
 /** One large quote at a time, with the person's photo. Quiet, editorial, easy to read. */
 export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
   const t = testimonials[index];
+  const dark = tone === "dark";
   const image = images[`testimonial${t.id.toUpperCase()}` as ImageKey];
   const go = (dir: number) =>
     setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
@@ -50,18 +52,39 @@ export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) 
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                <blockquote className="text-primary text-[clamp(1.5rem,1.1rem+1.7vw,2.5rem)] leading-[1.25] font-medium tracking-tight text-balance">
+                <blockquote
+                  className={cn(
+                    dark ? "text-background" : "text-primary",
+                    "text-[clamp(1.5rem,1.1rem+1.7vw,2.5rem)] leading-[1.25] font-medium tracking-tight text-balance",
+                  )}
+                >
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-8">
-                  <span className="text-primary block font-semibold">{t.name}</span>
-                  <span className="text-text-muted block">{t.role}</span>
+                  <span
+                    className={cn("block font-semibold", dark ? "text-background" : "text-primary")}
+                  >
+                    {t.name}
+                  </span>
+                  <span className={cn("block", dark ? "text-background/80" : "text-text-muted")}>
+                    {t.role}
+                  </span>
                 </figcaption>
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="border-border mt-10 flex items-center justify-between border-t pt-6">
-            <p className="text-text-muted text-small tabular-nums">
+          <div
+            className={cn(
+              "mt-10 flex items-center justify-between border-t pt-6",
+              dark ? "border-background/25" : "border-border",
+            )}
+          >
+            <p
+              className={cn(
+                "text-small tabular-nums",
+                dark ? "text-background/80" : "text-text-muted",
+              )}
+            >
               {index + 1} of {testimonials.length}
             </p>
             <div className="flex gap-2">
@@ -71,7 +94,12 @@ export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) 
                   type="button"
                   onClick={() => go(dir)}
                   aria-label={dir < 0 ? "Previous testimonial" : "Next testimonial"}
-                  className="border-border text-primary hover:bg-primary hover:text-background rounded-control grid size-12 place-items-center border transition-colors active:scale-95"
+                  className={cn(
+                    "rounded-control grid size-12 place-items-center border transition-colors active:scale-95",
+                    dark
+                      ? "border-background/40 text-background hover:bg-background hover:text-primary"
+                      : "border-border text-primary hover:bg-primary hover:text-background",
+                  )}
                 >
                   {dir < 0 ? (
                     <ArrowLeft aria-hidden="true" className="size-5" />

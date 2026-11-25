@@ -43,7 +43,7 @@ export default function HomePage() {
       <MissionBand />
       {/* Payer and EHR logo rows return here once the owner supplies real logos. */}
       <ResultsBand />
-      <TestimonialSlider />
+      <TestimonialSlider tone="dark" />
       <FAQSection />
       <CTABanner />
       <script

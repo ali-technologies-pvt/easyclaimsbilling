@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 
 export function FAQSection() {
   return (
-    <Section tone="background">
+    <Section tone="surface">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">

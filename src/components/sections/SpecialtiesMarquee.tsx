@@ -34,7 +34,10 @@ function Row({ items, reverse }: { items: typeof specialties; reverse?: boolean 
   );
   return (
     <div className="marquee fade-edges relative overflow-hidden" data-marquee>
-      <div className={"marquee-track flex w-max " + (reverse ? "marquee-reverse" : "")}>
+      <div
+        className={"marquee-track flex w-max " + (reverse ? "marquee-reverse" : "")}
+        style={{ "--marquee-duration": reverse ? "300s" : "260s" } as React.CSSProperties}
+      >
         {list(false)}
         {list(true)}
       </div>

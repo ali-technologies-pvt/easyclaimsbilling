@@ -128,7 +128,7 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee 60s linear infinite;
+  animation: marquee var(--marquee-duration, 120s) linear infinite;
   will-change: transform;
 }
 .marquee-reverse {
