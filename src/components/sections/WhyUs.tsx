@@ -22,26 +22,20 @@ export function WhyUs() {
         )}
         <div>
           <Reveal>
-            <SectionHeading
-              eyebrow="Why Easyclaims Billing"
-              title={whyUs.heading}
-              description={whyUs.description}
-            />
+            <SectionHeading title={whyUs.heading} description={whyUs.description} />
           </Reveal>
           <RevealGroup
             as="ul"
             className={
               hasPhoto
-                ? "mt-10 grid gap-8 sm:grid-cols-2"
+                ? "mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2"
                 : "mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
             }
             stagger={0.1}
           >
             {whyUs.benefits.map(({ title, text, icon: Icon }) => (
-              <RevealItem as="li" key={title}>
-                <span className="bg-surface text-secondary grid size-12 place-items-center rounded-xl">
-                  <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
-                </span>
+              <RevealItem as="li" key={title} className="border-border border-t pt-6">
+                <Icon aria-hidden="true" className="text-accent size-7" strokeWidth={1.5} />
                 <h3 className="text-h4 text-primary mt-4 font-semibold">{title}</h3>
                 <p className="text-text-muted mt-2">{text}</p>
               </RevealItem>

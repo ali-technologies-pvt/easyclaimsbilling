@@ -131,6 +131,13 @@ body {
   animation: marquee 60s linear infinite;
   will-change: transform;
 }
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;

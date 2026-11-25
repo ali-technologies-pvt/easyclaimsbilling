@@ -9,7 +9,7 @@ import { site } from "@/data/site";
 export function MissionBand() {
   if (!images.missionBand.src) return null;
   return (
-    <section className="bg-background pb-24 md:pb-32">
+    <section className="bg-background py-20 md:py-28">
       <Container className="relative">
         <Reveal>
           <ImageSlot
