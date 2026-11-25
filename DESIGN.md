@@ -26,8 +26,8 @@ Define as CSS variables in `globals.css` and map them in the Tailwind theme. Nev
 - Header and footer should use a clean vector or cropped version of this logo. Until the owner supplies an SVG, use the PNG cropped on a transparent background, and list it under "Images to replace" in the README.
 
 ## 2. Typography
-- **Inter only**, self-hosted with `next/font`, `display: swap`, latin subset
-- Weights: 400, 500, 600, 700
+- **Figtree only** (variable, replaced Inter on the owner's request), self-hosted with `next/font`, `display: swap`, latin subset
+- Weights: 400, 500, 600
 - Scale: display, h1, h2, h3, h4, body, small. Fluid sizes with `clamp()`.
 - Line length 60 to 75 characters for body. Tight, confident headings.
 

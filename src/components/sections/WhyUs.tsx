@@ -8,14 +8,14 @@ import { images } from "@/data/images";
 /** Editorial layout: a tall photo on the left, plain statements in hairline rows on the right. */
 export function WhyUs() {
   return (
-    <Section tone="background">
+    <Section tone="surface">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:col-span-5">
           <ImageSlot
             image={images.homeWhy}
             parallax
             sizes="(min-width: 1024px) 560px, 92vw"
-            className="rounded-panel aspect-[4/5] w-full"
+            className="rounded-panel aspect-[4/3.6] w-full lg:aspect-[4/4.4]"
           />
         </Reveal>
         <div className="lg:col-span-7">

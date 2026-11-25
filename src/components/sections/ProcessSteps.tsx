@@ -8,16 +8,16 @@ import { images } from "@/data/images";
 
 export function ProcessSteps() {
   return (
-    <Section tone="surface">
+    <Section tone="teal">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Reveal>
-              <SectionHeading title={process.heading} description={process.description} />
+              <SectionHeading inverted title={process.heading} description={process.description} />
             </Reveal>
             <Reveal delay={0.1} className="mt-10 hidden lg:block">
               <ImageSlot
-                image={images.aboutTeam}
+                image={images.svcNotes}
                 parallax
                 sizes="(min-width: 1024px) 480px, 92vw"
                 className="rounded-panel aspect-[4/3] w-full"
@@ -26,16 +26,16 @@ export function ProcessSteps() {
           </div>
         </div>
 
-        <ProgressLine className="lg:col-span-7">
+        <ProgressLine inverted className="lg:col-span-7">
           <ol>
             {process.steps.map(({ title, text }, index) => (
               <li key={title} className="pb-14 pl-8 last:pb-0 md:pl-12">
                 <Reveal>
-                  <span className="text-accent-bright text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-semibold tabular-nums">
+                  <span className="text-background text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-semibold tabular-nums">
                     {index + 1}
                   </span>
-                  <h3 className="text-h3 text-primary mt-3 font-semibold">{title}</h3>
-                  <p className="text-text-muted mt-2 max-w-[48ch] text-lg">{text}</p>
+                  <h3 className="text-h3 text-background mt-3 font-semibold">{title}</h3>
+                  <p className="text-background/90 mt-2 max-w-[48ch] text-lg">{text}</p>
                 </Reveal>
               </li>
             ))}

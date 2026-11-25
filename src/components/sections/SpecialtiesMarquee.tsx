@@ -21,7 +21,9 @@ function Row({ items, reverse }: { items: typeof specialties; reverse?: boolean 
             tabIndex={hidden ? -1 : undefined}
             className={
               "ease-out-soft inline-block text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-tight font-semibold tracking-tight whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 " +
-              (reverse ? "text-text-muted hover:text-accent" : "text-primary hover:text-accent")
+              (reverse
+                ? "text-background/70 hover:text-background"
+                : "text-background hover:text-background/70")
             }
           >
             {s.name}
@@ -42,16 +44,17 @@ function Row({ items, reverse }: { items: typeof specialties; reverse?: boolean 
 
 export function SpecialtiesMarquee() {
   return (
-    <Section tone="surface" className="overflow-hidden" containerClassName="">
+    <Section tone="blue" className="overflow-hidden">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal>
           <SectionHeading
+            inverted
             title="Billing built for your specialty"
             description="Every specialty has its own codes, rules and payer habits. We know yours."
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <Button href="/specialties" variant="secondary" arrow>
+          <Button href="/specialties" variant="inverse" arrow>
             View all {specialties.length} specialties
           </Button>
         </Reveal>

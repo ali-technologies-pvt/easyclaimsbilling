@@ -10,7 +10,7 @@ Verification after every phase:
 ## Phase 1: Foundation
 - [x] Next.js + TypeScript + Tailwind project, ESLint, Prettier
 - [x] Cloudflare adapter and Wrangler config, D1 binding
-- [x] Design tokens from `DESIGN.md`, Inter via `next/font`
+- [x] Design tokens from `DESIGN.md`, Figtree via `next/font` (was Inter)
 - [x] Base UI components (Button, SectionHeading, Container, etc.)
 - [x] Header with glass effect, scroll behavior and progress line
 - [x] Services mega menu (hover, keyboard, featured card) and mobile drawer

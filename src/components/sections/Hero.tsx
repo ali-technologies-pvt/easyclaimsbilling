@@ -26,8 +26,8 @@ export function Hero() {
         <div className="pb-4 lg:col-span-7 lg:pb-20">
           <MaskedLines
             delay={0.1}
-            lines={["Get paid faster,", "with fewer", "denials."]}
-            className="text-[clamp(2.9rem,1.5rem+5.6vw,6rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+            lines={["Get paid faster,", "with fewer denials."]}
+            className="text-[clamp(2.5rem,1.3rem+3.7vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
           />
           <motion.p
             {...fade(0.55)}
@@ -79,7 +79,7 @@ export function Hero() {
               image={images.homeHero}
               priority
               sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 92vw"
-              className="rounded-t-panel aspect-[4/4.6] w-full border-0 border-b-0 sm:aspect-[4/3.6] lg:aspect-[4/6]"
+              className="rounded-t-panel aspect-[4/4.6] w-full border-0 border-b-0 sm:aspect-[4/3.6] lg:aspect-[3/4]"
             />
           </motion.div>
           <motion.div

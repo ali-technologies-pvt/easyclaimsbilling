@@ -2,13 +2,15 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 
-export type SectionTone = "background" | "surface" | "tint" | "dark";
+export type SectionTone = "background" | "surface" | "tint" | "dark" | "blue" | "teal";
 
 const tones: Record<SectionTone, string> = {
   background: "bg-background text-text",
   surface: "bg-surface text-text",
   tint: "bg-tint text-text",
   dark: "on-dark bg-primary text-background",
+  blue: "on-dark bg-secondary text-background",
+  teal: "on-dark bg-accent text-background",
 };
 
 type SectionProps = {

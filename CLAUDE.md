@@ -23,7 +23,7 @@ Premium, human, trustworthy multi-page website for **Easyclaims Billing**, a US 
 - Resend for email, Cloudflare Turnstile on all forms
 
 ## Non-negotiables
-1. Font: **Inter only**, self-hosted via `next/font`.
+1. Font: **Figtree only** (replaced Inter on the owner's request), self-hosted via `next/font`.
 2. Colors: only the palette tokens in `DESIGN.md`. No hardcoded hex in components.
 3. Icons: lucide-react only. Never draw custom or AI-generated icons.
 4. No AI-look effects: no rainbow or unusual gradients, glowing blobs, pulsing dots, decorative badges or tags, sparkle emojis, random shapes.

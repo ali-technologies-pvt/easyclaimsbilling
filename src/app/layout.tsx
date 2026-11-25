@@ -6,10 +6,10 @@ import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { site } from "@/data/site";
 
-// Inter, self-hosted. One variable file covers weights 400 to 700.
-const inter = localFont({
-  src: "./fonts/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
+// Figtree, self-hosted. One variable file covers weights 300 to 900.
+const figtree = localFont({
+  src: "./fonts/figtree-latin-wght-normal.woff2",
+  variable: "--font-figtree",
   weight: "100 900",
   display: "swap",
 });
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={figtree.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

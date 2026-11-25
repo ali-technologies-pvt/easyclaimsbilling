@@ -1,7 +1,7 @@
 # Credits
 
 ## Fonts
-- Inter variable font (latin), SIL Open Font License 1.1, via the `@fontsource-variable/inter` package. Self-hosted in `src/app/fonts`.
+- Figtree variable font (latin), SIL Open Font License 1.1, via the `@fontsource-variable/figtree` package. Self-hosted in `src/app/fonts`.
 
 ## Icons
 - lucide-react (ISC license). The only icon library used.
@@ -19,3 +19,17 @@ Photos were supplied by the site owner. The file names suggest a stock library (
 | services/provider-with-family.webp | To confirm | Owner supplied | | To confirm |
 | blog/calculator-stethoscope.webp | To confirm | Owner supplied | | To confirm |
 | team/clinician-home-visit.webp | To confirm | Owner supplied | | To confirm |
+
+### Unsplash photos (Unsplash License, free to use, attribution appreciated)
+Photographer names are shown on each photo page. Add them here before launch.
+
+| File | Unsplash photo page |
+|------|---------------------|
+| hero/nurse-portrait.webp | https://unsplash.com/photos/_4xStiTXY1o |
+| about/team-tablet.webp | https://unsplash.com/photos/DbCfSrTnflA |
+| about/consult-wide.webp | https://unsplash.com/photos/XjpH81N6rDc |
+| services/dental-visit.webp | https://unsplash.com/photos/BiknMFl7iOw |
+| services/consult-doctor.webp | https://unsplash.com/photos/IDM3n0LfNCY |
+| services/consult-clinic.webp | https://unsplash.com/photos/iyeUwItlIPk |
+| services/paperwork-hands.webp | https://unsplash.com/photos/8WYkI3cEZm8 |
+| services/tablet-closeup.webp | https://unsplash.com/photos/J5UTvRgse7Q |

@@ -22,8 +22,17 @@ const previews: ImageKey[] = [
   "megaMenuFeatured",
 ];
 
+/** Services that have a more fitting photo than the rotating default. */
+const bySlug: Record<string, ImageKey> = {
+  "dental-billing": "svcHands",
+  "provider-credentialing": "svcNotes",
+  "prior-authorization": "svcNotes",
+  "healthcare-bi": "svcMonitor",
+};
+
 export function ServicesShowcase() {
   const [active, setActive] = useState(0);
+  const activeKey: ImageKey = bySlug[services[active].slug] ?? previews[active % previews.length];
 
   return (
     <Section tone="background">
@@ -79,12 +88,12 @@ export function ServicesShowcase() {
               aria-hidden="true"
               className="rounded-panel bg-tint relative aspect-[4/5] w-full overflow-hidden"
             >
-              {previews.map((key, i) => (
+              {previews.map((key) => (
                 <div
                   key={key}
                   className={cn(
                     "ease-out-soft absolute inset-0 transition-opacity duration-500",
-                    active % previews.length === i ? "opacity-100" : "opacity-0",
+                    activeKey === key ? "opacity-100" : "opacity-0",
                   )}
                 >
                   <ImageSlot
