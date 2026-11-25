@@ -21,30 +21,6 @@ const entry = (alt: string, width = 1200, height = 900, src: string | null = nul
 });
 
 export const images = {
-  fanDoctor: entry(
-    "A doctor talking with an older patient at a desk",
-    1067,
-    1600,
-    "/images/hero/home-hero.webp",
-  ),
-  fanHomeVisit: entry(
-    "A clinician smiling during a visit with a patient at home",
-    1067,
-    1600,
-    "/images/team/clinician-home-visit.webp",
-  ),
-  fanSmile: entry(
-    "A smiling doctor in a white coat with a stethoscope",
-    1000,
-    1250,
-    "/images/process/team-conversation.webp",
-  ),
-  fanNotes: entry(
-    "A doctor writing notes at a bright desk",
-    1400,
-    1400,
-    "/images/about/provider-notes.webp",
-  ),
   megaMenuFeatured: entry(
     "A doctor talking with a patient in a bright clinic office",
     2000,
