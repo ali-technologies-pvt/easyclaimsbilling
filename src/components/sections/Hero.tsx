@@ -23,13 +23,13 @@ export function Hero() {
   return (
     <>
       <section className="on-dark bg-primary text-background relative">
-        <div className="grid lg:min-h-[44rem] lg:grid-cols-2">
+        <div className="grid lg:min-h-[max(44rem,calc(100svh-4rem))] lg:grid-cols-2">
           <div className="flex items-center px-5 pt-16 pb-24 sm:px-8 lg:pt-24 lg:pr-16 lg:pb-32 lg:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-            <div className="max-w-[40rem]">
+            <div className="max-w-[44rem]">
               <MaskedLines
                 delay={0.1}
                 lines={["Get paid faster,", "with fewer denials."]}
-                className="text-[clamp(2.4rem,1.2rem+3.4vw,4.25rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
+                className="text-[clamp(2.5rem,1.1rem+4.2vw,5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
               <motion.p
                 {...fade(0.5)}

@@ -1,32 +1,19 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images, type ImageKey } from "@/data/images";
 import { services } from "@/data/services";
-import { cn } from "@/lib/utils";
+import { StackCard } from "./StackCard";
 
-/** The three services most clients start with get a large photo tile. */
-const featured: { slug: string; image: ImageKey; className: string }[] = [
-  {
-    slug: "revenue-cycle-management",
-    image: "homeCta",
-    className: "min-h-[24rem] lg:col-span-7 lg:row-span-2 lg:min-h-[40rem]",
-  },
-  {
-    slug: "medical-billing-and-coding",
-    image: "svcNotes",
-    className: "min-h-[17rem] lg:col-span-5",
-  },
-  {
-    slug: "no-cost-billing-analysis",
-    image: "homeResults",
-    className: "min-h-[17rem] lg:col-span-5",
-  },
+/** The three services most clients start with get a large stacking photo card. */
+const featured: { slug: string; image: ImageKey }[] = [
+  { slug: "revenue-cycle-management", image: "homeCta" },
+  { slug: "medical-billing-and-coding", image: "svcNotes" },
+  { slug: "no-cost-billing-analysis", image: "homeResults" },
 ];
 
 export function ServicesShowcase() {
@@ -34,7 +21,7 @@ export function ServicesShowcase() {
   const rest = services.filter((s) => !featuredSlugs.includes(s.slug));
 
   return (
-    <Section tone="background" className="pt-24 md:pt-32">
+    <Section tone="background" className="pt-16 md:pt-24">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal>
           <SectionHeading
@@ -49,35 +36,23 @@ export function ServicesShowcase() {
         </Reveal>
       </div>
 
-      <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-12" stagger={0.1}>
-        {featured.map(({ slug, image, className }) => {
-          const service = services.find((s) => s.slug === slug);
+      <div className="mt-14">
+        {featured.map(({ slug, image }, index) => {
+          const service = services.find((item) => item.slug === slug);
           if (!service) return null;
           return (
-            <RevealItem key={slug} className={cn("relative", className)}>
-              <Link
-                href={`/services/${slug}`}
-                className="group on-dark rounded-panel absolute inset-0 flex flex-col justify-end overflow-hidden"
-              >
-                <div className="ease-out-soft absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
-                  <FullBleedPhoto image={images[image]} sizes="(min-width: 1024px) 60vw, 100vw" />
-                </div>
-                <span className="bg-primary text-background rounded-card relative m-4 flex items-end justify-between gap-6 p-6 md:m-6 md:max-w-[26rem]">
-                  <span>
-                    <span className="text-h4 block font-semibold">{service.title}</span>
-                    <span className="text-background/90 mt-1.5 block">
-                      {service.shortDescription}
-                    </span>
-                  </span>
-                  <span className="bg-background text-primary ease-out-soft grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                    <ArrowUpRight aria-hidden="true" className="size-5" />
-                  </span>
-                </span>
-              </Link>
-            </RevealItem>
+            <StackCard
+              key={slug}
+              href={`/services/${slug}`}
+              title={service.title}
+              description={service.shortDescription}
+              image={images[image]}
+              index={index}
+              last={index === featured.length - 1}
+            />
           );
         })}
-      </RevealGroup>
+      </div>
 
       <RevealGroup
         as="ul"

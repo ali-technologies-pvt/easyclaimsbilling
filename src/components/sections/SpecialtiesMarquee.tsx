@@ -47,7 +47,7 @@ function Row({ items, reverse }: { items: typeof specialties; reverse?: boolean 
 
 export function SpecialtiesMarquee() {
   return (
-    <Section tone="blue" className="overflow-hidden">
+    <Section tone="blue" className="relative z-10 -mt-10 overflow-hidden rounded-t-[2.5rem]">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal>
           <SectionHeading

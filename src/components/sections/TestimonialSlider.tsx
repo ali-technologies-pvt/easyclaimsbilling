@@ -20,7 +20,10 @@ export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) 
     setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
 
   return (
-    <Section tone={tone} className="overflow-hidden">
+    <Section
+      tone={tone}
+      className={cn("overflow-hidden", dark && "relative z-10 -mt-10 rounded-t-[2.5rem]")}
+    >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-4">
           <div className="relative mx-auto max-w-sm lg:max-w-none">

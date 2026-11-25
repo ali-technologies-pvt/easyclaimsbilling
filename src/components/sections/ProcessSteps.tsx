@@ -7,7 +7,7 @@ import { process } from "@/data/home";
 /** Four steps across the page, with a line that fills as you scroll. */
 export function ProcessSteps() {
   return (
-    <Section tone="teal">
+    <Section tone="teal" className="relative z-10 -mt-10 rounded-t-[2.5rem]">
       <Reveal>
         <SectionHeading inverted title={process.heading} description={process.description} />
       </Reveal>

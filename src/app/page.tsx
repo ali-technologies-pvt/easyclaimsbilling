@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { MissionBand } from "@/components/sections/MissionBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ResultsBand } from "@/components/sections/ResultsBand";
+import { StatementReveal } from "@/components/sections/StatementReveal";
 import { ServicesShowcase } from "@/components/sections/ServicesShowcase";
 import { SpecialtiesMarquee } from "@/components/sections/SpecialtiesMarquee";
 import { TestimonialSlider } from "@/components/sections/TestimonialSlider";
@@ -36,6 +37,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <StatementReveal />
       <ServicesShowcase />
       <SpecialtiesMarquee />
       <WhyUs />
