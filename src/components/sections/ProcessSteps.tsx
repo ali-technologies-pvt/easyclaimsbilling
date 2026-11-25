@@ -19,7 +19,7 @@ export function ProcessSteps() {
         >
           {process.steps.map(({ title, text }, index) => (
             <RevealItem as="li" key={title}>
-              <span className="text-background text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-none font-light tabular-nums">
+              <span className="text-background text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-none font-semibold tabular-nums">
                 {index + 1}
               </span>
               <h3 className="text-h4 text-background mt-5 font-semibold">{title}</h3>
