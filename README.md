@@ -32,8 +32,16 @@ D1 is declared in `wrangler.jsonc` with a placeholder id. Create the real databa
 - Logo is a PNG made from the supplied artwork. Replace with an SVG when available.
 
 ## Images to replace
-- Mega menu featured card (`megaMenuFeatured` in `src/data/images.ts`) has no photo yet.
+No photos have been added yet (stock sites were unreachable when this was built). Until a photo is set, each slot shows a clean tinted block or collapses so nothing looks broken. To add one: save the file in `public/images/<section>/` and set its `src` in `src/data/images.ts`.
+- `homeHero`: the large hero photo (portrait, about 4:5). The glass stats card appears over it automatically.
+- `homeWhy`, `homeResults`, `homeCta`, `megaMenuFeatured`
+- `testimonialT1` to `testimonialT4`: portraits (initials show until then)
+- Specialty thumbnails: add entries to `specialtyImages` (key = specialty slug)
+
+## Sample content to replace
+- Stats in `src/data/home.ts` and testimonials in `src/data/testimonials.ts` are samples (`isSample: true`).
+- Payer and EHR logos in `public/logos/` are neutral placeholders. Swap in authorized logo files and update `src/data/payers.ts` and `src/data/ehrs.ts`.
 
 ## Known temporary items
-- `src/app/api/newsletter/route.ts` validates but does not store signups. Phase 6 replaces it with the full secure route.
+- `src/app/api/newsletter/route.ts` and `src/app/api/contact/route.ts` validate but do not store or email anything. Phase 6 replaces it with the full secure route.
 - Header and footer link to pages built in later phases (services, specialties, about, blog, contact and so on). They show the default 404 until then.

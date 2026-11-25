@@ -18,17 +18,17 @@ Verification after every phase:
 - [x] Lenis smooth scroll and route transitions
 
 ## Phase 2: Homepage
-- [ ] Hero with stats
-- [ ] Services overview grid
-- [ ] Why Easyclaims Billing
-- [ ] Specialties slider component
-- [ ] Our process
-- [ ] Top Insurance Payers We Work With (logo marquee)
-- [ ] We Know the Ins and Outs of All Major EHRs/EMRs (logo marquee)
-- [ ] Results band with counters
-- [ ] Testimonials slider
-- [ ] FAQ accordion
-- [ ] Final CTA + contact form
+- [x] Hero with stats
+- [x] Services overview grid
+- [x] Why Easyclaims Billing
+- [x] Specialties slider component
+- [x] Our process
+- [x] Top Insurance Payers We Work With (logo marquee)
+- [x] We Know the Ins and Outs of All Major EHRs/EMRs (logo marquee)
+- [x] Results band with counters
+- [x] Testimonials slider
+- [x] FAQ accordion
+- [x] Final CTA + contact form
 - [ ] Design review pass (see `PROMPTS.md`)
 
 ## Phase 3: Services
@@ -39,8 +39,8 @@ Verification after every phase:
 - [ ] All 12 service pages verified
 
 ## Phase 4: Specialties
-- [ ] `/src/data/specialties.ts` with all 55 entries and unique descriptions
-- [ ] Reusable `SpecialtyCard`
+- [x] `/src/data/specialties.ts` with all 55 entries and unique descriptions (done in Phase 2)
+- [x] Reusable `SpecialtyCard` (done in Phase 2)
 - [ ] Slider on homepage and on every service page
 - [ ] `/specialties` grid page with search
 

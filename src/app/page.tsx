@@ -1,75 +1,69 @@
-import { Button } from "@/components/ui/Button";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site } from "@/data/site";
+import type { Metadata } from "next";
+import { CTABanner } from "@/components/sections/CTABanner";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { Hero } from "@/components/sections/Hero";
+import { LogoSection } from "@/components/sections/LogoSection";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ResultsBand } from "@/components/sections/ResultsBand";
+import { ServicesOverview } from "@/components/sections/ServicesOverview";
+import { SpecialtiesSlider } from "@/components/sections/SpecialtiesSlider";
+import { TestimonialSlider } from "@/components/sections/TestimonialSlider";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { ehrs } from "@/data/ehrs";
+import { homeFaqs } from "@/data/faqs";
+import { payers } from "@/data/payers";
+
+export const metadata: Metadata = {
+  title: { absolute: "Easyclaims Billing | Medical Billing for US Practices" },
+  description:
+    "Get paid faster with fewer denials. Easyclaims Billing handles claims, follow-up and payer calls for US practices, so you can focus on patients.",
+  alternates: { canonical: "/" },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 
 /**
- * Phase 1 home page: a plain starting point that exercises the foundation
- * (sections, buttons, headings, reveals). Phase 2 replaces it with the full homepage.
+ * Section order answers the visitor's questions in turn:
+ * What do you do? Why you? How does it work? Is it safe and proven? What do I do next?
  */
 export default function HomePage() {
   return (
     <>
-      <Section tone="background" className="pt-16 md:pt-24">
-        <SectionHeading
-          as="h1"
-          eyebrow="Medical billing for US practices"
-          title="Get paid faster, with fewer denials."
-          description="Easyclaims Billing takes care of claims, follow-up and payer calls so you can spend your day with patients, not paperwork."
-        />
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={site.cta.primary.href} size="lg" arrow>
-            {site.cta.primary.label}
-          </Button>
-          <Button href={site.cta.secondary.href} variant="secondary" size="lg">
-            {site.cta.secondary.label}
-          </Button>
-        </div>
-      </Section>
-
-      <Section tone="surface">
-        <Reveal>
-          <SectionHeading
-            title="Built around how your practice works"
-            description="Every practice bills a little differently. We learn yours first, then fit our process to it."
-          />
-        </Reveal>
-        <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            [
-              "We start with a free review",
-              "We look at your claims and payments and show you where money is slipping away.",
-            ],
-            [
-              "You keep your current systems",
-              "We work inside the EHR and tools you already use, so nothing changes for your team.",
-            ],
-            [
-              "You see results every month",
-              "Clear reports show what was billed, what was paid and what we are chasing.",
-            ],
-          ].map(([title, text]) => (
-            <RevealItem
-              key={title}
-              className="rounded-card border-border bg-background shadow-soft hover:shadow-lift border p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
-            >
-              <h3 className="text-h4 text-primary font-semibold">{title}</h3>
-              <p className="text-text-muted mt-2">{text}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Section>
-
-      <Section tone="tint">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            title="Talk to a person, not a ticket system"
-            description="You get a named billing expert who knows your practice and answers when you call."
-          />
-        </Reveal>
-      </Section>
+      <Hero />
+      <ServicesOverview />
+      <WhyUs />
+      <SpecialtiesSlider tone="surface" />
+      <ProcessSteps />
+      <LogoSection
+        tone="surface"
+        title="Top Insurance Payers We Work With"
+        description="We know how each payer reads a claim, so yours are sent the way they like to see them."
+        items={payers}
+        label="Insurance payers"
+      />
+      <LogoSection
+        tone="background"
+        title="We Know the Ins and Outs of All Major EHRs/EMRs"
+        description="Keep the system your team already uses. We work inside it."
+        items={ehrs}
+        label="EHR and EMR systems"
+      />
+      <ResultsBand />
+      <TestimonialSlider />
+      <FAQSection />
+      <CTABanner />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
     </>
   );
 }

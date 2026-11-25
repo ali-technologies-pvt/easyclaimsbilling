@@ -41,7 +41,7 @@ type RevealGroupProps = {
   className?: string;
   /** Seconds between each child. */
   stagger?: number;
-  as?: "div" | "ul" | "ol";
+  as?: "div" | "ul" | "ol" | "dl";
 };
 
 /** Wrap a list of <RevealItem> children to reveal them one after another. */

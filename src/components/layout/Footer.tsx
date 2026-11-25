@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { HideOnPaths } from "./HideOnPaths";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import { footerSpecialties, legalLinks, quickLinks, site, socials } from "@/data/site";
@@ -59,7 +60,9 @@ export function Footer() {
 
   return (
     <footer>
-      <FooterCta />
+      <HideOnPaths paths={["/"]}>
+        <FooterCta />
+      </HideOnPaths>
 
       <div className="bg-surface pt-16 md:pt-20">
         <Container>
