@@ -12,5 +12,10 @@ export function Container<T extends ElementType = "div">({
   ...props
 }: ContainerProps<T>) {
   const Tag = (as ?? "div") as ElementType;
-  return <Tag className={cn("mx-auto w-full max-w-[1280px] px-5 sm:px-8", className)} {...props} />;
+  return (
+    <Tag
+      className={cn("mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14", className)}
+      {...props}
+    />
+  );
 }

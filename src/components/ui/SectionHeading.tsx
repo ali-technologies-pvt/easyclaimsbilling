@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  /** Small line above the title, plain text (no badge styling). */
+  /** Kept for data compatibility. Not shown: labels above headings add noise. */
   eyebrow?: string;
   title: string;
   description?: string;
@@ -13,7 +13,6 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "left",
@@ -23,19 +22,9 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && (
-        <p
-          className={cn(
-            "text-small mb-3 font-semibold tracking-wide uppercase",
-            inverted ? "text-background/80" : "text-accent",
-          )}
-        >
-          {eyebrow}
-        </p>
-      )}
       <Tag
         className={cn(
-          "font-bold text-balance",
+          "font-semibold text-balance",
           Tag === "h1" ? "text-h1" : "text-h2",
           inverted ? "text-background" : "text-primary",
         )}

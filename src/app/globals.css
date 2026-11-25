@@ -41,9 +41,9 @@
   --text-small--line-height: 1.55;
 
   /* One radius system */
-  --radius-control: 0.75rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.5rem;
+  --radius-panel: 0.75rem;
 
   /* Soft shadows */
   --shadow-soft: 0 1px 2px rgb(15 31 61 / 0.05), 0 8px 24px -8px rgb(15 31 61 / 0.1);

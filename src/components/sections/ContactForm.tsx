@@ -56,7 +56,7 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
             className="text-accent mx-auto size-14"
             strokeWidth={1.5}
           />
-          <h3 className="text-h3 text-primary mt-5 font-bold">Thank you, {firstName}!</h3>
+          <h3 className="text-h3 text-primary mt-5 font-semibold">Thank you, {firstName}!</h3>
           <p className="text-text-muted mx-auto mt-3 max-w-sm">
             We received your request. A billing expert will be in touch soon to talk through your
             free analysis.

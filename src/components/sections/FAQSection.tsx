@@ -13,7 +13,6 @@ export function FAQSection() {
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">
             <SectionHeading
-              eyebrow="Questions"
               title="Good questions, honest answers"
               description="Cost, onboarding, data and leaving are the things owners ask us most."
             />

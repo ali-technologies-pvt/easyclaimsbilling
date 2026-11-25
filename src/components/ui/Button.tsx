@@ -7,7 +7,7 @@ type Variant = "primary" | "secondary" | "ghost" | "inverse";
 type Size = "md" | "lg";
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold " +
+  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-control font-semibold " +
   "select-none whitespace-nowrap transition-[transform,color,background-color,border-color] duration-200 " +
   "ease-out-soft active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
 

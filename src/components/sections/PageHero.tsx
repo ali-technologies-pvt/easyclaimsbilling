@@ -33,7 +33,7 @@ export function PageHero({ crumbs, title, intro, image, eyebrow }: PageHeroProps
           )}
           <Reveal delay={0.08}>
             <h1
-              className={`text-h1 text-primary font-bold text-balance ${eyebrow ? "mt-3" : "mt-8"}`}
+              className={`text-h1 text-primary font-semibold text-balance ${eyebrow ? "mt-3" : "mt-8"}`}
             >
               {title}
             </h1>

@@ -31,7 +31,7 @@ export function ProcessSteps() {
             {process.steps.map(({ title, text }, index) => (
               <li key={title} className="pb-14 pl-8 last:pb-0 md:pl-12">
                 <Reveal>
-                  <span className="text-accent-bright text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-bold tabular-nums">
+                  <span className="text-accent-bright text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-semibold tabular-nums">
                     {index + 1}
                   </span>
                   <h3 className="text-h3 text-primary mt-3 font-semibold">{title}</h3>

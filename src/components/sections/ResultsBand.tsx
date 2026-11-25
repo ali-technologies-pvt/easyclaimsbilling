@@ -24,7 +24,7 @@ export function ResultsBand() {
             key={stat.label}
             className="lg:border-background/20 lg:pl-8 lg:first:border-l-0 lg:first:pl-0 lg:[&:not(:first-child)]:border-l"
           >
-            <dd className="text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-none font-bold tracking-tight">
+            <dd className="text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-none font-semibold tracking-tight">
               <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
             </dd>
             <dt className="text-background/85 mt-4 max-w-[18ch]">{stat.label}</dt>

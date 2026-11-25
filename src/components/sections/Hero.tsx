@@ -27,7 +27,7 @@ export function Hero() {
           <MaskedLines
             delay={0.1}
             lines={["Get paid faster,", "with fewer", "denials."]}
-            className="text-[clamp(2.9rem,1.5rem+5.6vw,6rem)] leading-[1.02] font-bold tracking-[-0.035em]"
+            className="text-[clamp(2.9rem,1.5rem+5.6vw,6rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
           />
           <motion.p
             {...fade(0.55)}
@@ -56,7 +56,7 @@ export function Hero() {
           >
             {heroStats.map((stat) => (
               <div key={stat.label}>
-                <dd className="text-h2 leading-none font-bold">
+                <dd className="text-h2 leading-none font-semibold">
                   <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                 </dd>
                 <dt className="text-background/80 mt-2 text-xs leading-snug sm:text-sm">
@@ -79,12 +79,12 @@ export function Hero() {
               image={images.homeHero}
               priority
               sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 92vw"
-              className="border-0 aspect-[4/4.6] w-full rounded-t-[2rem] border-b-0 sm:aspect-[4/3.6] lg:aspect-[4/6]"
+              className="rounded-t-panel aspect-[4/4.6] w-full border-0 border-b-0 sm:aspect-[4/3.6] lg:aspect-[4/6]"
             />
           </motion.div>
           <motion.div
             aria-hidden="true"
-            className="bg-primary absolute inset-0 origin-top rounded-t-[2rem]"
+            className="bg-primary rounded-t-panel absolute inset-0 origin-top"
             initial={reduce ? false : { scaleY: 1 }}
             animate={{ scaleY: 0 }}
             transition={{ duration: 1.1, delay: 0.25, ease }}

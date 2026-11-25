@@ -37,7 +37,6 @@ export function CTABanner() {
           <SectionHeading
             as="h2"
             inverted
-            eyebrow="Your next step"
             title="Let us show you where your revenue is leaking"
             description="Tell us a little about your practice. A billing expert will review your numbers and walk you through what can improve."
           />
