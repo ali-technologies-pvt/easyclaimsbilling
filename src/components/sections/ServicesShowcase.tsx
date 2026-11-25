@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images, type ImageKey } from "@/data/images";
 import { services } from "@/data/services";
-import { StackCard } from "./StackCard";
+import { StackedCards } from "./StackCard";
 
 /** The three services most clients start with get a large stacking photo card. */
 const featured: { slug: string; image: ImageKey }[] = [
@@ -37,21 +37,21 @@ export function ServicesShowcase() {
       </div>
 
       <div className="mt-14">
-        {featured.map(({ slug, image }, index) => {
-          const service = services.find((item) => item.slug === slug);
-          if (!service) return null;
-          return (
-            <StackCard
-              key={slug}
-              href={`/services/${slug}`}
-              title={service.title}
-              description={service.shortDescription}
-              image={images[image]}
-              index={index}
-              last={index === featured.length - 1}
-            />
-          );
-        })}
+        <StackedCards
+          items={featured.flatMap(({ slug, image }) => {
+            const service = services.find((item) => item.slug === slug);
+            return service
+              ? [
+                  {
+                    href: `/services/${slug}`,
+                    title: service.title,
+                    description: service.shortDescription,
+                    image: images[image],
+                  },
+                ]
+              : [];
+          })}
+        />
       </div>
 
       <RevealGroup
