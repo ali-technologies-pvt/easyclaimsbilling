@@ -40,7 +40,7 @@ function Card({
     >
       <Link
         href={item.href}
-        className="group on-dark rounded-panel shadow-lift relative block h-[min(34rem,72vh)] overflow-hidden"
+        className="group on-dark rounded-panel shadow-lift relative mx-auto block aspect-[16/9] w-[min(100%,calc(72vh*1.7778))] overflow-hidden"
       >
         <div className="ease-out-soft absolute inset-0 transition-transform duration-[900ms] group-hover:scale-[1.04]">
           <FullBleedPhoto image={item.image} sizes="(min-width: 1440px) 1312px, 94vw" />
