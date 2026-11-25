@@ -1,0 +1,252 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { ChevronDown, Menu, Phone } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Logo } from "./Logo";
+import { MegaMenu } from "./MegaMenu";
+import { MobileDrawer } from "./MobileDrawer";
+import { mainNav, site } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+const MENU_ID = "services-menu";
+const CLOSE_DELAY_MS = 180;
+
+const linkClasses =
+  "relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium text-text transition-colors duration-200 hover:text-primary " +
+  "after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-bright " +
+  "after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 focus-visible:after:scale-x-100";
+
+export function Header() {
+  const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const servicesRef = useRef<HTMLLIElement>(null);
+  const chevronRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+
+  // Close menus whenever the page changes.
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+    setDrawerOpen(false);
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const cancelClose = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
+
+  const openMenu = useCallback(() => {
+    cancelClose();
+    setMenuOpen(true);
+  }, [cancelClose]);
+
+  const closeMenu = useCallback(() => {
+    cancelClose();
+    setMenuOpen(false);
+  }, [cancelClose]);
+
+  const scheduleClose = useCallback(() => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setMenuOpen(false), CLOSE_DELAY_MS);
+  }, [cancelClose]);
+
+  useEffect(() => cancelClose, [cancelClose]);
+
+  function focusFirstMenuItem() {
+    openMenu();
+    // The panel mounts on the next render, so wait a moment before focusing.
+    setTimeout(() => panelRef.current?.querySelector<HTMLAnchorElement>("ul a")?.focus(), 40);
+  }
+
+  function onTriggerKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      focusFirstMenuItem();
+    }
+  }
+
+  function onHeaderKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Escape" || !menuOpen) return;
+    const insidePanel = panelRef.current?.contains(document.activeElement);
+    closeMenu();
+    if (insidePanel) chevronRef.current?.focus();
+  }
+
+  // Close the menu when keyboard focus moves somewhere outside it.
+  function onHeaderBlur(event: React.FocusEvent<HTMLElement>) {
+    const next = event.relatedTarget as Node | null;
+    if (!next || !menuOpen) return;
+    if (servicesRef.current?.contains(next) || panelRef.current?.contains(next)) return;
+    closeMenu();
+  }
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <header
+      data-scrolled={scrolled}
+      onKeyDown={onHeaderKeyDown}
+      onBlur={onHeaderBlur}
+      className="group/header sticky top-0 z-50 h-20"
+    >
+      {/* Background bar. It shrinks with transform only, so it stays smooth. */}
+      <div
+        aria-hidden="true"
+        className="ease-out-soft pointer-events-none absolute inset-x-0 top-0 h-20 origin-top transition-transform duration-300 group-data-[scrolled=true]/header:scale-y-80"
+      >
+        <div className="bg-background absolute inset-0" />
+        <div className="glass shadow-soft absolute inset-0 border-x-0 border-t-0 opacity-0 transition-opacity duration-300 group-data-[scrolled=true]/header:opacity-100" />
+        <motion.div
+          style={{ scaleX: reduce ? 0 : progress }}
+          className="bg-accent-bright absolute bottom-0 left-0 h-0.5 w-full origin-left"
+        />
+      </div>
+
+      <Container className="ease-out-soft relative flex h-20 items-center justify-between gap-6 transition-transform duration-300 group-data-[scrolled=true]/header:-translate-y-2">
+        <Logo
+          priority
+          className="ease-out-soft w-[10.5rem] origin-left transition-transform duration-300 group-data-[scrolled=true]/header:scale-90 lg:w-[12rem]"
+        />
+
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center">
+            {mainNav.map((item) => {
+              const active = isActive(item.href);
+              if (!item.hasMenu) {
+                return (
+                  <li key={item.href} onMouseEnter={closeMenu}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(linkClasses, active && "text-primary after:scale-x-100")}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              }
+              return (
+                <li
+                  key={item.href}
+                  ref={servicesRef}
+                  className="flex items-center"
+                  onMouseEnter={openMenu}
+                  onMouseLeave={scheduleClose}
+                >
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onKeyDown={onTriggerKeyDown}
+                    className={cn(linkClasses, "pr-1", active && "text-primary after:scale-x-100")}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    ref={chevronRef}
+                    type="button"
+                    aria-label="Show services menu"
+                    aria-expanded={menuOpen}
+                    aria-controls={MENU_ID}
+                    onClick={() => (menuOpen ? closeMenu() : openMenu())}
+                    onKeyDown={onTriggerKeyDown}
+                    className="text-text hover:text-primary grid size-11 place-items-center rounded-full transition-colors"
+                  >
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn(
+                        "ease-out-soft size-4 transition-transform duration-300",
+                        menuOpen && "rotate-180",
+                      )}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2 lg:gap-4" onMouseEnter={closeMenu}>
+          <a
+            href={site.phone.href}
+            className="text-primary hover:text-secondary hidden min-h-11 items-center gap-2 rounded-full px-2 text-[0.9375rem] font-semibold transition-colors xl:inline-flex"
+          >
+            <Phone aria-hidden="true" className="text-accent size-4" />
+            {site.phone.display}
+          </a>
+          <Button href={site.cta.primary.href} className="max-lg:hidden">
+            {site.cta.primary.label}
+          </Button>
+
+          <a
+            href={site.phone.href}
+            aria-label={`Call ${site.phone.display}`}
+            className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
+          >
+            <Phone aria-hidden="true" className="size-5" />
+          </a>
+          <button
+            ref={drawerTriggerRef}
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+            className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
+          >
+            <Menu aria-hidden="true" className="size-6" />
+          </button>
+        </div>
+      </Container>
+
+      {/* Mega menu (desktop). It overlaps the bar slightly so the pointer never leaves it. */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="mega"
+            ref={panelRef}
+            className="absolute inset-x-0 top-[calc(100%-1rem)] hidden pt-4 lg:block"
+            initial={reduce ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+          >
+            <Container>
+              <MegaMenu id={MENU_ID} onNavigate={closeMenu} />
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <MobileDrawer
+        open={drawerOpen}
+        pathname={pathname}
+        onClose={() => {
+          setDrawerOpen(false);
+          drawerTriggerRef.current?.focus();
+        }}
+      />
+    </header>
+  );
+}
