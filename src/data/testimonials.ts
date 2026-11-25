@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "t4",
-    name: "Dr. Elaine Brooks",
+    name: "Dr. Samuel Brooks",
     role: "Founder, Pediatric Practice",
     quote:
       "Switching billing companies sounded scary. The team planned every step, and we never had a gap in payments.",

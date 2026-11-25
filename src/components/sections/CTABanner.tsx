@@ -29,7 +29,7 @@ export function CTABanner() {
             sizes="100vw"
             className="absolute inset-0 -z-20 rounded-none border-0"
           />
-          <div aria-hidden="true" className="bg-primary/85 absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="bg-primary/80 absolute inset-0 -z-10" />
         </>
       )}
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">

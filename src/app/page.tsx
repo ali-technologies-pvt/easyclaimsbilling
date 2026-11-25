@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { Hero } from "@/components/sections/Hero";
+import { MissionBand } from "@/components/sections/MissionBand";
 import { LogoSection } from "@/components/sections/LogoSection";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ResultsBand } from "@/components/sections/ResultsBand";
@@ -42,6 +43,7 @@ export default function HomePage() {
       <WhyUs />
       <SpecialtiesSlider tone="surface" />
       <ProcessSteps />
+      <MissionBand />
       <LogoSection
         tone="surface"
         title="Top Insurance Payers We Work With"

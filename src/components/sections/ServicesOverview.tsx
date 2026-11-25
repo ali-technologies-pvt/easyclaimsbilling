@@ -1,11 +1,23 @@
-import { ServiceCard } from "@/components/cards/ServiceCard";
+import { CompactServiceCard } from "@/components/cards/CompactServiceCard";
+import { FeaturedServiceCard } from "@/components/cards/FeaturedServiceCard";
 import { Button } from "@/components/ui/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { images, type ImageKey } from "@/data/images";
 import { services } from "@/data/services";
 
+/** The three services most clients start with get a photo card. */
+const featured: { slug: string; image: ImageKey }[] = [
+  { slug: "revenue-cycle-management", image: "svcMonitor" },
+  { slug: "medical-billing-and-coding", image: "svcNotes" },
+  { slug: "no-cost-billing-analysis", image: "svcHands" },
+];
+
 export function ServicesOverview() {
+  const featuredSlugs = featured.map((item) => item.slug);
+  const rest = services.filter((service) => !featuredSlugs.includes(service.slug));
+
   return (
     <Section tone="surface">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -22,14 +34,23 @@ export function ServicesOverview() {
           </Button>
         </Reveal>
       </div>
-      <RevealGroup
-        as="ul"
-        className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        stagger={0.06}
-      >
-        {services.map((service) => (
+
+      <RevealGroup as="ul" className="mt-12 grid gap-6 md:grid-cols-3" stagger={0.1}>
+        {featured.map(({ slug, image }) => {
+          const service = services.find((item) => item.slug === slug);
+          if (!service) return null;
+          return (
+            <RevealItem as="li" key={slug}>
+              <FeaturedServiceCard service={service} image={images[image]} />
+            </RevealItem>
+          );
+        })}
+      </RevealGroup>
+
+      <RevealGroup as="ul" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
+        {rest.map((service) => (
           <RevealItem as="li" key={service.slug}>
-            <ServiceCard service={service} />
+            <CompactServiceCard service={service} />
           </RevealItem>
         ))}
       </RevealGroup>

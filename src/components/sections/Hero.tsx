@@ -33,11 +33,11 @@ export function Hero() {
   const hasPhoto = Boolean(images.homeHero.src);
 
   return (
-    <section className="bg-background overflow-hidden pt-10 pb-24 md:pt-16 lg:pt-20 lg:pb-28">
-      <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+    <section className="bg-background overflow-hidden pt-10 pb-28 md:pt-16 lg:pt-20 lg:pb-36">
+      <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6">
           <Reveal>
-            <p className="text-small text-accent mb-4 font-semibold tracking-wide uppercase">
+            <p className="text-small text-accent mb-5 font-semibold tracking-wide uppercase">
               Medical billing for US practices
             </p>
           </Reveal>
@@ -74,21 +74,29 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.2} className="relative lg:col-span-5">
+        <Reveal delay={0.2} className="relative lg:col-span-6">
           {hasPhoto ? (
-            <>
+            <div className="relative mx-auto max-w-[34rem] lg:ml-auto lg:max-w-none lg:pl-16">
               <ImageSlot
                 image={images.homeHero}
                 priority
                 parallax
-                sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 92vw"
+                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 92vw"
                 className="rounded-panel aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5]"
               />
-              {/* Glass stats card over the photo. The surface is mostly opaque so text stays readable. */}
-              <div className="glass shadow-lift rounded-card absolute right-4 -bottom-10 left-4 p-5 sm:right-auto sm:-left-6 sm:p-6 lg:-left-10">
-                <Stats className="grid grid-cols-3 gap-4 sm:gap-8" />
+              {/* Second, smaller photo overlapping the first, for depth. */}
+              <div className="absolute top-[50%] -left-4 hidden w-40 sm:block lg:left-0 lg:w-52">
+                <ImageSlot
+                  image={images.heroInset}
+                  sizes="220px"
+                  className="border-background rounded-card shadow-lift aspect-[4/3] w-full border-4"
+                />
               </div>
-            </>
+              {/* Glass stats card. The surface is mostly opaque so text stays readable. */}
+              <div className="glass shadow-lift rounded-card absolute right-4 -bottom-12 left-4 p-5 sm:left-auto sm:w-[22rem] sm:p-6 lg:-right-4">
+                <Stats className="grid grid-cols-3 gap-4" />
+              </div>
+            </div>
           ) : (
             <div className="border-border bg-surface rounded-panel shadow-soft border p-8">
               <Stats className="lg:[&>div+div]:border-border grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:[&>div+div]:border-t lg:[&>div+div]:pt-6" />
