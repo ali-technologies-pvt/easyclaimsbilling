@@ -20,7 +20,7 @@ export function ResultsBand() {
       >
         {resultStats.map((stat) => (
           <RevealItem key={stat.label} className="border-primary border-t-2 pt-6">
-            <dd className="text-primary text-[clamp(2.75rem,1.6rem+4.4vw,5.5rem)] leading-none font-semibold tracking-tight">
+            <dd className="text-primary text-[clamp(2.75rem,1.6rem+4.4vw,5.5rem)] leading-none font-light tracking-[-0.04em]">
               <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
             </dd>
             <dt className="text-text-muted mt-4 max-w-[20ch] text-lg">{stat.label}</dt>

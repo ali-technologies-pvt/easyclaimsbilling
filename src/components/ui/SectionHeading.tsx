@@ -24,7 +24,7 @@ export function SectionHeading({
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       <Tag
         className={cn(
-          "font-semibold text-balance",
+          "font-normal tracking-[-0.03em] text-balance",
           Tag === "h1" ? "text-h1" : "text-h2",
           inverted ? "text-background" : "text-primary",
         )}

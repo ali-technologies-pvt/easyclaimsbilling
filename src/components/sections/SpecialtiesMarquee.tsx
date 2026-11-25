@@ -20,7 +20,7 @@ function Row({ items, reverse }: { items: typeof specialties; reverse?: boolean 
             href={`/specialties/${s.slug}`}
             tabIndex={hidden ? -1 : undefined}
             className={
-              "ease-out-soft inline-block text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-tight font-semibold tracking-tight whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 " +
+              "ease-out-soft inline-block text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-tight font-normal tracking-[-0.03em] whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 " +
               (reverse
                 ? "text-background/70 hover:text-background"
                 : "text-background hover:text-background/70")
