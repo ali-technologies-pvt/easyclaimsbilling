@@ -85,6 +85,19 @@ export const blogPosts: BlogPost[] = [
           "No practice reaches zero denials, and chasing perfection is not the point. A steady drop in your denial rate, along with faster resubmission of the ones that remain, will do more for your cash flow than almost any other change you can make this quarter.",
         ],
       },
+      {
+        heading: "Build a simple weekly denial review",
+        body: [
+          "Set aside thirty minutes each week for one short meeting. Bring the list of new denials, the reason for each and who is fixing it. Decide on the spot who owns each item and when it will be done. The meeting works because it is small, regular and focused on action rather than blame.",
+          "Add one standing question: what could we have caught earlier? Sometimes the answer is a missing field at check-in. Sometimes it is a payer rule nobody had written down. Either way, the answer goes into a shared checklist that new team members can learn from.",
+        ],
+      },
+      {
+        heading: "Know when to ask for help",
+        body: [
+          "If denials stay high even after you have fixed the basics, look for a deeper cause. It may be a coding habit, a payer contract issue or a workflow that spans several people. A fresh pair of eyes, whether a colleague or a billing partner, often spots patterns that are invisible from the inside.",
+        ],
+      },
     ],
     isSample: true,
   },
@@ -148,6 +161,20 @@ export const blogPosts: BlogPost[] = [
           "Finally, set reminders for re-credentialing. Most payers ask for it every two to three years, and a lapse can pause payments without warning.",
         ],
       },
+      {
+        heading: "Common reasons applications get delayed",
+        body: [
+          "Most delays are small and avoidable. A license that expires during review, a gap in work history without an explanation, or a signature on the wrong line can send an application back to the start. Read each form twice and ask a second person to check it before you submit.",
+          "Another frequent cause is a mismatch between documents. The practice name, address and tax number should be identical everywhere, down to the abbreviations. If a payer finds two versions, it will pause the file until you clarify.",
+        ],
+      },
+      {
+        heading: "Plan ahead for new providers",
+        body: [
+          "Start credentialing the moment a new provider accepts the job, not on their first day. Because approval can take months, a late start means either unpaid visits or a provider who cannot see that payer's patients. Many practices begin the paperwork before the contract start date and keep a standing checklist to make it routine.",
+          "If you are growing quickly, consider keeping a single owner for credentialing. One person who tracks every application, deadline and renewal prevents the quiet gaps that cost the most.",
+        ],
+      },
     ],
     isSample: true,
   },
@@ -209,6 +236,19 @@ export const blogPosts: BlogPost[] = [
           "Put A/R days on a one-page monthly report and look at it the way you look at your schedule. When everyone on the team can see the number, small delays get noticed and fixed long before they become a cash flow problem.",
         ],
       },
+      {
+        heading: "Common mistakes when reading the number",
+        body: [
+          "The most common mistake is comparing numbers that were calculated in different ways. If one month uses three months of charges and the next uses six, the trend means nothing. Pick a method and keep it.",
+          "Another is treating the average as the whole story. A practice with a good overall number can still have a pile of old claims hiding behind many fresh ones. That is why the aging buckets matter, and why a quick look at the oldest claims each week is time well spent.",
+        ],
+      },
+      {
+        heading: "A simple weekly routine",
+        body: [
+          "Once a week, review the claims that have been unpaid for more than 30 days. Check whether each was received, whether it is pending or denied, and what the next step is. Assign each one to a person with a date. Ten focused minutes on a regular schedule beats a large cleanup once a quarter, because older claims get harder to collect with every passing week.",
+        ],
+      },
     ],
     isSample: true,
   },
@@ -262,6 +302,19 @@ export const blogPosts: BlogPost[] = [
         heading: "Make it a habit",
         body: [
           "Whether your staff does it by hand or you hand the task to a billing partner, set a standard routine, write down the steps and record the result in the patient's account. Consistency matters more than any tool. After a month of doing it every time, you will wonder how you managed without it.",
+        ],
+      },
+      {
+        heading: "What can go wrong without a check",
+        body: [
+          "Imagine a patient arrives for a procedure that needs approval. The visit goes ahead, the claim is sent and the payer denies it because no authorization was on file. By then, the care has been delivered, the patient is surprised by a bill and your team is stuck choosing between an appeal and a write-off. A short check a few days earlier would have caught it.",
+          "Smaller issues add up as well. A changed employer, a new plan year or a second insurance that nobody mentioned can all change who pays first. Each one is easy to fix before the visit and slow to fix afterward.",
+        ],
+      },
+      {
+        heading: "Tips for a smooth process",
+        body: [
+          "Keep a short script for the front desk, so every patient is asked the same questions in the same friendly way. Record who completed each check and what they found, so a colleague can pick it up if you are out. When something looks wrong, call the patient early and give them time to sort it out with their plan.",
         ],
       },
     ],
