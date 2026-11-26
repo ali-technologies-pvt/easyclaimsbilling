@@ -41,7 +41,7 @@ export function ResultsBand() {
             </div>
           </RevealItem>
 
-          <RevealItem as="li" className={cn(tileBase, "bg-lime text-primary")}>
+          <RevealItem as="li" className={cn(tileBase, "bg-highlight text-primary")}>
             <p className="text-lg font-medium">{accepted.label}</p>
             <p className={number}>
               <StatCounter value={accepted.value} suffix={accepted.suffix} />
@@ -63,7 +63,7 @@ export function ResultsBand() {
             </div>
           </RevealItem>
 
-          <RevealItem as="li" className={cn(tileBase, "bg-sun text-primary")}>
+          <RevealItem as="li" className={cn(tileBase, "bg-sky text-primary")}>
             <p className="text-lg font-medium">{servicesCount.label}</p>
             <p className={number}>
               <StatCounter value={servicesCount.value} suffix={servicesCount.suffix} />

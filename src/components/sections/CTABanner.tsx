@@ -43,7 +43,7 @@ export function CTABanner() {
           <ul className="mt-8 space-y-3">
             {promises.map((item) => (
               <li key={item} className="flex items-start gap-3">
-                <Check aria-hidden="true" className="text-lime mt-1 size-5 shrink-0" />
+                <Check aria-hidden="true" className="text-highlight mt-1 size-5 shrink-0" />
                 <span className="text-background/90">{item}</span>
               </li>
             ))}

@@ -10,12 +10,10 @@
   --color-secondary: #0a5aa4;
   --color-accent: #047570;
   --color-accent-bright: #069791;
-  /* Fresh highlight and soft section tints. Text on all of these is navy or dark text. */
-  --color-lime: #c6f26a;
+  /* Light teal highlight and soft brand tints (from the logo blue and teal). Text on them is navy. */
+  --color-highlight: #6fd8cf;
   --color-mint: #d9f4ec;
   --color-sky: #d9eafb;
-  --color-sun: #fff1c4;
-  --color-blush: #fde3da;
   --color-background: #ffffff;
   --color-surface: #f2f8fa;
   --color-text: #0f1f3d;

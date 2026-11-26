@@ -26,8 +26,6 @@ export const slugify = (value: string) =>
 export const tints = [
   { bg: "bg-mint", icon: "text-accent" },
   { bg: "bg-sky", icon: "text-secondary" },
-  { bg: "bg-sun", icon: "text-primary" },
-  { bg: "bg-blush", icon: "text-primary" },
 ] as const;
 
 export const tintAt = (index: number) => tints[index % tints.length];

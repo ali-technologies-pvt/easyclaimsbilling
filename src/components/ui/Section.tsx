@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 
 export type SectionTone =
-  "background" | "surface" | "tint" | "dark" | "blue" | "teal" | "mint" | "sky" | "sun";
+  "background" | "surface" | "tint" | "dark" | "blue" | "teal" | "mint" | "sky";
 
 const tones: Record<SectionTone, string> = {
   background: "bg-background text-text",
@@ -14,7 +14,6 @@ const tones: Record<SectionTone, string> = {
   teal: "on-dark bg-accent text-background",
   mint: "bg-mint text-text",
   sky: "bg-sky text-text",
-  sun: "bg-sun text-text",
 };
 
 type SectionProps = {

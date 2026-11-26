@@ -75,7 +75,7 @@ function HeroCards() {
 
       {/* 3. Lime stat */}
       <li
-        className="rise-in bg-lime text-primary flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
+        className="rise-in bg-highlight text-primary flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
         style={delay("0.86s")}
       >
         <p className="text-sm leading-snug font-medium">{accepted.label}</p>
@@ -89,7 +89,7 @@ function HeroCards() {
         className="rise-in bg-secondary text-background flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
         style={delay("0.94s")}
       >
-        <ArrowUpRight aria-hidden="true" className="text-lime size-6" />
+        <ArrowUpRight aria-hidden="true" className="text-highlight size-6" />
         <p className="text-lg leading-snug font-semibold text-balance">
           Coding, claims and follow-up, handled by one team that knows your practice.
         </p>
@@ -118,7 +118,7 @@ export function Hero() {
             <MaskedLines
               delay={0.1}
               lines={["Get paid faster,", "with fewer denials."]}
-              className="[&>*:last-child]:text-lime text-[clamp(2.5rem,1.1rem+4.4vw,5.25rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
+              className="[&>*:last-child]:text-highlight text-[clamp(2.5rem,1.1rem+4.4vw,5.25rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
             <p
               className="rise-in text-background/90 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
@@ -128,7 +128,7 @@ export function Hero() {
               patients instead of paperwork.
             </p>
             <div className="rise-in mt-9 flex flex-wrap items-center gap-3" style={delay("0.62s")}>
-              <Button href={site.cta.primary.href} variant="lime" size="lg" arrow>
+              <Button href={site.cta.primary.href} variant="highlight" size="lg" arrow>
                 {site.cta.primary.label}
               </Button>
               <Button

@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { process } from "@/data/home";
 
-const colors = ["bg-lime", "bg-mint", "bg-sky", "bg-sun"];
+const colors = ["bg-highlight", "bg-mint", "bg-sky", "bg-surface"];
 
 /** Four steps as colorful cards on a navy band. */
 export function ProcessSteps() {
