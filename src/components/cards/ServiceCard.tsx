@@ -9,7 +9,7 @@ export function ServiceCard({ service }: { service: ServiceSummary }) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group border-border bg-background rounded-card shadow-soft ease-out-soft hover:border-secondary/40 hover:shadow-lift flex h-full flex-col border p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1"
+      className="group border-border bg-background shadow-soft ease-out-soft hover:border-secondary/40 hover:shadow-lift flex h-full flex-col rounded-3xl border p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1"
     >
       <span
         className={cn(

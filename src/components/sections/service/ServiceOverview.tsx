@@ -8,14 +8,14 @@ import type { ServiceContent } from "@/data/service-content";
 export function ServiceOverview({ content }: { content: ServiceContent }) {
   const image = images[content.overviewImage];
   return (
-    <Section tone="surface">
+    <Section tone="background">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <ImageSlot
             image={image}
             parallax
             sizes="(min-width: 1024px) 560px, 92vw"
-            className="rounded-panel aspect-[4/3] w-full"
+            className="aspect-[4/3] w-full rounded-3xl"
           />
         </Reveal>
         <Reveal delay={0.1}>

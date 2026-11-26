@@ -20,9 +20,11 @@ export function ServiceWhoFor({ content }: { content: ServiceContent }) {
             <RevealItem
               as="li"
               key={item.title}
-              className="border-border bg-surface rounded-card flex gap-4 border p-6"
+              className="bg-mint even:bg-sky flex gap-4 rounded-3xl p-6"
             >
-              <UserRound aria-hidden="true" className="text-secondary mt-0.5 size-6 shrink-0" />
+              <span className="bg-background text-secondary grid size-11 shrink-0 place-items-center rounded-full">
+                <UserRound aria-hidden="true" className="size-5" />
+              </span>
               <div>
                 <h3 className="text-h4 text-primary font-semibold">{item.title}</h3>
                 <p className="text-text-muted mt-1.5">{item.text}</p>

@@ -56,31 +56,34 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   return (
     <>
       <article>
-        <header className="bg-background pt-8 pb-10 md:pt-12">
-          <Container>
-            <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
+        <header className="px-3 pt-3 sm:px-5 sm:pt-4">
+          <div className="on-dark bg-primary text-background mx-auto max-w-[1760px] rounded-[1.75rem] px-6 py-12 sm:rounded-[2.25rem] sm:px-10 lg:px-14 lg:py-16">
+            <Breadcrumbs
+              items={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+              inverted
+            />
             <div className="mx-auto mt-10 max-w-3xl">
               <p className="text-small flex flex-wrap gap-x-4">
                 <Link
                   href={`/blog/category/${slugify(post.category)}`}
-                  className="text-accent font-semibold hover:underline"
+                  className="text-highlight font-semibold hover:underline"
                 >
                   {post.category}
                 </Link>
-                <span className="text-text-muted">{formatDate(post.date)}</span>
-                <span className="text-text-muted">{post.readingMinutes} min read</span>
+                <span className="text-background/80">{formatDate(post.date)}</span>
+                <span className="text-background/80">{post.readingMinutes} min read</span>
               </p>
-              <h1 className="text-h1 text-primary mt-4 font-semibold text-balance">{post.title}</h1>
-              <p className="text-text-muted mt-5 text-xl text-pretty">{post.intro}</p>
+              <h1 className="text-h1 mt-4 font-semibold text-balance">{post.title}</h1>
+              <p className="text-background/90 mt-5 text-xl text-pretty">{post.intro}</p>
             </div>
-          </Container>
+          </div>
         </header>
-        <Container>
+        <Container className="pt-10">
           <ImageSlot
             image={post.image}
             priority
             sizes="(min-width: 1024px) 1100px, 94vw"
-            className="rounded-panel mx-auto aspect-[16/8] w-full max-w-5xl"
+            className="mx-auto aspect-[16/8] w-full max-w-5xl rounded-3xl"
           />
         </Container>
         <Container className="pt-14 pb-20 md:pb-24">

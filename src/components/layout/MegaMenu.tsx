@@ -9,6 +9,7 @@ import { FadeImage } from "@/components/ui/FadeImage";
 import { images } from "@/data/images";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
+import { cn, tintAt } from "@/lib/utils";
 import { useGridKeys } from "./useGridKeys";
 
 const COLUMNS = 3;
@@ -30,7 +31,7 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
       id={id}
       role="region"
       aria-label="Services menu"
-      className="glass shadow-lift rounded-panel bg-background/90 p-4 sm:p-6"
+      className="shadow-lift bg-background border-border rounded-[2rem] border p-4 sm:p-6"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <div>
@@ -40,14 +41,20 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
             className="grid grid-cols-3 gap-x-2 gap-y-1"
             aria-label="All services"
           >
-            {services.map((service) => (
+            {services.map((service, index) => (
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
                   onClick={onNavigate}
                   className="group hover:bg-surface focus-visible:bg-surface flex h-full items-start gap-3 rounded-xl p-3 transition-colors duration-200"
                 >
-                  <span className="bg-surface text-secondary group-hover:bg-primary group-hover:text-background group-focus-visible:bg-primary group-focus-visible:text-background mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg transition-[transform,background-color,color] duration-200">
+                  <span
+                    className={cn(
+                      "group-hover:bg-primary group-hover:text-background group-focus-visible:bg-primary group-focus-visible:text-background mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl transition-[transform,background-color,color] duration-200",
+                      tintAt(index).bg,
+                      tintAt(index).icon,
+                    )}
+                  >
                     <Icon name={service.icon} className="size-5" />
                   </span>
                   <span className="min-w-0">
@@ -77,7 +84,7 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
           </div>
         </div>
 
-        <aside className="rounded-card bg-primary text-background relative flex min-h-64 flex-col justify-end overflow-hidden p-6">
+        <aside className="bg-primary text-background relative flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl p-6">
           {featured.src && (
             <>
               <FadeImage
@@ -100,7 +107,7 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
             </p>
             <Button
               href={site.cta.primary.href}
-              variant="inverse"
+              variant="highlight"
               arrow
               onClick={onNavigate}
               className="mt-5 w-full"

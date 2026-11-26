@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { cn, tintAt } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { aboutStory, mission, team, values } from "@/data/about";
 import { images } from "@/data/images";
@@ -37,13 +38,13 @@ export default function AboutPage() {
         image={images.aboutTeam}
       />
 
-      <Section tone="surface">
+      <Section tone="background">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
             <ImageSlot
               image={images.homeWhy}
               sizes="(min-width: 1024px) 560px, 92vw"
-              className="rounded-panel aspect-[4/3] w-full"
+              className="aspect-[4/3] w-full rounded-3xl"
               position="75% 40%"
             />
           </Reveal>
@@ -62,13 +63,18 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="dark">
-        <Container className="px-0 sm:px-0 lg:px-0">
-          <Reveal>
-            <SectionHeading inverted title={mission.heading} description={mission.text} />
-          </Reveal>
-        </Container>
-      </Section>
+      <div className="bg-background px-3 sm:px-5">
+        <Section
+          tone="dark"
+          className="mx-auto max-w-[1760px] rounded-[1.75rem] sm:rounded-[2.25rem]"
+        >
+          <Container className="px-0 sm:px-0 lg:px-0">
+            <Reveal>
+              <SectionHeading inverted title={mission.heading} description={mission.text} />
+            </Reveal>
+          </Container>
+        </Section>
+      </div>
 
       <Section tone="background">
         <Reveal>
@@ -82,9 +88,11 @@ export default function AboutPage() {
           className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           stagger={0.07}
         >
-          {values.map((v) => (
-            <RevealItem as="li" key={v.title} className="border-border rounded-card border p-6">
-              <v.icon aria-hidden="true" className="text-secondary size-7" />
+          {values.map((v, index) => (
+            <RevealItem as="li" key={v.title} className={cn("rounded-3xl p-7", tintAt(index).bg)}>
+              <span className="bg-background text-secondary grid size-12 place-items-center rounded-2xl">
+                <v.icon aria-hidden="true" className="size-6" />
+              </span>
               <h3 className="text-h4 text-primary mt-4 font-semibold">{v.title}</h3>
               <p className="text-text-muted mt-2">{v.text}</p>
             </RevealItem>
@@ -92,7 +100,7 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
-      <Section tone="surface">
+      <Section tone="sky">
         <Reveal>
           <SectionHeading
             title="The people you will work with"
@@ -108,7 +116,7 @@ export default function AboutPage() {
             <RevealItem
               as="li"
               key={member.name}
-              className="bg-background border-border rounded-card border p-6"
+              className="bg-background border-border rounded-3xl border p-7"
             >
               <span
                 aria-hidden="true"

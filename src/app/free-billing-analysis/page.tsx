@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { LazyContactForm } from "@/components/sections/LazyContactForm";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { images } from "@/data/images";
 import { formNotice } from "@/data/site";
 
 const title = "Request a Free Billing Analysis";
@@ -43,20 +43,13 @@ const included = [
 export default function FreeAnalysisPage() {
   return (
     <>
-      <section className="bg-background pt-8 pb-10 md:pt-12">
-        <Container>
-          <Breadcrumbs items={[{ label: "Free billing analysis" }]} />
-          <div className="mt-10 max-w-3xl">
-            <h1 className="text-h1 text-primary font-semibold text-balance">
-              See where your revenue is leaking
-            </h1>
-            <p className="text-text-muted mt-5 text-xl text-pretty">
-              Our free analysis shows what is slowing your payments and what to fix first. There is
-              no cost and no obligation to switch.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Free billing analysis" }]}
+        title="See where your revenue is leaking"
+        intro="Our free analysis shows what is slowing your payments and what to fix first. There is no cost and no obligation to switch."
+        image={images.homeResults}
+        actions={false}
+      />
       <Section tone="background" className="pt-10 md:pt-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
@@ -86,7 +79,7 @@ export default function FreeAnalysisPage() {
             </ol>
           </div>
           <Reveal className="lg:col-span-6" delay={0.1}>
-            <div className="border-border bg-background rounded-panel shadow-lift border p-6 sm:p-8">
+            <div className="border-border bg-background shadow-lift rounded-3xl border p-6 sm:p-8">
               <h2 className="text-h3 text-primary font-semibold">Request your analysis</h2>
               <p className="text-text-muted text-small mt-1 mb-6">{formNotice}</p>
               <LazyContactForm endpoint="/api/demo" />

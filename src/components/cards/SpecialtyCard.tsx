@@ -12,7 +12,7 @@ export function SpecialtyCard({ specialty }: { specialty: Specialty }) {
   return (
     <Link
       href={`/specialties/${specialty.slug}`}
-      className="group border-border bg-background rounded-card shadow-soft ease-out-soft hover:shadow-lift flex h-full flex-col overflow-hidden border transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
+      className="group border-border bg-background shadow-soft ease-out-soft hover:shadow-lift flex h-full flex-col overflow-hidden rounded-3xl border transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
     >
       {image.src && (
         <div className="overflow-hidden">

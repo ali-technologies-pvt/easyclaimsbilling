@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 import { MegaMenu } from "./MegaMenu";
 import { SpecialtiesMegaMenu } from "./SpecialtiesMegaMenu";
@@ -121,118 +120,120 @@ export function Header() {
       onBlur={onHeaderBlur}
       className="group/header sticky top-0 z-50 h-20"
     >
-      {/* Background bar. It shrinks with transform only, so it stays smooth. */}
-      <div
-        aria-hidden="true"
-        className="ease-out-soft pointer-events-none absolute inset-x-0 top-0 h-20 origin-top transition-transform duration-300 group-data-[scrolled=true]/header:scale-y-80"
-      >
-        <div className="bg-background absolute inset-0" />
-        <div className="glass shadow-soft absolute inset-0 border-x-0 border-t-0 opacity-0 transition-opacity duration-300 group-data-[scrolled=true]/header:opacity-100" />
-        <motion.div
-          style={{ scaleX: reduce ? 0 : progress }}
-          className="bg-accent-bright absolute bottom-0 left-0 h-0.5 w-full origin-left"
-        />
-      </div>
+      {/* Floating pill. Glass is allowed on the header. */}
+      <div className="mx-auto h-full max-w-[1760px] px-3 pt-2 sm:px-5">
+        <div className="group-data-[scrolled=true]/header:shadow-lift relative flex h-16 items-center justify-between gap-6 rounded-full border border-transparent px-4 transition-[box-shadow,border-color,background-color] duration-300 lg:pr-3 lg:pl-7">
+          <div
+            aria-hidden="true"
+            className="bg-background border-border pointer-events-none absolute inset-0 overflow-hidden rounded-full border"
+          >
+            <div className="glass absolute inset-0 opacity-0 transition-opacity duration-300 group-data-[scrolled=true]/header:opacity-100" />
+            <motion.div
+              style={{ scaleX: reduce ? 0 : progress }}
+              className="bg-accent-bright absolute bottom-0 left-0 h-0.5 w-full origin-left"
+            />
+          </div>
 
-      <Container className="ease-out-soft relative flex h-20 items-center justify-between gap-6 transition-transform duration-300 group-data-[scrolled=true]/header:-translate-y-2">
-        <Logo
-          priority
-          className="ease-out-soft w-[10.5rem] origin-left transition-transform duration-300 group-data-[scrolled=true]/header:scale-90 lg:w-[12rem]"
-        />
+          <Logo priority className="relative w-[9.5rem] lg:w-[11rem]" />
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center">
-            {mainNav.map((item) => {
-              const active = isActive(item.href);
-              if (!item.hasMenu) {
+          <nav aria-label="Primary" className="relative hidden lg:block">
+            <ul className="flex items-center">
+              {mainNav.map((item) => {
+                const active = isActive(item.href);
+                if (!item.hasMenu) {
+                  return (
+                    <li key={item.href} onMouseEnter={closeMenu}>
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(linkClasses, active && "text-primary after:scale-x-100")}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                }
+                const key = keyFor(item.href);
                 return (
-                  <li key={item.href} onMouseEnter={closeMenu}>
+                  <li
+                    key={item.href}
+                    ref={(el) => {
+                      itemRefs.current[key] = el;
+                    }}
+                    className="flex items-center"
+                    onMouseEnter={() => openMenu(key)}
+                    onMouseLeave={scheduleClose}
+                  >
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn(linkClasses, active && "text-primary after:scale-x-100")}
+                      onKeyDown={(e) => onTriggerKeyDown(e, key)}
+                      className={cn(
+                        linkClasses,
+                        "pr-1",
+                        active && "text-primary after:scale-x-100",
+                      )}
                     >
                       {item.label}
                     </Link>
+                    <button
+                      ref={(el) => {
+                        chevronRefs.current[key] = el;
+                      }}
+                      type="button"
+                      aria-label={`Show ${key} menu`}
+                      aria-expanded={openKey === key}
+                      aria-controls={MENU_IDS[key]}
+                      onClick={() => (openKey === key ? closeMenu() : openMenu(key))}
+                      onKeyDown={(e) => onTriggerKeyDown(e, key)}
+                      className="text-text hover:text-primary grid size-11 place-items-center rounded-full transition-colors"
+                    >
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={cn(
+                          "ease-out-soft size-4 transition-transform duration-300",
+                          openKey === key && "rotate-180",
+                        )}
+                      />
+                    </button>
                   </li>
                 );
-              }
-              const key = keyFor(item.href);
-              return (
-                <li
-                  key={item.href}
-                  ref={(el) => {
-                    itemRefs.current[key] = el;
-                  }}
-                  className="flex items-center"
-                  onMouseEnter={() => openMenu(key)}
-                  onMouseLeave={scheduleClose}
-                >
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onKeyDown={(e) => onTriggerKeyDown(e, key)}
-                    className={cn(linkClasses, "pr-1", active && "text-primary after:scale-x-100")}
-                  >
-                    {item.label}
-                  </Link>
-                  <button
-                    ref={(el) => {
-                      chevronRefs.current[key] = el;
-                    }}
-                    type="button"
-                    aria-label={`Show ${key} menu`}
-                    aria-expanded={openKey === key}
-                    aria-controls={MENU_IDS[key]}
-                    onClick={() => (openKey === key ? closeMenu() : openMenu(key))}
-                    onKeyDown={(e) => onTriggerKeyDown(e, key)}
-                    className="text-text hover:text-primary grid size-11 place-items-center rounded-full transition-colors"
-                  >
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={cn(
-                        "ease-out-soft size-4 transition-transform duration-300",
-                        openKey === key && "rotate-180",
-                      )}
-                    />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+              })}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-2 lg:gap-4" onMouseEnter={closeMenu}>
-          <a
-            href={site.phone.href}
-            className="text-primary hover:text-secondary hidden min-h-11 items-center gap-2 rounded-full px-2 text-[0.9375rem] font-semibold transition-colors xl:inline-flex"
-          >
-            <Phone aria-hidden="true" className="text-accent size-4" />
-            {site.phone.display}
-          </a>
-          <Button href={site.cta.primary.href} className="max-lg:hidden">
-            {site.cta.primary.label}
-          </Button>
+          <div className="relative flex items-center gap-2 lg:gap-4" onMouseEnter={closeMenu}>
+            <a
+              href={site.phone.href}
+              className="text-primary hover:text-secondary hidden min-h-11 items-center gap-2 rounded-full px-2 text-[0.9375rem] font-semibold transition-colors xl:inline-flex"
+            >
+              <Phone aria-hidden="true" className="text-accent size-4" />
+              {site.phone.display}
+            </a>
+            <Button href={site.cta.primary.href} className="rounded-full max-lg:hidden">
+              {site.cta.primary.label}
+            </Button>
 
-          <a
-            href={site.phone.href}
-            aria-label={`Call ${site.phone.display}`}
-            className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
-          >
-            <Phone aria-hidden="true" className="size-5" />
-          </a>
-          <button
-            ref={drawerTriggerRef}
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={drawerOpen}
-            onClick={() => setDrawerOpen(true)}
-            className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
-          >
-            <Menu aria-hidden="true" className="size-6" />
-          </button>
+            <a
+              href={site.phone.href}
+              aria-label={`Call ${site.phone.display}`}
+              className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
+            >
+              <Phone aria-hidden="true" className="size-5" />
+            </a>
+            <button
+              ref={drawerTriggerRef}
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen(true)}
+              className="text-primary hover:bg-surface grid size-11 place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-95 lg:hidden"
+            >
+              <Menu aria-hidden="true" className="size-6" />
+            </button>
+          </div>
         </div>
-      </Container>
+      </div>
 
       {/* Mega menu (desktop). It overlaps the bar slightly so the pointer never leaves it. */}
       <AnimatePresence>
@@ -248,13 +249,13 @@ export function Header() {
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
           >
-            <Container>
+            <div className="mx-auto max-w-[1760px] px-3 sm:px-5">
               {openKey === "specialties" ? (
                 <SpecialtiesMegaMenu id={MENU_IDS.specialties} onNavigate={closeMenu} />
               ) : (
                 <MegaMenu id={MENU_IDS.services} onNavigate={closeMenu} />
               )}
-            </Container>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -47,7 +47,7 @@ export function SpecialtiesMegaMenu({ id, onNavigate }: Props) {
       id={id}
       role="region"
       aria-label="Specialties menu"
-      className="glass shadow-lift rounded-panel bg-background/90 p-4 sm:p-6"
+      className="shadow-lift bg-background border-border rounded-[2rem] border p-4 sm:p-6"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
         <div>
@@ -90,7 +90,7 @@ export function SpecialtiesMegaMenu({ id, onNavigate }: Props) {
           </div>
         </div>
 
-        <aside className="rounded-card bg-primary text-background flex flex-col justify-end p-6">
+        <aside className="bg-primary text-background flex flex-col justify-end rounded-3xl p-6">
           <p className="text-h4 leading-snug font-semibold text-balance">
             Don&apos;t see your specialty?
           </p>
@@ -100,7 +100,7 @@ export function SpecialtiesMegaMenu({ id, onNavigate }: Props) {
           </p>
           <Button
             href={site.cta.secondary.href}
-            variant="inverse"
+            variant="highlight"
             arrow
             onClick={onNavigate}
             className="mt-5 w-full"

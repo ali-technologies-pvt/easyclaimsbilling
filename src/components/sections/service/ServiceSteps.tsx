@@ -6,7 +6,7 @@ import type { ServiceContent } from "@/data/service-content";
 /** Vertical timeline: a numbered marker on a line, one step per row. */
 export function ServiceSteps({ content }: { content: ServiceContent }) {
   return (
-    <Section tone="surface">
+    <Section tone="sky">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
@@ -23,7 +23,7 @@ export function ServiceSteps({ content }: { content: ServiceContent }) {
               {index < content.steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="bg-border absolute top-14 bottom-0 left-6 w-px"
+                  className="bg-primary/20 absolute top-14 bottom-0 left-6 w-px"
                 />
               )}
               <span className="bg-primary text-background relative grid size-12 shrink-0 place-items-center rounded-full font-semibold">

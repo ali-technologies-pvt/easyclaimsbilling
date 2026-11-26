@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { cn, tintAt } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ServiceContent } from "@/data/service-content";
 
@@ -24,13 +25,15 @@ export function ServiceFeatures({ content, title }: { content: ServiceContent; t
           <RevealItem
             as="li"
             key={feature.title}
-            className={`border-border bg-background rounded-card shadow-soft ease-out-soft hover:shadow-lift border p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 ${
-              content.features.length % 3 === 1 && index === content.features.length - 1
-                ? "lg:col-span-3"
-                : ""
-            }`}
+            className={cn(
+              "ease-out-soft rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1",
+              tintAt(index + Math.floor(index / 2)).bg,
+              content.features.length % 3 === 1 &&
+                index === content.features.length - 1 &&
+                "lg:col-span-3",
+            )}
           >
-            <span className="bg-surface text-accent grid size-10 place-items-center rounded-full">
+            <span className="bg-background text-accent grid size-11 place-items-center rounded-full">
               <Check aria-hidden="true" className="size-5" strokeWidth={2} />
             </span>
             <h3 className="text-h4 text-primary mt-4 font-semibold">{feature.title}</h3>
