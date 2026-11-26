@@ -41,8 +41,8 @@ Verification after every phase:
 ## Phase 4: Specialties
 - [x] `/src/data/specialties.ts` with all 55 entries and unique descriptions (done in Phase 2)
 - [x] Reusable `SpecialtyCard` (done in Phase 2)
-- [ ] Slider on homepage and on every service page
-- [ ] `/specialties` grid page with search
+- [x] Slider on homepage and on every service page
+- [x] `/specialties` grid page with search, plus `/specialties/[slug]` detail pages
 
 ## Phase 5: Remaining pages
 - [ ] About

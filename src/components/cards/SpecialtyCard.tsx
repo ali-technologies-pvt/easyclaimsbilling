@@ -9,7 +9,7 @@ export function SpecialtyCard({ specialty }: { specialty: Specialty }) {
   const image = specialtyImage(specialty.slug, specialty.name);
   return (
     <Link
-      href={`/specialties?search=${encodeURIComponent(specialty.name)}`}
+      href={`/specialties/${specialty.slug}`}
       className="group border-border bg-background rounded-card shadow-soft ease-out-soft hover:shadow-lift flex h-full flex-col overflow-hidden border transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
     >
       {image.src && (
