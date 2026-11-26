@@ -34,7 +34,7 @@ export function StatementReveal() {
   const words = statement.split(" ");
 
   return (
-    <section className="bg-background pt-28 pb-8 md:pt-40">
+    <section className="bg-background pt-24 pb-12 md:pt-32 md:pb-16">
       <Container>
         <p
           ref={ref}

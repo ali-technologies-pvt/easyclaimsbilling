@@ -2,7 +2,8 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 
-export type SectionTone = "background" | "surface" | "tint" | "dark" | "blue" | "teal";
+export type SectionTone =
+  "background" | "surface" | "tint" | "dark" | "blue" | "teal" | "mint" | "sky" | "sun";
 
 const tones: Record<SectionTone, string> = {
   background: "bg-background text-text",
@@ -11,6 +12,9 @@ const tones: Record<SectionTone, string> = {
   dark: "on-dark bg-primary text-background",
   blue: "on-dark bg-secondary text-background",
   teal: "on-dark bg-accent text-background",
+  mint: "bg-mint text-text",
+  sky: "bg-sky text-text",
+  sun: "bg-sun text-text",
 };
 
 type SectionProps = {

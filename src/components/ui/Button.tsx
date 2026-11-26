@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "lime";
 type Size = "md" | "lg";
 
 const base =
@@ -29,6 +29,10 @@ const variants: Record<Variant, { root: string; fill: string }> = {
   inverse: {
     root: "bg-background text-primary border border-background hover:text-background",
     fill: "bg-accent",
+  },
+  lime: {
+    root: "bg-lime text-primary border border-lime",
+    fill: "bg-background",
   },
   ghost: {
     root: "bg-transparent text-accent border border-transparent px-2 hover:text-primary",

@@ -1,33 +1,42 @@
-import { ProgressLine } from "@/components/ui/ProgressLine";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { process } from "@/data/home";
 
-/** Four steps across the page, with a line that fills as you scroll. */
+const colors = ["bg-lime", "bg-mint", "bg-sky", "bg-sun"];
+
+/** Four steps as colorful cards on a navy band. */
 export function ProcessSteps() {
   return (
-    <Section tone="teal" className="relative z-10 -mt-10 rounded-t-[2.5rem]">
-      <Reveal>
-        <SectionHeading inverted title={process.heading} description={process.description} />
-      </Reveal>
-      <ProgressLine axis="x" inverted className="mt-16">
+    <div className="bg-background px-3 sm:px-5">
+      <Section
+        tone="dark"
+        className="mx-auto max-w-[1760px] rounded-[1.75rem] sm:rounded-[2.25rem]"
+      >
+        <Reveal>
+          <SectionHeading inverted title={process.heading} description={process.description} />
+        </Reveal>
         <RevealGroup
           as="ol"
-          className="grid gap-12 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
-          stagger={0.12}
+          className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          stagger={0.1}
         >
-          {process.steps.map(({ title, text }, index) => (
-            <RevealItem as="li" key={title}>
-              <span className="text-background text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-none font-semibold tabular-nums">
-                {index + 1}
-              </span>
-              <h3 className="text-h4 text-background mt-5 font-semibold">{title}</h3>
-              <p className="text-background/90 mt-2">{text}</p>
+          {process.steps.map(({ title, text, icon: StepIcon }, index) => (
+            <RevealItem as="li" key={title} className="h-full">
+              <div className={`${colors[index]} text-primary flex h-full flex-col rounded-3xl p-7`}>
+                <span className="flex items-center justify-between">
+                  <span className="bg-primary text-background grid size-11 place-items-center rounded-full text-lg font-semibold tabular-nums">
+                    {index + 1}
+                  </span>
+                  <StepIcon aria-hidden="true" className="size-7" strokeWidth={1.75} />
+                </span>
+                <h3 className="text-h4 mt-12 font-semibold">{title}</h3>
+                <p className="mt-2">{text}</p>
+              </div>
             </RevealItem>
           ))}
         </RevealGroup>
-      </ProgressLine>
-    </Section>
+      </Section>
+    </div>
   );
 }

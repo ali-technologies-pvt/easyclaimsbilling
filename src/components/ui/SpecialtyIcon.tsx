@@ -1,5 +1,5 @@
 import { fallbackSpecialtyIcon, specialtyIcons } from "@/data/specialty-icons";
-import { cn } from "@/lib/utils";
+import { cn, tintFor } from "@/lib/utils";
 
 /** Rounded icon tile for a specialty. The icon is decorative; the name is always next to it. */
 export function SpecialtyIcon({
@@ -12,11 +12,14 @@ export function SpecialtyIcon({
   iconClassName?: string;
 }) {
   const Icon = specialtyIcons[name] ?? fallbackSpecialtyIcon;
+  const tint = tintFor(name);
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "bg-surface text-accent grid size-11 shrink-0 place-items-center rounded-xl transition-[transform,background-color,color] duration-200",
+        "grid size-11 shrink-0 place-items-center rounded-xl transition-[transform,background-color,color] duration-200",
+        tint.bg,
+        tint.icon,
         className,
       )}
     >

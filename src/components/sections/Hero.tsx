@@ -1,9 +1,7 @@
-"use client";
-
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, type CSSProperties } from "react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
+import { FadeImage } from "@/components/ui/FadeImage";
 import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { StatCounter } from "@/components/ui/StatCounter";
@@ -11,97 +9,153 @@ import { heroStats } from "@/data/home";
 import { images } from "@/data/images";
 import { site } from "@/data/site";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const delay = (value: string) => ({ "--delay": value }) as CSSProperties;
+
+const sampleClaims = [
+  { label: "Claim 4821", status: "Paid", amount: "$320" },
+  { label: "Claim 4822", status: "Paid", amount: "$150" },
+  { label: "Claim 4823", status: "Resubmitted", amount: "$210" },
+];
+
+/** Cards under the headline. Each one shows something we actually do. */
+function HeroCards() {
+  const accepted = heroStats[0];
+  const faster = heroStats[1];
+  const photo = images.heroInset;
+  return (
+    <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
+      {/* 1. Sample claims card (decorative preview, not real data) */}
+      <li
+        aria-hidden="true"
+        className="rise-in bg-background text-text w-60 shrink-0 snap-start rounded-3xl p-4 md:w-auto"
+        style={delay("0.7s")}
+      >
+        <div>
+          <p className="text-text-muted text-xs">Paid this month</p>
+          <p className="text-primary mt-0.5 text-2xl font-semibold tabular-nums">
+            $48,200 <span className="text-text-muted text-sm font-medium">/ $52,000</span>
+          </p>
+          <div className="bg-mint mt-2.5 h-2 overflow-hidden rounded-full">
+            <div className="bg-accent h-full w-[92%] rounded-full" />
+          </div>
+          <ul className="mt-3 space-y-1.5">
+            {sampleClaims.map((claim) => (
+              <li
+                key={claim.label}
+                className="bg-surface flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs"
+              >
+                <span className="text-primary font-medium">{claim.label}</span>
+                <span className="text-text-muted">{claim.status}</span>
+                <span className="text-primary font-semibold tabular-nums">{claim.amount}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+
+      {/* 2. Photo card */}
+      <li
+        className="rise-in relative min-h-52 w-60 shrink-0 snap-start overflow-hidden rounded-3xl md:w-auto"
+        style={delay("0.78s")}
+      >
+        {photo.src && (
+          <FadeImage
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(min-width: 1024px) 18vw, 240px"
+            className="object-cover"
+          />
+        )}
+        <span className="bg-background text-primary absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold">
+          <BadgeCheck aria-hidden="true" className="text-accent size-4" />
+          Denial fixed and paid
+        </span>
+      </li>
+
+      {/* 3. Lime stat */}
+      <li
+        className="rise-in bg-lime text-primary flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
+        style={delay("0.86s")}
+      >
+        <p className="text-sm leading-snug font-medium">{accepted.label}</p>
+        <p className="text-[clamp(2.75rem,2rem+2vw,3.5rem)] leading-none font-semibold">
+          <StatCounter value={accepted.value} suffix={accepted.suffix} />
+        </p>
+      </li>
+
+      {/* 4. Statement */}
+      <li
+        className="rise-in bg-secondary text-background flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
+        style={delay("0.94s")}
+      >
+        <ArrowUpRight aria-hidden="true" className="text-lime size-6" />
+        <p className="text-lg leading-snug font-semibold text-balance">
+          Coding, claims and follow-up, handled by one team that knows your practice.
+        </p>
+      </li>
+
+      {/* 5. Mint stat */}
+      <li
+        className="rise-in bg-mint text-primary flex min-h-52 w-60 shrink-0 snap-start flex-col justify-between rounded-3xl p-5 md:w-auto"
+        style={delay("1.02s")}
+      >
+        <p className="text-sm leading-snug font-medium">{faster.label}</p>
+        <p className="text-[clamp(2.75rem,2rem+2vw,3.5rem)] leading-none font-semibold">
+          <StatCounter value={faster.value} suffix={faster.suffix} />
+        </p>
+      </li>
+    </ul>
+  );
+}
 
 export function Hero() {
-  const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
-
   return (
-    <>
-      <section ref={sectionRef} className="on-dark bg-primary text-background relative">
-        <div className="grid lg:min-h-[max(44rem,calc(100svh-4rem))] lg:grid-cols-2">
-          <div className="flex items-center px-5 pt-16 pb-24 sm:px-8 lg:pt-24 lg:pr-16 lg:pb-32 lg:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-            <motion.div
-              className="max-w-[44rem]"
-              style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
+    <section className="px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="on-dark bg-primary text-background relative mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+        <div className="grid lg:grid-cols-12">
+          <div className="px-6 pt-12 pb-10 sm:px-10 lg:col-span-7 lg:px-14 lg:pt-20 lg:pb-16">
+            <MaskedLines
+              delay={0.1}
+              lines={["Get paid faster,", "with fewer denials."]}
+              className="[&>*:last-child]:text-lime text-[clamp(2.5rem,1.1rem+4.4vw,5.25rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
+            />
+            <p
+              className="rise-in text-background/90 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
+              style={delay("0.5s")}
             >
-              <MaskedLines
-                delay={0.1}
-                lines={["Get paid faster,", "with fewer denials."]}
-                className="text-[clamp(2.5rem,1.1rem+4.2vw,5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
-              />
-              <p
-                className="rise-in text-background/85 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
-                style={{ "--delay": "0.5s" } as CSSProperties}
+              We take care of your claims, follow-up and payer calls, so you can spend your day with
+              patients instead of paperwork.
+            </p>
+            <div className="rise-in mt-9 flex flex-wrap items-center gap-3" style={delay("0.62s")}>
+              <Button href={site.cta.primary.href} variant="lime" size="lg" arrow>
+                {site.cta.primary.label}
+              </Button>
+              <Button
+                href={site.cta.secondary.href}
+                variant="ghost"
+                size="lg"
+                className="text-background hover:text-background/80 px-4"
               >
-                We take care of your claims, follow-up and payer calls, so you can spend your day
-                with patients instead of paperwork.
-              </p>
-              <div
-                className="rise-in mt-9 flex flex-wrap items-center gap-3"
-                style={{ "--delay": "0.65s" } as CSSProperties}
-              >
-                <Button href={site.cta.primary.href} variant="inverse" size="lg" arrow>
-                  {site.cta.primary.label}
-                </Button>
-                <Button
-                  href={site.cta.secondary.href}
-                  variant="ghost"
-                  size="lg"
-                  className="text-background hover:text-background/80 px-4"
-                >
-                  {site.cta.secondary.label}
-                </Button>
-              </div>
-            </motion.div>
+                {site.cta.secondary.label}
+              </Button>
+            </div>
           </div>
 
-          <div className="relative min-h-[26rem] overflow-hidden lg:min-h-full">
-            <motion.div
-              className="absolute inset-0"
-              initial={reduce ? false : { scale: 1.08 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.4, ease }}
-            >
-              <FullBleedPhoto
-                image={images.homeHero}
-                priority
-                parallax
-                position="50% 12%"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </motion.div>
+          <div className="relative min-h-[22rem] lg:col-span-5 lg:min-h-[34rem]">
+            <FullBleedPhoto
+              image={images.homeHero}
+              priority
+              position="50% 14%"
+              sizes="(min-width: 1024px) 42vw, 100vw"
+            />
           </div>
         </div>
-      </section>
 
-      {/* Stats bar overlaps the hero edge. Glass is allowed on stat cards. */}
-      <div className="relative z-10 -mt-14 md:-mt-16">
-        <Container>
-          <dl
-            className="rise-in bg-background shadow-lift rounded-panel divide-border grid grid-cols-3 divide-x"
-            style={{ "--delay": "0.9s" } as CSSProperties}
-          >
-            {heroStats.map((stat) => (
-              <div key={stat.label} className="px-4 py-6 sm:px-8 md:py-8">
-                <dd className="text-h2 text-primary leading-none font-semibold">
-                  <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                </dd>
-                <dt className="text-text-muted mt-2 text-xs leading-snug sm:text-base">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </Container>
+        <div className="relative z-10 p-4 pt-4 sm:p-6 lg:p-8 lg:pt-6">
+          <HeroCards />
+        </div>
       </div>
-    </>
+    </section>
   );
 }

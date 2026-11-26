@@ -21,3 +21,20 @@ export const slugify = (value: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+
+/** Soft tile colors (background + icon color) used to make cards colorful. Cycle by index. */
+export const tints = [
+  { bg: "bg-mint", icon: "text-accent" },
+  { bg: "bg-sky", icon: "text-secondary" },
+  { bg: "bg-sun", icon: "text-primary" },
+  { bg: "bg-blush", icon: "text-primary" },
+] as const;
+
+export const tintAt = (index: number) => tints[index % tints.length];
+
+/** Stable tint for a name, so the same specialty always gets the same color. */
+export function tintFor(name: string) {
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return tintAt(hash);
+}

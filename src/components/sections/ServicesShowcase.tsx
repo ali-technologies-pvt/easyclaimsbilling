@@ -5,23 +5,13 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { images, type ImageKey } from "@/data/images";
 import { services } from "@/data/services";
-import { StackedCards } from "./StackCard";
+import { cn, tintAt } from "@/lib/utils";
 
-/** The three services most clients start with get a large stacking photo card. */
-const featured: { slug: string; image: ImageKey }[] = [
-  { slug: "revenue-cycle-management", image: "homeCta" },
-  { slug: "medical-billing-and-coding", image: "svcNotes" },
-  { slug: "no-cost-billing-analysis", image: "homeResults" },
-];
-
+/** All 12 services as colorful tiles. Every tile is a link to its own page. */
 export function ServicesShowcase() {
-  const featuredSlugs = featured.map((f) => f.slug);
-  const rest = services.filter((s) => !featuredSlugs.includes(s.slug));
-
   return (
-    <Section tone="background" className="pt-16 md:pt-24">
+    <Section tone="background" className="pt-4 md:pt-8">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal>
           <SectionHeading
@@ -36,47 +26,45 @@ export function ServicesShowcase() {
         </Reveal>
       </div>
 
-      <div className="mt-14">
-        <StackedCards
-          items={featured.flatMap(({ slug, image }) => {
-            const service = services.find((item) => item.slug === slug);
-            return service
-              ? [
-                  {
-                    href: `/services/${slug}`,
-                    title: service.title,
-                    description: service.shortDescription,
-                    image: images[image],
-                  },
-                ]
-              : [];
-          })}
-        />
-      </div>
-
       <RevealGroup
         as="ul"
-        className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"
-        stagger={0.04}
+        className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        stagger={0.05}
       >
-        {rest.map((service) => (
-          <RevealItem as="li" key={service.slug} className="border-border border-t">
-            <Link
-              href={`/services/${service.slug}`}
-              className="group/row flex items-start gap-4 py-6"
-            >
-              <Icon name={service.icon} className="text-accent mt-1 size-6 shrink-0" />
-              <span className="ease-out-soft flex-1 transition-transform duration-300 group-hover/row:translate-x-1">
-                <span className="text-primary block text-lg font-semibold">{service.title}</span>
-                <span className="text-text-muted mt-1 block">{service.shortDescription}</span>
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="text-primary ease-out-soft mt-1 size-5 shrink-0 transition-transform duration-300 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5"
-              />
-            </Link>
-          </RevealItem>
-        ))}
+        {services.map((service, index) => {
+          const tint = tintAt(index + Math.floor(index / 4));
+          return (
+            <RevealItem as="li" key={service.slug} className="h-full">
+              <Link
+                href={`/services/${service.slug}`}
+                className={cn(
+                  "group ease-out-soft flex h-full min-h-60 flex-col rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1",
+                  tint.bg,
+                )}
+              >
+                <span className="flex items-start justify-between">
+                  <span
+                    className={cn(
+                      "bg-background grid size-12 place-items-center rounded-2xl",
+                      tint.icon,
+                    )}
+                  >
+                    <Icon name={service.icon} className="size-6" />
+                  </span>
+                  <span className="bg-background text-primary group-hover:bg-primary group-hover:text-background ease-out-soft grid size-10 place-items-center rounded-full transition-[background-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight aria-hidden="true" className="size-5" />
+                  </span>
+                </span>
+                <span className="text-primary mt-auto block pt-8 text-xl leading-snug font-semibold">
+                  {service.title}
+                </span>
+                <span className="text-text-muted mt-2 block text-[0.9375rem]">
+                  {service.shortDescription}
+                </span>
+              </Link>
+            </RevealItem>
+          );
+        })}
       </RevealGroup>
     </Section>
   );

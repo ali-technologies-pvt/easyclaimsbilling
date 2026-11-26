@@ -28,7 +28,7 @@ export function SpecialtyCard({ specialty }: { specialty: Specialty }) {
           name={specialty.name}
           className={cn(
             "group-hover:bg-accent group-hover:text-background mb-4 size-12",
-            image.src && "bg-background shadow-soft border-border -mt-11 border",
+            image.src && "shadow-soft border-background -mt-11 border-4",
           )}
         />
         <h3 className="text-h4 text-primary font-semibold">{specialty.name}</h3>

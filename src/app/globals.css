@@ -3,13 +3,19 @@
 
 /*
   Design tokens. This is the ONLY place hex values live (see DESIGN.md).
-  To re-brand the site, change the nine colors below.
+  To re-brand the site, change the colors below.
 */
 @theme static {
   --color-primary: #052259;
   --color-secondary: #0a5aa4;
   --color-accent: #047570;
   --color-accent-bright: #069791;
+  /* Fresh highlight and soft section tints. Text on all of these is navy or dark text. */
+  --color-lime: #c6f26a;
+  --color-mint: #d9f4ec;
+  --color-sky: #d9eafb;
+  --color-sun: #fff1c4;
+  --color-blush: #fde3da;
   --color-background: #ffffff;
   --color-surface: #f2f8fa;
   --color-text: #0f1f3d;

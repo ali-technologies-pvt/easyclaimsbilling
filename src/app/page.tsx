@@ -38,14 +38,14 @@ export default function HomePage() {
     <>
       <Hero />
       <StatementReveal />
+      <ResultsBand />
       <ServicesShowcase />
       <SpecialtiesMarquee />
       <WhyUs />
       <ProcessSteps />
       <MissionBand />
       {/* Payer and EHR logo rows return here once the owner supplies real logos. */}
-      <ResultsBand />
-      <TestimonialSlider tone="dark" />
+      <TestimonialSlider tone="mint" />
       <FAQSection />
       <CTABanner />
       <script
