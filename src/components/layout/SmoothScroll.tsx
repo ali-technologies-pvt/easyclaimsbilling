@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 
@@ -25,17 +25,29 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    lenisRef.current = lenis;
+    let frame = 0;
+    let cancelled = false;
 
-    let frame = requestAnimationFrame(function raf(time) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    });
+    // Smooth scrolling is a nicety, so it loads after the page is interactive.
+    const start = async () => {
+      const { default: LenisClass } = await import("lenis");
+      if (cancelled) return;
+      const lenis = new LenisClass({ lerp: 0.1, smoothWheel: true });
+      lenisRef.current = lenis;
+      frame = requestAnimationFrame(function raf(time) {
+        lenis.raf(time);
+        frame = requestAnimationFrame(raf);
+      });
+    };
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
+    const handle = idle(() => void start());
 
     return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && typeof handle === "number")
+        window.cancelIdleCallback(handle);
       cancelAnimationFrame(frame);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);

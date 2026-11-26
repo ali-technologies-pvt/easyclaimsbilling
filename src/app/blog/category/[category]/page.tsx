@@ -44,6 +44,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
       />
       <Section tone="surface">
         <BlogCategoryNav active={name} />
+        <h2 className="sr-only">{name} articles</h2>
         {posts.length > 0 ? (
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (

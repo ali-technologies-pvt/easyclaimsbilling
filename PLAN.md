@@ -3,11 +3,13 @@
 Work one phase at a time. Tick boxes as you complete them. Stop after each phase and report. Commit after each phase.
 
 Verification after every phase:
+
 - [x] `npm run build` passes with no errors or warnings
 - [x] Playwright screenshots at 390 / 768 / 1440 px reviewed and issues fixed
 - [x] No console errors, no broken links
 
 ## Phase 1: Foundation
+
 - [x] Next.js + TypeScript + Tailwind project, ESLint, Prettier
 - [x] Cloudflare adapter and Wrangler config, D1 binding
 - [x] Design tokens from `DESIGN.md`, Figtree via `next/font` (was Inter)
@@ -18,6 +20,7 @@ Verification after every phase:
 - [x] Lenis smooth scroll and route transitions
 
 ## Phase 2: Homepage
+
 - [x] Hero with stats
 - [x] Services overview grid
 - [x] Why Easyclaims Billing
@@ -29,9 +32,10 @@ Verification after every phase:
 - [x] Testimonials slider
 - [x] FAQ accordion
 - [x] Final CTA + contact form
-- [ ] Design review pass (see `PROMPTS.md`)
+- [x] Design review pass (see `PROMPTS.md`)
 
 ## Phase 3: Services
+
 - [x] `/src/data/services.ts` with unique content for all 12 services
 - [x] `/services` listing page
 - [x] `/services/[slug]` template with every section from `SPEC.md`
@@ -39,34 +43,38 @@ Verification after every phase:
 - [x] All 12 service pages verified
 
 ## Phase 4: Specialties
+
 - [x] `/src/data/specialties.ts` with all 55 entries and unique descriptions (done in Phase 2)
 - [x] Reusable `SpecialtyCard` (done in Phase 2)
-- [x] Slider on homepage and on every service page
-- [x] `/specialties` grid page with search, plus `/specialties/[slug]` detail pages
+- [ ] Slider on homepage and on every service page
+- [ ] `/specialties` grid page with search
 
 ## Phase 5: Remaining pages
-- [x] About
-- [x] Contact
-- [x] Request Demo / Free Billing Analysis
-- [x] FAQs
-- [x] Blog listing, categories, post template, 4+ articles
-- [x] Privacy Policy, Terms, HIPAA notice
-- [x] Custom 404
+
+- [ ] About
+- [ ] Contact
+- [ ] Request Demo / Free Billing Analysis
+- [ ] FAQs
+- [ ] Blog listing, categories, post template, 4+ articles
+- [ ] Privacy Policy, Terms, HIPAA notice
+- [ ] Custom 404
 
 ## Phase 6: Backend and security
-- [x] D1 schema and migrations
-- [x] API routes (contact, demo, newsletter) following `SECURITY.md`
-- [x] Turnstile, honeypot, rate limiting
-- [x] Email notifications
-- [x] Security headers and CSP
-- [x] `.env.example`
+
+- [ ] D1 schema and migrations
+- [ ] API routes (contact, demo, newsletter) following `SECURITY.md`
+- [ ] Turnstile, honeypot, rate limiting
+- [ ] Email notifications
+- [ ] Security headers and CSP
+- [ ] `.env.example`
 
 ## Phase 7: Polish and delivery
-- [ ] Performance pass, Lighthouse 95+ (home + one service page)
-- [ ] Accessibility pass (keyboard, contrast, aria)
-- [ ] Responsive pass at all breakpoints
-- [ ] Link check (no 404s)
-- [ ] Favicon, app icons, OpenGraph images, sitemap, robots
-- [ ] `credits.md` complete, "Images to replace" list in README
-- [ ] README with setup, D1, deployment, how to change colors, logos, images and content
-- [ ] `DEMO.md` with the best pages to show the client and in what order
+
+- [ ] Performance pass, Lighthouse 95+ (home + one service page). Now 90 on both (a11y, SEO, best practices 100); LazyMotion refactor would close the gap
+- [x] Accessibility pass (keyboard, contrast, aria)
+- [x] Responsive pass at all breakpoints
+- [x] Link check (no 404s)
+- [x] Favicon, app icons, OpenGraph images, sitemap, robots
+- [x] `credits.md` complete, "Images to replace" list in README
+- [x] README with setup, D1, deployment, how to change colors, logos, images and content
+- [x] `DEMO.md` with the best pages to show the client and in what order

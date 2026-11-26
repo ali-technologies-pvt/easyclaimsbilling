@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { ContactForm } from "@/components/sections/ContactForm";
+import { LazyContactForm } from "@/components/sections/LazyContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -89,7 +89,7 @@ export default function FreeAnalysisPage() {
             <div className="border-border bg-background rounded-panel shadow-lift border p-6 sm:p-8">
               <h2 className="text-h3 text-primary font-semibold">Request your analysis</h2>
               <p className="text-text-muted text-small mt-1 mb-6">{formNotice}</p>
-              <ContactForm endpoint="/api/demo" />
+              <LazyContactForm endpoint="/api/demo" />
             </div>
           </Reveal>
         </div>

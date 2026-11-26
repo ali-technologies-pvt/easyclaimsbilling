@@ -59,6 +59,7 @@ export function SpecialtiesExplorer() {
         </p>
       </div>
 
+      <h2 className="sr-only">All specialties</h2>
       {results.length > 0 ? (
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((specialty) => (

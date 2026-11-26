@@ -18,7 +18,7 @@ function Word({
   range: [number, number];
   still: boolean;
 }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
+  const opacity = useTransform(progress, range, [0.6, 1]);
   return (
     <motion.span style={{ opacity: still ? 1 : opacity }} className="mr-[0.28em] inline-block">
       {word}

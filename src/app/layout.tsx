@@ -4,6 +4,7 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/data/site";
 
 // Figtree, self-hosted. One variable file covers weights 300 to 900.
@@ -21,12 +22,22 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${site.name}: Medical Billing That Gets You Paid Faster`,
     description: site.description,
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/brand/logo.png`,
+  description: site.description,
 };
 
 export const viewport: Viewport = {
@@ -51,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
         </SmoothScroll>
+        <JsonLd data={organizationJsonLd} />
       </body>
     </html>
   );

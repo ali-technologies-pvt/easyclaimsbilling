@@ -14,12 +14,16 @@ export function FadeImage({ className, onLoad, alt, ...props }: ImageProps) {
     if (ref.current?.complete) setLoaded(true);
   }, []);
 
+  // Priority (above the fold) images are visible straight away so they can paint before
+  // JavaScript runs. Everything else fades in once loaded.
+  const eager = Boolean(props.priority);
+
   return (
     <Image
       ref={ref}
       alt={alt}
-      className={cn("img-fade", className)}
-      data-loaded={loaded}
+      className={cn(!eager && "img-fade", className)}
+      data-loaded={eager ? undefined : loaded}
       onLoad={(event) => {
         setLoaded(true);
         onLoad?.(event);

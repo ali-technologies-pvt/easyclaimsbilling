@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
@@ -22,11 +22,6 @@ export function Hero() {
   });
   const copyY = useTransform(scrollYProgress, [0, 1], [0, 70]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
-  const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-  });
 
   return (
     <>
@@ -42,14 +37,17 @@ export function Hero() {
                 lines={["Get paid faster,", "with fewer denials."]}
                 className="text-[clamp(2.5rem,1.1rem+4.2vw,5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
               />
-              <motion.p
-                {...fade(0.5)}
-                className="text-background/85 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
+              <p
+                className="rise-in text-background/85 mt-7 max-w-[34rem] text-lg text-pretty md:text-xl"
+                style={{ "--delay": "0.5s" } as CSSProperties}
               >
                 We take care of your claims, follow-up and payer calls, so you can spend your day
                 with patients instead of paperwork.
-              </motion.p>
-              <motion.div {...fade(0.65)} className="mt-9 flex flex-wrap items-center gap-3">
+              </p>
+              <div
+                className="rise-in mt-9 flex flex-wrap items-center gap-3"
+                style={{ "--delay": "0.65s" } as CSSProperties}
+              >
                 <Button href={site.cta.primary.href} variant="inverse" size="lg" arrow>
                   {site.cta.primary.label}
                 </Button>
@@ -61,15 +59,15 @@ export function Hero() {
                 >
                   {site.cta.secondary.label}
                 </Button>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
           <div className="relative min-h-[26rem] overflow-hidden lg:min-h-full">
             <motion.div
               className="absolute inset-0"
-              initial={reduce ? false : { scale: 1.08, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
+              initial={reduce ? false : { scale: 1.08 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 1.4, ease }}
             >
               <FullBleedPhoto
@@ -87,9 +85,9 @@ export function Hero() {
       {/* Stats bar overlaps the hero edge. Glass is allowed on stat cards. */}
       <div className="relative z-10 -mt-14 md:-mt-16">
         <Container>
-          <motion.dl
-            {...fade(0.9)}
-            className="bg-background shadow-lift rounded-panel divide-border grid grid-cols-3 divide-x"
+          <dl
+            className="rise-in bg-background shadow-lift rounded-panel divide-border grid grid-cols-3 divide-x"
+            style={{ "--delay": "0.9s" } as CSSProperties}
           >
             {heroStats.map((stat) => (
               <div key={stat.label} className="px-4 py-6 sm:px-8 md:py-8">
@@ -101,7 +99,7 @@ export function Hero() {
                 </dt>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </Container>
       </div>
     </>

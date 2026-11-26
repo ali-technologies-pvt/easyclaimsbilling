@@ -28,7 +28,12 @@ export function StatCounter({ value, prefix = "", suffix = "", className }: Stat
   }, [inView, reduce, value]);
 
   return (
-    <span ref={ref} className={className} aria-label={`${prefix}${value}${suffix}`}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">
+        {prefix}
+        {value}
+        {suffix}
+      </span>
       <span aria-hidden="true" className="tabular-nums">
         {prefix}
         {display}

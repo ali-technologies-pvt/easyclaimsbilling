@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HideOnPaths } from "./HideOnPaths";
 import { Logo } from "./Logo";
-import { NewsletterForm } from "./NewsletterForm";
+import { LazyNewsletterForm } from "./LazyNewsletterForm";
 import { footerSpecialties, legalLinks, quickLinks, site, socials } from "@/data/site";
 import { services } from "@/data/services";
 
@@ -97,7 +97,7 @@ export function Footer() {
                 <p className="text-text-muted mt-2 mb-5">
                   Short, practical advice on denials, collections and getting paid faster.
                 </p>
-                <NewsletterForm />
+                <LazyNewsletterForm />
               </div>
             </div>
           </div>

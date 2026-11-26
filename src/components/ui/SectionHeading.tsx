@@ -61,7 +61,7 @@ export function SectionHeading({
           className={cn(
             "mt-4 max-w-[62ch] text-lg text-pretty",
             align === "center" && "mx-auto",
-            inverted ? "text-background/85" : "text-text-muted",
+            inverted ? "text-background/95" : "text-text-muted",
           )}
         >
           {description}

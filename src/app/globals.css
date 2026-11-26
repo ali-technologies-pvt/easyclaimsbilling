@@ -168,3 +168,34 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Entrance animations that run from CSS alone, so above-the-fold text and images
+ * can paint before any JavaScript loads. Transform and opacity only.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mask-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.7s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0s);
+}
+.mask-up {
+  animation: mask-up 0.9s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0s);
+}

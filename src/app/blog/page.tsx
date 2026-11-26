@@ -32,6 +32,7 @@ export default function BlogPage() {
         <Reveal>
           <BlogCategoryNav />
         </Reveal>
+        <h2 className="sr-only">Latest articles</h2>
         <RevealGroup
           as="ul"
           className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { ContactForm } from "@/components/sections/ContactForm";
+import { LazyContactForm } from "@/components/sections/LazyContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -86,7 +86,7 @@ export default function ContactPage() {
             <div className="border-border bg-background rounded-panel shadow-soft border p-6 sm:p-8">
               <h2 className="text-h3 text-primary font-semibold">Send us a message</h2>
               <p className="text-text-muted text-small mt-1 mb-6">{formNotice}</p>
-              <ContactForm />
+              <LazyContactForm />
             </div>
           </Reveal>
         </div>

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images } from "@/data/images";
 import { site } from "@/data/site";
-import { ContactForm } from "./ContactForm";
+import { LazyContactForm } from "./LazyContactForm";
 
 const promises = [
   "A free review of your claims and payments",
@@ -62,7 +62,7 @@ export function CTABanner() {
               Request your free billing analysis
             </h3>
             <p className="text-text-muted text-small mb-6">It takes about a minute.</p>
-            <ContactForm />
+            <LazyContactForm />
           </div>
         </Reveal>
       </Container>
