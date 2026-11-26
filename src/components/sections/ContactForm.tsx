@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { Field, inputClass } from "@/components/ui/form";
+import { Turnstile, turnstileSiteKey } from "@/components/ui/Turnstile";
 import { formNotice } from "@/data/site";
 import { specialties } from "@/data/specialties";
 import { contactSchema, type ContactInput } from "@/lib/validators/contact";
@@ -17,6 +18,8 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
   const reduce = useReducedMotion();
   const [status, setStatus] = useState<Status>("idle");
   const [firstName, setFirstName] = useState("");
+  const [token, setToken] = useState("");
+  const [checks, setChecks] = useState(0);
   const {
     register,
     handleSubmit,
@@ -30,7 +33,7 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken: token }),
       });
       if (!response.ok) throw new Error("request failed");
       setFirstName(values.name.split(" ")[0]);
@@ -38,6 +41,8 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
       setStatus("done");
     } catch {
       setStatus("error");
+    } finally {
+      setChecks((n) => n + 1);
     }
   }
 
@@ -167,6 +172,8 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
             />
           </div>
 
+          <Turnstile onToken={setToken} resetKey={checks} />
+
           {status === "error" && (
             <p role="alert" className="text-small text-danger mb-4 flex items-center gap-1.5">
               <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
@@ -177,7 +184,7 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
           <Button
             type="submit"
             size="lg"
-            disabled={isSubmitting}
+            disabled={isSubmitting || (Boolean(turnstileSiteKey) && !token)}
             arrow={!isSubmitting}
             className="w-full"
           >

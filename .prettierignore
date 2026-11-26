@@ -1,6 +1,4 @@
+worker-configuration.d.ts
+drizzle/meta
 .next
 .open-next
-node_modules
-package-lock.json
-public
-*.md

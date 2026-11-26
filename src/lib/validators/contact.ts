@@ -24,6 +24,8 @@ export const contactSchema = z.object({
     .optional(),
   /** Honeypot. Real people never see or fill this. */
   website: z.string().max(0).optional(),
+  /** Cloudflare Turnstile response token. */
+  turnstileToken: z.string().max(2048).optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

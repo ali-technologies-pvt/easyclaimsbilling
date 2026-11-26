@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Turnstile, turnstileSiteKey } from "@/components/ui/Turnstile";
 import { Button } from "@/components/ui/Button";
 import { formNotice } from "@/data/site";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validators/newsletter";
@@ -14,6 +15,8 @@ type Status = "idle" | "done" | "error";
 export function NewsletterForm() {
   const reduce = useReducedMotion();
   const [status, setStatus] = useState<Status>("idle");
+  const [token, setToken] = useState("");
+  const [checks, setChecks] = useState(0);
   const {
     register,
     handleSubmit,
@@ -27,13 +30,15 @@ export function NewsletterForm() {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken: token }),
       });
       if (!response.ok) throw new Error("request failed");
       reset();
       setStatus("done");
     } catch {
       setStatus("error");
+    } finally {
+      setChecks((n) => n + 1);
     }
   }
 
@@ -95,7 +100,12 @@ export function NewsletterForm() {
                   {...register("website")}
                 />
               </div>
-              <Button type="submit" size="lg" disabled={isSubmitting} className="sm:min-w-36">
+              <Button
+                type="submit"
+                size="lg"
+                disabled={isSubmitting || (Boolean(turnstileSiteKey) && !token)}
+                className="sm:min-w-36"
+              >
                 {isSubmitting ? (
                   <>
                     <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
@@ -106,6 +116,7 @@ export function NewsletterForm() {
                 )}
               </Button>
             </div>
+            <Turnstile onToken={setToken} resetKey={checks} />
             <div aria-live="polite" className="min-h-6">
               {errors.email && (
                 <p

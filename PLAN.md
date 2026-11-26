@@ -54,12 +54,12 @@ Verification after every phase:
 - [x] Custom 404
 
 ## Phase 6: Backend and security
-- [ ] D1 schema and migrations
-- [ ] API routes (contact, demo, newsletter) following `SECURITY.md`
-- [ ] Turnstile, honeypot, rate limiting
-- [ ] Email notifications
-- [ ] Security headers and CSP
-- [ ] `.env.example`
+- [x] D1 schema and migrations
+- [x] API routes (contact, demo, newsletter) following `SECURITY.md`
+- [x] Turnstile, honeypot, rate limiting
+- [x] Email notifications
+- [x] Security headers and CSP
+- [x] `.env.example`
 
 ## Phase 7: Polish and delivery
 - [ ] Performance pass, Lighthouse 95+ (home + one service page)
