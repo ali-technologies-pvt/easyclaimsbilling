@@ -9,11 +9,17 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 import { MegaMenu } from "./MegaMenu";
+import { SpecialtiesMegaMenu } from "./SpecialtiesMegaMenu";
 import { MobileDrawer } from "./MobileDrawer";
 import { mainNav, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-const MENU_ID = "services-menu";
+type MenuKey = "services" | "specialties";
+const MENU_IDS: Record<MenuKey, string> = {
+  services: "services-menu",
+  specialties: "specialties-menu",
+};
+const keyFor = (href: string): MenuKey => (href === "/specialties" ? "specialties" : "services");
 const CLOSE_DELAY_MS = 180;
 
 const linkClasses =
@@ -25,13 +31,14 @@ export function Header() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openKey, setOpenKey] = useState<MenuKey | null>(null);
+  const menuOpen = openKey !== null;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
 
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const servicesRef = useRef<HTMLLIElement>(null);
-  const chevronRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Partial<Record<MenuKey, HTMLLIElement | null>>>({});
+  const chevronRefs = useRef<Partial<Record<MenuKey, HTMLButtonElement | null>>>({});
   const panelRef = useRef<HTMLDivElement>(null);
   const drawerTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -41,7 +48,7 @@ export function Header() {
   // Close menus whenever the page changes.
   if (lastPath !== pathname) {
     setLastPath(pathname);
-    setMenuOpen(false);
+    setOpenKey(null);
     setDrawerOpen(false);
   }
 
@@ -56,33 +63,36 @@ export function Header() {
     if (closeTimer.current) clearTimeout(closeTimer.current);
   }, []);
 
-  const openMenu = useCallback(() => {
-    cancelClose();
-    setMenuOpen(true);
-  }, [cancelClose]);
+  const openMenu = useCallback(
+    (key: MenuKey) => {
+      cancelClose();
+      setOpenKey(key);
+    },
+    [cancelClose],
+  );
 
   const closeMenu = useCallback(() => {
     cancelClose();
-    setMenuOpen(false);
+    setOpenKey(null);
   }, [cancelClose]);
 
   const scheduleClose = useCallback(() => {
     cancelClose();
-    closeTimer.current = setTimeout(() => setMenuOpen(false), CLOSE_DELAY_MS);
+    closeTimer.current = setTimeout(() => setOpenKey(null), CLOSE_DELAY_MS);
   }, [cancelClose]);
 
   useEffect(() => cancelClose, [cancelClose]);
 
-  function focusFirstMenuItem() {
-    openMenu();
+  function focusFirstMenuItem(key: MenuKey) {
+    openMenu(key);
     // The panel mounts on the next render, so wait a moment before focusing.
     setTimeout(() => panelRef.current?.querySelector<HTMLAnchorElement>("ul a")?.focus(), 40);
   }
 
-  function onTriggerKeyDown(event: KeyboardEvent<HTMLElement>) {
+  function onTriggerKeyDown(event: KeyboardEvent<HTMLElement>, key: MenuKey) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      focusFirstMenuItem();
+      focusFirstMenuItem(key);
     }
   }
 
@@ -90,14 +100,15 @@ export function Header() {
     if (event.key !== "Escape" || !menuOpen) return;
     const insidePanel = panelRef.current?.contains(document.activeElement);
     closeMenu();
-    if (insidePanel) chevronRef.current?.focus();
+    if (insidePanel && openKey) chevronRefs.current[openKey]?.focus();
   }
 
   // Close the menu when keyboard focus moves somewhere outside it.
   function onHeaderBlur(event: React.FocusEvent<HTMLElement>) {
     const next = event.relatedTarget as Node | null;
     if (!next || !menuOpen) return;
-    if (servicesRef.current?.contains(next) || panelRef.current?.contains(next)) return;
+    if (openKey && itemRefs.current[openKey]?.contains(next)) return;
+    if (panelRef.current?.contains(next)) return;
     closeMenu();
   }
 
@@ -146,37 +157,42 @@ export function Header() {
                   </li>
                 );
               }
+              const key = keyFor(item.href);
               return (
                 <li
                   key={item.href}
-                  ref={servicesRef}
+                  ref={(el) => {
+                    itemRefs.current[key] = el;
+                  }}
                   className="flex items-center"
-                  onMouseEnter={openMenu}
+                  onMouseEnter={() => openMenu(key)}
                   onMouseLeave={scheduleClose}
                 >
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    onKeyDown={onTriggerKeyDown}
+                    onKeyDown={(e) => onTriggerKeyDown(e, key)}
                     className={cn(linkClasses, "pr-1", active && "text-primary after:scale-x-100")}
                   >
                     {item.label}
                   </Link>
                   <button
-                    ref={chevronRef}
+                    ref={(el) => {
+                      chevronRefs.current[key] = el;
+                    }}
                     type="button"
-                    aria-label="Show services menu"
-                    aria-expanded={menuOpen}
-                    aria-controls={MENU_ID}
-                    onClick={() => (menuOpen ? closeMenu() : openMenu())}
-                    onKeyDown={onTriggerKeyDown}
+                    aria-label={`Show ${key} menu`}
+                    aria-expanded={openKey === key}
+                    aria-controls={MENU_IDS[key]}
+                    onClick={() => (openKey === key ? closeMenu() : openMenu(key))}
+                    onKeyDown={(e) => onTriggerKeyDown(e, key)}
                     className="text-text hover:text-primary grid size-11 place-items-center rounded-full transition-colors"
                   >
                     <ChevronDown
                       aria-hidden="true"
                       className={cn(
                         "ease-out-soft size-4 transition-transform duration-300",
-                        menuOpen && "rotate-180",
+                        openKey === key && "rotate-180",
                       )}
                     />
                   </button>
@@ -233,7 +249,11 @@ export function Header() {
             onMouseLeave={scheduleClose}
           >
             <Container>
-              <MegaMenu id={MENU_ID} onNavigate={closeMenu} />
+              {openKey === "specialties" ? (
+                <SpecialtiesMegaMenu id={MENU_IDS.specialties} onNavigate={closeMenu} />
+              ) : (
+                <MegaMenu id={MENU_IDS.services} onNavigate={closeMenu} />
+              )}
             </Container>
           </motion.div>
         )}

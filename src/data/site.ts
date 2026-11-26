@@ -31,7 +31,7 @@ export type NavItem = { label: string; href: string; hasMenu?: boolean };
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services", hasMenu: true },
-  { label: "Specialties", href: "/specialties" },
+  { label: "Specialties", href: "/specialties", hasMenu: true },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

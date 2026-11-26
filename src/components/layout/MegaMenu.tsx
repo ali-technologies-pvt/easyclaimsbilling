@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useRef, type KeyboardEvent } from "react";
+import { useRef } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { FadeImage } from "@/components/ui/FadeImage";
 import { images } from "@/data/images";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
+import { useGridKeys } from "./useGridKeys";
 
 const COLUMNS = 3;
 
@@ -22,27 +23,7 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
   const gridRef = useRef<HTMLUListElement>(null);
   const featured = images.megaMenuFeatured;
 
-  // Arrow keys move through the grid. Escape is handled by the header.
-  function onKeyDown(event: KeyboardEvent<HTMLUListElement>) {
-    const links = Array.from(gridRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
-    const index = links.indexOf(document.activeElement as HTMLAnchorElement);
-    if (index === -1) return;
-
-    const moves: Record<string, number> = {
-      ArrowRight: 1,
-      ArrowLeft: -1,
-      ArrowDown: COLUMNS,
-      ArrowUp: -COLUMNS,
-    };
-    let next: number | undefined;
-    if (event.key in moves) next = index + moves[event.key];
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = links.length - 1;
-    if (next === undefined) return;
-
-    event.preventDefault();
-    links[Math.min(Math.max(next, 0), links.length - 1)]?.focus();
-  }
+  const onKeyDown = useGridKeys(gridRef, COLUMNS);
 
   return (
     <div
