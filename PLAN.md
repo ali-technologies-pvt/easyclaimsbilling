@@ -45,13 +45,13 @@ Verification after every phase:
 - [x] `/specialties` grid page with search, plus `/specialties/[slug]` detail pages
 
 ## Phase 5: Remaining pages
-- [ ] About
-- [ ] Contact
-- [ ] Request Demo / Free Billing Analysis
-- [ ] FAQs
-- [ ] Blog listing, categories, post template, 4+ articles
-- [ ] Privacy Policy, Terms, HIPAA notice
-- [ ] Custom 404
+- [x] About
+- [x] Contact
+- [x] Request Demo / Free Billing Analysis
+- [x] FAQs
+- [x] Blog listing, categories, post template, 4+ articles
+- [x] Privacy Policy, Terms, HIPAA notice
+- [x] Custom 404
 
 ## Phase 6: Backend and security
 - [ ] D1 schema and migrations

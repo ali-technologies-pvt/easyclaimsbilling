@@ -72,3 +72,68 @@ export const servicesFaqs: Faq[] = [
       "A little, and only where it helps. Your team keeps the patient relationship while we handle the billing work. You choose how closely you want to be involved.",
   },
 ];
+
+/** Grouped answers for the /faqs page. */
+export type FaqGroup = { id: string; title: string; faqs: Faq[] };
+
+export const faqGroups: FaqGroup[] = [
+  {
+    id: "pricing",
+    title: "Pricing and contracts",
+    faqs: [
+      homeFaqs[0],
+      {
+        question: "Do I have to sign a long contract?",
+        answer:
+          "Contract terms depend on the services you choose. We will explain them clearly before you sign, including how either side can end the agreement, so there are no surprises.",
+      },
+      {
+        question: "Are there setup or hidden fees?",
+        answer:
+          "We list every fee in your proposal. If a charge is not in the proposal, you will not be billed for it. Ask us for a line-by-line breakdown at any time.",
+      },
+    ],
+  },
+  {
+    id: "getting-started",
+    title: "Getting started",
+    faqs: [
+      homeFaqs[1],
+      homeFaqs[3],
+      {
+        question: "Who will I talk to?",
+        answer:
+          "You get a named billing contact who learns your practice. You can reach them by phone or email, and they know your payers, your providers and your history.",
+      },
+    ],
+  },
+  {
+    id: "security",
+    title: "Data and security",
+    faqs: [
+      homeFaqs[2],
+      {
+        question: "Do your website forms ask for patient information?",
+        answer:
+          "No. Please never include patient information in a website form. We share patient details only through the secure channels we set up with you after we sign the right agreements.",
+      },
+    ],
+  },
+  {
+    id: "results",
+    title: "Reporting and results",
+    faqs: [
+      {
+        question: "How do I see results?",
+        answer:
+          "You receive a clear monthly report that shows what was billed, what was paid, what was denied and what is still open. Your billing contact walks you through it whenever you like.",
+      },
+      {
+        question: "What happens if a claim is denied?",
+        answer:
+          "We read the reason, fix the problem, and resubmit or appeal it before the deadline. You will see denial trends in your report so the same problem does not keep coming back.",
+      },
+      homeFaqs[4],
+    ],
+  },
+];
