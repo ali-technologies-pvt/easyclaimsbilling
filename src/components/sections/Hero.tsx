@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
@@ -14,6 +15,13 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -22,10 +30,13 @@ export function Hero() {
 
   return (
     <>
-      <section className="on-dark bg-primary text-background relative">
+      <section ref={sectionRef} className="on-dark bg-primary text-background relative">
         <div className="grid lg:min-h-[max(44rem,calc(100svh-4rem))] lg:grid-cols-2">
           <div className="flex items-center px-5 pt-16 pb-24 sm:px-8 lg:pt-24 lg:pr-16 lg:pb-32 lg:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]">
-            <div className="max-w-[44rem]">
+            <motion.div
+              className="max-w-[44rem]"
+              style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
+            >
               <MaskedLines
                 delay={0.1}
                 lines={["Get paid faster,", "with fewer denials."]}
@@ -51,7 +62,7 @@ export function Hero() {
                   {site.cta.secondary.label}
                 </Button>
               </motion.div>
-            </div>
+            </motion.div>
           </div>
 
           <div className="relative min-h-[26rem] overflow-hidden lg:min-h-full">
@@ -64,6 +75,7 @@ export function Hero() {
               <FullBleedPhoto
                 image={images.homeHero}
                 priority
+                parallax
                 position="50% 12%"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { specialties } from "@/data/specialties";
 
@@ -63,8 +64,12 @@ export function SpecialtiesMarquee() {
         </Reveal>
       </div>
       <div className="-mx-5 mt-14 flex flex-col gap-6 sm:-mx-8">
-        <Row items={rows[0]} />
-        <Row items={rows[1]} reverse />
+        <ScrollDrift distance={-160}>
+          <Row items={rows[0]} />
+        </ScrollDrift>
+        <ScrollDrift distance={160}>
+          <Row items={rows[1]} reverse />
+        </ScrollDrift>
       </div>
     </Section>
   );

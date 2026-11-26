@@ -45,15 +45,23 @@ export function ImageSlot({
           className="absolute -inset-[6%]"
           style={parallax && !reduce ? { y } : undefined}
         >
-          <FadeImage
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            className="object-cover"
-            style={position ? { objectPosition: position } : undefined}
-          />
+          <motion.div
+            className="absolute inset-0"
+            initial={reduce ? false : { scale: 1.14 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <FadeImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes={sizes}
+              priority={priority}
+              className="object-cover"
+              style={position ? { objectPosition: position } : undefined}
+            />
+          </motion.div>
         </motion.div>
       )}
     </div>

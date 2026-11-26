@@ -1,3 +1,4 @@
+import { DrawLine } from "@/components/ui/DrawLine";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,7 +20,8 @@ export function ResultsBand() {
         stagger={0.1}
       >
         {resultStats.map((stat) => (
-          <RevealItem key={stat.label} className="border-primary border-t-2 pt-6">
+          <RevealItem key={stat.label} className="pt-0">
+            <DrawLine className="mb-6" />
             <dd className="text-primary text-[clamp(2.75rem,1.6rem+4.4vw,5.5rem)] leading-none font-semibold tracking-tight">
               <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
             </dd>
