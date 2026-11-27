@@ -25,7 +25,7 @@ export function PageHero({ crumbs, title, intro, image, eyebrow, actions = true 
       <div className="on-dark bg-primary text-background mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
         <div className="grid lg:grid-cols-12">
           <div
-            className={`px-6 py-12 sm:px-10 lg:px-14 lg:py-20 ${hasPhoto ? "lg:col-span-7" : "lg:col-span-9"}`}
+            className={`px-6 pt-10 sm:px-10 sm:pt-12 lg:px-14 lg:py-20 ${hasPhoto ? "pb-8 lg:col-span-7" : "pb-10 sm:pb-12 lg:col-span-9"}`}
           >
             <div className="rise-in">
               <Breadcrumbs items={crumbs} inverted />
@@ -47,15 +47,21 @@ export function PageHero({ crumbs, title, intro, image, eyebrow, actions = true 
             </div>
             {actions && (
               <div className="rise-in" style={delay("0.24s")}>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Button href={site.cta.primary.href} variant="highlight" size="lg" arrow>
+                <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button
+                    href={site.cta.primary.href}
+                    variant="highlight"
+                    size="lg"
+                    arrow
+                    className="w-full sm:w-auto"
+                  >
                     {site.cta.primary.label}
                   </Button>
                   <Button
                     href={site.cta.secondary.href}
-                    variant="ghost"
+                    variant="outlineLight"
                     size="lg"
-                    className="text-background hover:text-background/80 px-4"
+                    className="w-full sm:w-auto"
                   >
                     {site.cta.secondary.label}
                   </Button>
@@ -64,7 +70,7 @@ export function PageHero({ crumbs, title, intro, image, eyebrow, actions = true 
             )}
           </div>
           {hasPhoto && image && (
-            <div className="relative min-h-[18rem] lg:col-span-5 lg:min-h-[26rem]">
+            <div className="relative mx-4 mb-4 min-h-[16rem] overflow-hidden rounded-3xl sm:mx-6 sm:mb-6 sm:min-h-[20rem] lg:col-span-5 lg:m-0 lg:min-h-[26rem] lg:rounded-none">
               <FullBleedPhoto image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
           )}

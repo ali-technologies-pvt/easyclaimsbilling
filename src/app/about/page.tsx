@@ -85,11 +85,15 @@ export default function AboutPage() {
         </Reveal>
         <RevealGroup
           as="ul"
-          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
           stagger={0.07}
         >
           {values.map((v, index) => (
-            <RevealItem as="li" key={v.title} className={cn("rounded-3xl p-7", tintAt(index).bg)}>
+            <RevealItem
+              as="li"
+              key={v.title}
+              className={cn("rounded-3xl p-5 sm:p-7", tintAt(index).bg)}
+            >
               <span className="bg-background text-secondary grid size-12 place-items-center rounded-2xl">
                 <v.icon aria-hidden="true" className="size-6" />
               </span>
@@ -116,16 +120,20 @@ export default function AboutPage() {
             <RevealItem
               as="li"
               key={member.name}
-              className="bg-background border-border rounded-3xl border p-7"
+              className="bg-background border-border rounded-3xl border p-5 sm:p-7"
             >
-              <span
-                aria-hidden="true"
-                className="bg-primary text-background grid size-16 place-items-center rounded-full text-xl font-semibold"
-              >
-                {initials(member.name)}
-              </span>
-              <h3 className="text-h4 text-primary mt-5 font-semibold">{member.name}</h3>
-              <p className="text-accent text-small font-semibold">{member.role}</p>
+              <div className="flex items-center gap-4 sm:block">
+                <span
+                  aria-hidden="true"
+                  className="bg-primary text-background grid size-12 shrink-0 place-items-center rounded-full text-lg font-semibold sm:size-16 sm:text-xl"
+                >
+                  {initials(member.name)}
+                </span>
+                <div className="sm:mt-5">
+                  <h3 className="text-h4 text-primary font-semibold">{member.name}</h3>
+                  <p className="text-accent text-small font-semibold">{member.role}</p>
+                </div>
+              </div>
               <p className="text-text-muted mt-3">{member.bio}</p>
             </RevealItem>
           ))}

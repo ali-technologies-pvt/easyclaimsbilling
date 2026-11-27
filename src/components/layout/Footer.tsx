@@ -45,12 +45,7 @@ function FooterCta() {
         <Button href={site.cta.primary.href} variant="highlight" size="lg" arrow>
           {site.cta.primary.label}
         </Button>
-        <Button
-          href={site.cta.secondary.href}
-          variant="ghost"
-          size="lg"
-          className="text-background hover:text-background/80 px-4"
-        >
+        <Button href={site.cta.secondary.href} variant="outlineLight" size="lg">
           {site.cta.secondary.label}
         </Button>
       </div>
@@ -107,7 +102,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="border-background/15 mt-14 grid gap-10 border-t pt-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="border-background/15 mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t pt-10 sm:mt-14 sm:gap-x-10 sm:pt-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-2">
               <FooterColumn title="Quick links">
                 <ul>
@@ -122,9 +117,9 @@ export function Footer() {
               </FooterColumn>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-4">
               <FooterColumn title="Services">
-                <ul className="sm:columns-2 sm:gap-6">
+                <ul className="columns-2 gap-6">
                   {services.map((service) => (
                     <li key={service.slug} className="break-inside-avoid">
                       <Link href={`/services/${service.slug}`} className={footerLink}>
@@ -158,7 +153,7 @@ export function Footer() {
               </FooterColumn>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-4">
               <FooterColumn title="Contact us">
                 <ul className="text-background/80 space-y-3 text-[0.9375rem]">
                   <li className="flex gap-3">

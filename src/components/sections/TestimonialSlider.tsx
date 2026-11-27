@@ -24,7 +24,7 @@ export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) 
       tone={tone}
       className={cn("overflow-hidden", dark && "relative z-10 -mt-10 rounded-t-[2.5rem]")}
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+      <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-4">
           <div className="relative mx-auto max-w-sm lg:max-w-none">
             <AnimatePresence mode="wait">
@@ -38,7 +38,7 @@ export function TestimonialSlider({ tone = "surface" }: { tone?: SectionTone }) 
                 <ImageSlot
                   image={image}
                   sizes="(min-width: 1024px) 380px, 80vw"
-                  className="rounded-panel aspect-[4/5] w-full"
+                  className="rounded-panel aspect-[16/10] w-full sm:aspect-[4/5]"
                 />
               </motion.div>
             </AnimatePresence>

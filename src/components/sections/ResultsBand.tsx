@@ -9,20 +9,29 @@ import { cn } from "@/lib/utils";
 
 const chips = specialties.slice(0, 12).map((s) => s.name);
 
-const tileBase = "relative flex min-h-80 flex-col justify-between overflow-hidden rounded-3xl p-6";
+const tileBase =
+  "relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl p-4 sm:min-h-80 sm:p-6";
 
 /** Four colorful number tiles right under the opening statement. */
 export function ResultsBand() {
   const [practices, covered, servicesCount, accepted] = resultStats;
-  const number = "text-[clamp(2.75rem,2rem+2.5vw,4rem)] leading-none font-semibold tracking-tight";
+  const number = "text-[clamp(2.5rem,2rem+2.5vw,4rem)] leading-none font-semibold tracking-tight";
+  const label = "text-base font-medium sm:text-lg";
 
   return (
-    <section className="bg-background pt-6 pb-20 md:pb-28">
+    <section className="bg-background pt-4 pb-14 sm:pt-6 sm:pb-20 md:pb-28">
       <Container>
-        <RevealGroup as="ul" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
-          <RevealItem as="li" className={cn(tileBase, "bg-surface text-primary")}>
+        <RevealGroup
+          as="ul"
+          className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+          stagger={0.08}
+        >
+          <RevealItem
+            as="li"
+            className={cn(tileBase, "bg-surface text-primary col-span-2 min-h-56 sm:col-span-1")}
+          >
             <div className="order-first">
-              <span className="mb-6 flex flex-wrap gap-2" aria-hidden="true">
+              <span className="mb-5 flex flex-wrap gap-2 sm:mb-6" aria-hidden="true">
                 {chips.slice(0, 4).map((chip) => (
                   <span
                     key={chip}
@@ -42,13 +51,19 @@ export function ResultsBand() {
           </RevealItem>
 
           <RevealItem as="li" className={cn(tileBase, "bg-highlight text-primary")}>
-            <p className="text-lg font-medium">{accepted.label}</p>
+            <p className={label}>{accepted.label}</p>
             <p className={number}>
               <StatCounter value={accepted.value} suffix={accepted.suffix} />
             </p>
           </RevealItem>
 
-          <RevealItem as="li" className={cn(tileBase, "on-dark text-background")}>
+          <RevealItem
+            as="li"
+            className={cn(
+              tileBase,
+              "on-dark text-background order-last col-span-2 min-h-56 sm:order-none sm:col-span-1",
+            )}
+          >
             <FullBleedPhoto
               image={images.homeResults}
               position="40% 50%"
@@ -64,7 +79,7 @@ export function ResultsBand() {
           </RevealItem>
 
           <RevealItem as="li" className={cn(tileBase, "bg-sky text-primary")}>
-            <p className="text-lg font-medium">{servicesCount.label}</p>
+            <p className={label}>{servicesCount.label}</p>
             <p className={number}>
               <StatCounter value={servicesCount.value} suffix={servicesCount.suffix} />
             </p>

@@ -23,23 +23,33 @@ export function SpecialtyCard({ specialty }: { specialty: Specialty }) {
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
+      <div className={cn("flex flex-1 p-5", image.src ? "flex-col" : "gap-4 sm:flex-col sm:gap-0")}>
         <SpecialtyIcon
           name={specialty.name}
           className={cn(
-            "group-hover:bg-accent group-hover:text-background mb-4 size-12",
+            "group-hover:bg-accent group-hover:text-background size-11 shrink-0 sm:size-12",
+            image.src ? "mb-4" : "sm:mb-4",
             image.src && "shadow-soft border-background -mt-11 border-4",
           )}
         />
-        <h3 className="text-h4 text-primary font-semibold">{specialty.name}</h3>
-        <p className="text-text-muted mt-2 flex-1 text-[0.9375rem]">{specialty.description}</p>
-        <span className="text-accent mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold">
-          Learn more
-          <ArrowRight
-            aria-hidden="true"
-            className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-          />
-        </span>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h3 className="text-h4 text-primary font-semibold">{specialty.name}</h3>
+          <p
+            className={cn(
+              "text-text-muted mt-1.5 flex-1 text-[0.9375rem] sm:mt-2",
+              !image.src && "line-clamp-2 sm:line-clamp-none",
+            )}
+          >
+            {specialty.description}
+          </p>
+          <span className="text-accent mt-3 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold sm:mt-4">
+            Learn more
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </span>
+        </div>
       </div>
     </Link>
   );

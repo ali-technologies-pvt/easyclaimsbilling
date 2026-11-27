@@ -20,7 +20,7 @@ type FieldProps = {
 /** Label, control and inline error message with the right aria wiring. */
 export function Field({ id, label, error, optional, className, children }: FieldProps) {
   return (
-    <div className={className}>
+    <div className={cn("mb-4", className)}>
       <label htmlFor={id} className="text-small text-primary mb-1.5 block font-semibold">
         {label}
         {optional && <span className="text-text-muted font-normal"> (optional)</span>}

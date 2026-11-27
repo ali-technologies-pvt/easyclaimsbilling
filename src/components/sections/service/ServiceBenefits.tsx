@@ -20,7 +20,11 @@ export function ServiceBenefits({ content }: { content: ServiceContent }) {
             description="Typical outcomes our clients aim for. Your own numbers will depend on your payers and volume."
           />
         </Reveal>
-        <RevealGroup as="dl" className="mt-14 grid gap-4 md:grid-cols-3 lg:gap-6" stagger={0.1}>
+        <RevealGroup
+          as="dl"
+          className="mt-8 grid gap-4 sm:mt-14 md:grid-cols-3 lg:gap-6"
+          stagger={0.1}
+        >
           {content.stats.map((stat) => (
             <RevealItem
               key={stat.label}

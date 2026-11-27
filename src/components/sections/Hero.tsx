@@ -114,7 +114,7 @@ export function Hero() {
     <section className="px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="on-dark bg-primary text-background relative mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
         <div className="grid lg:grid-cols-12">
-          <div className="px-6 pt-12 pb-10 sm:px-10 lg:col-span-7 lg:px-14 lg:pt-20 lg:pb-16">
+          <div className="px-6 pt-10 pb-7 sm:px-10 sm:pt-12 sm:pb-10 lg:col-span-7 lg:px-14 lg:pt-20 lg:pb-16">
             <MaskedLines
               delay={0.1}
               lines={["Get paid faster,", "with fewer denials."]}
@@ -127,22 +127,31 @@ export function Hero() {
               We take care of your claims, follow-up and payer calls, so you can spend your day with
               patients instead of paperwork.
             </p>
-            <div className="rise-in mt-9 flex flex-wrap items-center gap-3" style={delay("0.62s")}>
-              <Button href={site.cta.primary.href} variant="highlight" size="lg" arrow>
+            <div
+              className="rise-in mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center"
+              style={delay("0.62s")}
+            >
+              <Button
+                href={site.cta.primary.href}
+                variant="highlight"
+                size="lg"
+                arrow
+                className="w-full sm:w-auto"
+              >
                 {site.cta.primary.label}
               </Button>
               <Button
                 href={site.cta.secondary.href}
-                variant="ghost"
+                variant="outlineLight"
                 size="lg"
-                className="text-background hover:text-background/80 px-4"
+                className="w-full sm:w-auto"
               >
                 {site.cta.secondary.label}
               </Button>
             </div>
           </div>
 
-          <div className="relative min-h-[22rem] lg:col-span-5 lg:min-h-[34rem]">
+          <div className="relative mx-4 min-h-[24rem] overflow-hidden rounded-3xl sm:mx-6 sm:min-h-[28rem] lg:col-span-5 lg:mx-0 lg:min-h-[34rem] lg:rounded-none">
             <FullBleedPhoto
               image={images.homeHero}
               priority
@@ -152,7 +161,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative z-10 p-4 pt-4 sm:p-6 lg:p-8 lg:pt-6">
+        <div className="relative z-10 p-4 pt-3 sm:p-6 lg:p-8 lg:pt-6">
           <HeroCards />
         </div>
       </div>

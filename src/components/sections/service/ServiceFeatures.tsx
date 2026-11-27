@@ -18,7 +18,7 @@ export function ServiceFeatures({ content, title }: { content: ServiceContent; t
       </Reveal>
       <RevealGroup
         as="ul"
-        className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-8 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
         stagger={0.07}
       >
         {content.features.map((feature, index) => (
@@ -26,18 +26,20 @@ export function ServiceFeatures({ content, title }: { content: ServiceContent; t
             as="li"
             key={feature.title}
             className={cn(
-              "ease-out-soft rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1",
+              "ease-out-soft flex items-start gap-4 rounded-3xl p-5 transition-transform duration-300 hover:-translate-y-1 sm:block sm:p-7",
               tintAt(index + Math.floor(index / 2)).bg,
               content.features.length % 3 === 1 &&
                 index === content.features.length - 1 &&
                 "lg:col-span-3",
             )}
           >
-            <span className="bg-background text-accent grid size-11 place-items-center rounded-full">
+            <span className="bg-background text-accent grid size-10 shrink-0 place-items-center rounded-full sm:size-11">
               <Check aria-hidden="true" className="size-5" strokeWidth={2} />
             </span>
-            <h3 className="text-h4 text-primary mt-4 font-semibold">{feature.title}</h3>
-            <p className="text-text-muted mt-2">{feature.text}</p>
+            <div>
+              <h3 className="text-h4 text-primary font-semibold sm:mt-4">{feature.title}</h3>
+              <p className="text-text-muted mt-1.5 sm:mt-2">{feature.text}</p>
+            </div>
           </RevealItem>
         ))}
       </RevealGroup>
