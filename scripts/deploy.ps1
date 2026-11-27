@@ -18,28 +18,34 @@ if ($LASTEXITCODE -ne 0) { throw "npm install failed" }
 Step "3/7 Database ($dbName)"
 $cfg = Get-Content wrangler.jsonc -Raw
 if ($cfg -match $placeholder) {
-  $out = (npx wrangler d1 create $dbName 2>&1 | Out-String)
-  Write-Host $out
+  # Native stderr must not stop the script (Windows PowerShell 5.1 treats it as an error).
+  $ErrorActionPreference = "Continue"
   $id = $null
-  if ($out -match '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})') { $id = $Matches[1] }
-  if (-not $id) {
-    # The database may already exist from an earlier run: look it up.
+  # 1) Look for an existing database first.
+  try {
     $list = (npx wrangler d1 list --json 2>$null | Out-String) | ConvertFrom-Json
     $found = $list | Where-Object { $_.name -eq $dbName }
     if ($found) { $id = $found.uuid }
+  } catch { }
+  # 2) Not found: create it.
+  if (-not $id) {
+    $out = (npx wrangler d1 create $dbName 2>&1 | Out-String)
+    Write-Host $out
+    if ($out -match '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})') { $id = $Matches[1] }
   }
-  if (-not $id) { $id = Read-Host "Paste the database_id shown above" }
+  $ErrorActionPreference = "Stop"
+  if (-not $id) { $id = Read-Host "Paste the database_id (Cloudflare dashboard > D1 > $dbName)" }
   $cfg = $cfg -replace $placeholder, $id
   Set-Content wrangler.jsonc $cfg -NoNewline
-  Write-Host "Saved database_id to wrangler.jsonc"
+  Write-Host "Saved database_id to wrangler.jsonc ($id)"
 } else {
   Write-Host "wrangler.jsonc already has a database_id."
 }
 
 Step "4/7 Site settings (.env.local)"
 if (-not (Test-Path .env.local)) {
-  $url = Read-Host "Site address, for example https://www.yourdomain.com (leave empty to use the free workers.dev address later)"
-  if (-not $url) { $url = "https://easyclaims-billing.workers.dev" }
+  $url = Read-Host "Site address, press Enter for https://easyclaimsbilling.com"
+  if (-not $url) { $url = "https://easyclaimsbilling.com" }
   $site = Read-Host "Turnstile SITE key (public, from Cloudflare > Turnstile). Leave empty to skip for now"
   "NEXT_PUBLIC_SITE_URL=$url`nNEXT_PUBLIC_TURNSTILE_SITE_KEY=$site" | Set-Content .env.local
   Write-Host "Saved .env.local"

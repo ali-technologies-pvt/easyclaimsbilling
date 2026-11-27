@@ -8,7 +8,11 @@ export const site = {
   tagline: "Simplify your revenue",
   description:
     "Medical billing and revenue cycle support that helps US practices get paid faster, with fewer denials.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NODE_ENV === "production"
+      ? "https://easyclaimsbilling.com"
+      : "http://localhost:3000"),
   phone: {
     display: "(000) 000-0000",
     href: "tel:+10000000000",

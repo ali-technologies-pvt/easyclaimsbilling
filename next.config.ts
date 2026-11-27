@@ -43,6 +43,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    // One address for the site: www goes to the main domain.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.easyclaimsbilling.com" }],
+        destination: "https://easyclaimsbilling.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
