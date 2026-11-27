@@ -1,21 +1,25 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "easyclaims-billing",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2025-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "observability": { "enabled": true },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "easyclaims-billing-db",
-      // Replace with the real id after running: npx wrangler d1 create easyclaims-billing-db
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "drizzle"
-    }
-  ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "easyclaims-billing",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-12-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "easyclaims-billing-db",
+			"database_id": "64aa61c8-e0d8-48af-ab0c-8317f391bbab",
+			"migrations_dir": "drizzle"
+		}
+	]
 }
