@@ -17,6 +17,8 @@ Node 20 or newer. Copy `.env.example` to `.env.local` if you need to change the 
 
 ## Cloudflare setup (step by step)
 
+Fastest way on Windows: log in with `npx wrangler login`, then run `powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1`. It does steps 2 to 8 below and asks for the values it needs. The manual steps follow.
+
 Run these once, in order. Replace the example names if you use different ones.
 
 1. **Log in**: `npx wrangler login`
