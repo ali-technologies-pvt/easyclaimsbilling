@@ -22,6 +22,11 @@ export const contactSchema = z.object({
     .trim()
     .max(1000, "Please keep your message under 1,000 characters.")
     .optional(),
+  /** Random id of this browsing session, so the admin app can show which pages led to the form. */
+  visitorId: z
+    .string()
+    .regex(/^[a-z0-9]{16,40}$/)
+    .optional(),
   /** Honeypot. Real people never see or fill this. */
   website: z.string().max(0).optional(),
   /** Cloudflare Turnstile response token. */

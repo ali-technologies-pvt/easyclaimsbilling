@@ -16,6 +16,11 @@ export const contactSubmissions = sqliteTable("contact_submissions", {
   practice: text("practice").notNull(),
   specialty: text("specialty"),
   message: text("message"),
+  /** Lead handling, set from the admin app: new, contacted or closed. */
+  status: text("status").notNull().default("new"),
+  notes: text("notes"),
+  /** Random id of the browsing session that sent the form (no personal data). */
+  visitorId: text("visitor_id"),
   createdAt: createdAt(),
 });
 
@@ -27,6 +32,9 @@ export const demoRequests = sqliteTable("demo_requests", {
   practice: text("practice").notNull(),
   specialty: text("specialty"),
   message: text("message"),
+  status: text("status").notNull().default("new"),
+  notes: text("notes"),
+  visitorId: text("visitor_id"),
   createdAt: createdAt(),
 });
 
@@ -50,3 +58,55 @@ export const rateLimits = sqliteTable(
   },
   (table) => [index("rate_limits_window_idx").on(table.windowStart)],
 );
+
+/**
+ * One row per browsing session (a random id kept in the tab, never a cookie, never an IP address).
+ * `lastSeen` drives the "live now" view in the admin app.
+ */
+export const visitorSessions = sqliteTable(
+  "visitor_sessions",
+  {
+    id: text("id").primaryKey(),
+    firstSeen: integer("first_seen").notNull(),
+    lastSeen: integer("last_seen").notNull(),
+    country: text("country"),
+    region: text("region"),
+    city: text("city"),
+    device: text("device"),
+    browser: text("browser"),
+    referrer: text("referrer"),
+    landingPath: text("landing_path").notNull(),
+    currentPath: text("current_path").notNull(),
+    pageviews: integer("pageviews").notNull().default(1),
+  },
+  (table) => [index("visitor_sessions_last_seen_idx").on(table.lastSeen)],
+);
+
+export const pageviews = sqliteTable(
+  "pageviews",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    sessionId: text("session_id").notNull(),
+    path: text("path").notNull(),
+    at: integer("at").notNull(),
+  },
+  (table) => [
+    index("pageviews_session_idx").on(table.sessionId),
+    index("pageviews_at_idx").on(table.at),
+  ],
+);
+
+/** Phones and browsers of the people who run the admin app and want alerts. */
+export const pushSubscriptions = sqliteTable("push_subscriptions", {
+  endpoint: text("endpoint").primaryKey(),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+  email: text("email"),
+  createdAt: createdAt(),
+});
+
+/** Small key/value store for admin settings, for example whether visitor alerts are on. */
+export const adminSettings = sqliteTable("admin_settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+});

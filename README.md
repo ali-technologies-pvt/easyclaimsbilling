@@ -15,6 +15,25 @@ npm run format
 
 Node 20 or newer. Copy `.env.example` to `.env.local` if you need to change the site URL.
 
+## Admin app (leads and live visitors)
+
+The client opens `/admin` (on the live domain) to see every form submission and who is on the website right now. It is a PWA: it installs on a phone like an app and can send alerts.
+
+What it shows: new leads with status and private notes, the pages each lead viewed before writing, live visitors (page, city, device, where they came from), newsletter subscribers, CSV downloads. Visit tracking uses a random id kept in the browser tab only. No cookies, no IP addresses. Browsers that send Do Not Track or Global Privacy Control are not tracked.
+
+### Switch it on (once)
+
+1. **Protect `/admin` with Cloudflare Access.** Cloudflare dashboard, Zero Trust, Access, Applications, Add, Self-hosted. Hostname: your domain, path `admin` (add a second entry `admin/*`). Policy: Allow, emails equal to the client's email addresses. Copy two values: the **Application Audience (AUD) tag**, and your **team domain** (`yourteam.cloudflareaccess.com`).
+   - Access works on a custom domain. On the free `workers.dev` address you can instead use Workers, easyclaims-billing, Settings, Domains and Routes, workers.dev, Enable Cloudflare Access (it then protects the whole `workers.dev` address).
+2. **Run the setup script** from the project folder: `powershell -ExecutionPolicy Bypass -File scripts\setup-admin.ps1`. It applies the new database tables, creates the phone alert keys, stores the Access values and deploys.
+3. Open `https://your-domain/admin`, sign in with email, go to **Settings**, install the app and turn on alerts.
+
+Until `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` are set, `/admin` stays closed in production on purpose.
+
+### Costs and limits
+
+Live tracking writes a little to D1 for each visitor. The free plan allows 100,000 writes a day, which covers a few hundred visitors a day. A busier site should use the Workers Paid plan (about 5 USD a month).
+
 ## Cloudflare setup (step by step)
 
 Fastest way on Windows: log in with `npx wrangler login`, then run `powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1`. It does steps 2 to 8 below and asks for the values it needs. The manual steps follow.

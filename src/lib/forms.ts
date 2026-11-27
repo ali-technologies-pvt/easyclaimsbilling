@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { z } from "zod";
+import { notifyAdmins, type PushAlert } from "@/lib/admin/push";
 import { getDb } from "@/lib/db";
 import {
   clientIp,
@@ -18,8 +19,11 @@ type HandlerOptions<S extends z.ZodType> = {
   /** Short name used for the rate limit key. */
   route: string;
   schema: S;
-  save: (db: Db, data: z.infer<S>) => Promise<void>;
+  /** Saves the submission. May return the new row id so the alert can link to it. */
+  save: (db: Db, data: z.infer<S>) => Promise<number | void>;
   notify: (data: z.infer<S>) => Promise<void>;
+  /** Push alert for the admin app. */
+  alert?: (data: z.infer<S>, id: number | void) => PushAlert;
 };
 
 const MAX_BODY_BYTES = 10_000;
@@ -34,6 +38,7 @@ export async function handleFormPost<S extends z.ZodType>({
   schema,
   save,
   notify,
+  alert,
 }: HandlerOptions<S>) {
   const fail = (status: number) => NextResponse.json(genericError, { status });
 
@@ -69,17 +74,21 @@ export async function handleFormPost<S extends z.ZodType>({
     return NextResponse.json({ ok: true });
   }
 
+  let savedId: number | void;
   try {
     if (!(await withinRateLimit(db, route, ip))) {
       return NextResponse.json(genericError, { status: 429, headers: { "Retry-After": "600" } });
     }
-    await save(db, parsed.data);
+    savedId = await save(db, parsed.data);
   } catch {
     return fail(500);
   }
 
-  // Email never blocks the response and never fails the request.
-  const task = notify(parsed.data).catch(() => undefined);
+  // Email and phone alerts never block the response and never fail the request.
+  const task = Promise.all([
+    notify(parsed.data).catch(() => undefined),
+    alert ? notifyAdmins(alert(parsed.data, savedId), db) : undefined,
+  ]);
   try {
     getCloudflareContext().ctx.waitUntil(task);
   } catch {

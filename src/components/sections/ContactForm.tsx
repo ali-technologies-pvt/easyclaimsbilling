@@ -11,6 +11,7 @@ import { Turnstile, turnstileSiteKey } from "@/components/ui/Turnstile";
 import { formNotice } from "@/data/site";
 import { specialties } from "@/data/specialties";
 import { contactSchema, type ContactInput } from "@/lib/validators/contact";
+import { getVisitorId } from "@/lib/visitor-client";
 
 type Status = "idle" | "done" | "error";
 
@@ -33,7 +34,7 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, turnstileToken: token }),
+        body: JSON.stringify({ ...values, visitorId: getVisitorId(), turnstileToken: token }),
       });
       if (!response.ok) throw new Error("request failed");
       setFirstName(values.name.split(" ")[0]);

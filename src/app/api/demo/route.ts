@@ -10,15 +10,27 @@ export async function POST(request: Request) {
     route: "demo",
     schema: contactSchema,
     save: async (db, d) => {
-      await db.insert(demoRequests).values({
-        name: clean(d.name) ?? "",
-        email: d.email.toLowerCase(),
-        phone: clean(d.phone),
-        practice: clean(d.practice) ?? "",
-        specialty: clean(d.specialty),
-        message: clean(d.message),
-      });
+      const row = await db
+        .insert(demoRequests)
+        .values({
+          name: clean(d.name) ?? "",
+          email: d.email.toLowerCase(),
+          phone: clean(d.phone),
+          practice: clean(d.practice) ?? "",
+          specialty: clean(d.specialty),
+          message: clean(d.message),
+          visitorId: d.visitorId,
+        })
+        .returning({ id: demoRequests.id })
+        .get();
+      return row.id;
     },
+    alert: (d, id) => ({
+      title: "Free billing analysis request",
+      body: `${clean(d.name)} · ${clean(d.practice)}`,
+      url: `/admin/leads/demo-${id}`,
+      tag: "lead",
+    }),
     notify: (d) =>
       sendNotification({
         subject: `New free billing analysis request from ${clean(d.name)}`,

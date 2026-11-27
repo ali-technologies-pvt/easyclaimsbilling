@@ -18,26 +18,20 @@ if ($LASTEXITCODE -ne 0) { throw "npm install failed" }
 Step "3/7 Database ($dbName)"
 $cfg = Get-Content wrangler.jsonc -Raw
 if ($cfg -match $placeholder) {
-  # Native stderr must not stop the script (Windows PowerShell 5.1 treats it as an error).
-  $ErrorActionPreference = "Continue"
+  $out = (npx wrangler d1 create $dbName 2>&1 | Out-String)
+  Write-Host $out
   $id = $null
-  # 1) Look for an existing database first.
-  try {
+  if ($out -match '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})') { $id = $Matches[1] }
+  if (-not $id) {
+    # The database may already exist from an earlier run: look it up.
     $list = (npx wrangler d1 list --json 2>$null | Out-String) | ConvertFrom-Json
     $found = $list | Where-Object { $_.name -eq $dbName }
     if ($found) { $id = $found.uuid }
-  } catch { }
-  # 2) Not found: create it.
-  if (-not $id) {
-    $out = (npx wrangler d1 create $dbName 2>&1 | Out-String)
-    Write-Host $out
-    if ($out -match '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})') { $id = $Matches[1] }
   }
-  $ErrorActionPreference = "Stop"
-  if (-not $id) { $id = Read-Host "Paste the database_id (Cloudflare dashboard > D1 > $dbName)" }
+  if (-not $id) { $id = Read-Host "Paste the database_id shown above" }
   $cfg = $cfg -replace $placeholder, $id
   Set-Content wrangler.jsonc $cfg -NoNewline
-  Write-Host "Saved database_id to wrangler.jsonc ($id)"
+  Write-Host "Saved database_id to wrangler.jsonc"
 } else {
   Write-Host "wrangler.jsonc already has a database_id."
 }

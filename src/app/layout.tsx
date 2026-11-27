@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/data/site";
 
@@ -55,13 +55,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
-        <SmoothScroll>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </SmoothScroll>
+        <SiteShell header={<Header />} footer={<Footer />}>
+          {children}
+        </SiteShell>
         <JsonLd data={organizationJsonLd} />
       </body>
     </html>

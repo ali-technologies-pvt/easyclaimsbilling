@@ -17,9 +17,9 @@ export function getEnv(name: string): string | undefined {
   try {
     const { env } = getCloudflareContext();
     const value = (env as unknown as Record<string, unknown>)[name];
-    if (typeof value === "string" && value) return value;
+    if (typeof value === "string" && value.trim()) return value.trim();
   } catch {
     /* not running inside a Worker */
   }
-  return process.env[name] || undefined;
+  return process.env[name]?.trim() || undefined;
 }

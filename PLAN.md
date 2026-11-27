@@ -78,3 +78,14 @@ Verification after every phase:
 - [x] `credits.md` complete, "Images to replace" list in README
 - [x] README with setup, D1, deployment, how to change colors, logos, images and content
 - [x] `DEMO.md` with the best pages to show the client and in what order
+
+## Phase 8: Admin app (PWA)
+
+- [x] Every form submission saved in D1 with a status (new, contacted, closed) and private notes
+- [x] `/admin` installable PWA: overview, leads, lead detail, live visitors, subscribers, settings
+- [x] Sign-in with Cloudflare Access, token checked again in the app, closed by default in production
+- [x] Anonymous live visitor tracking (no cookies, no IP stored) and the pages a lead viewed before writing
+- [x] Phone push alerts for new leads and subscribers, optional new visitor alerts, email alerts kept
+- [x] CSV export for leads and subscribers
+- [ ] Cloudflare Access application created and ACCESS_TEAM_DOMAIN and ACCESS_AUD set (owner)
+- [ ] `scripts\setup-admin.ps1` run once to create push keys (owner)

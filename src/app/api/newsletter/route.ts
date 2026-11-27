@@ -15,6 +15,12 @@ export async function POST(request: Request) {
         .values({ email: d.email.toLowerCase() })
         .onConflictDoNothing();
     },
+    alert: (d) => ({
+      title: "New newsletter subscriber",
+      body: d.email,
+      url: "/admin/subscribers",
+      tag: "subscriber",
+    }),
     notify: (d) =>
       sendNotification({
         subject: "New newsletter subscriber",

@@ -10,15 +10,27 @@ export async function POST(request: Request) {
     route: "contact",
     schema: contactSchema,
     save: async (db, d) => {
-      await db.insert(contactSubmissions).values({
-        name: clean(d.name) ?? "",
-        email: d.email.toLowerCase(),
-        phone: clean(d.phone),
-        practice: clean(d.practice) ?? "",
-        specialty: clean(d.specialty),
-        message: clean(d.message),
-      });
+      const row = await db
+        .insert(contactSubmissions)
+        .values({
+          name: clean(d.name) ?? "",
+          email: d.email.toLowerCase(),
+          phone: clean(d.phone),
+          practice: clean(d.practice) ?? "",
+          specialty: clean(d.specialty),
+          message: clean(d.message),
+          visitorId: d.visitorId,
+        })
+        .returning({ id: contactSubmissions.id })
+        .get();
+      return row.id;
     },
+    alert: (d, id) => ({
+      title: "New contact message",
+      body: `${clean(d.name)} · ${clean(d.practice)}`,
+      url: `/admin/leads/contact-${id}`,
+      tag: "lead",
+    }),
     notify: (d) =>
       sendNotification({
         subject: `New contact message from ${clean(d.name)}`,

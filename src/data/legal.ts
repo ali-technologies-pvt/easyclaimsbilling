@@ -26,6 +26,7 @@ export const legalDocs: LegalDoc[] = [
         heading: "What we collect",
         body: [
           "When you use a form on this site, we collect the details you type in: your name, email address, phone number, practice name, specialty and any message you choose to write. We also collect basic technical information, such as your browser type and the pages you visit, to keep the site working well.",
+          "To see how the site is used, we record which pages are viewed during a visit, your approximate location (city and country), your device type and the website that sent you here. We do this without cookies and without storing your IP address. If your browser sends a Do Not Track or Global Privacy Control signal, we respect it and record nothing.",
           "Please do not send patient information through any form on this website. Our forms are not designed to receive it.",
         ],
       },
