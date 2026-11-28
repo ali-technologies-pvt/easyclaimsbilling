@@ -157,3 +157,52 @@ export const keyBenefits: { title: string; text: string }[] = [
     text: "Add providers or locations and the billing keeps pace without a new hiring round.",
   },
 ];
+
+/** Second row of number tiles. Sample figures, replace with real results before launch. */
+export const moreStats: Stat[] = [
+  { value: 48, suffix: " hrs", label: "From visit to claim sent", isSample: true },
+  { value: 30, suffix: "%", label: "Fewer days waiting on payment", isSample: true },
+  { value: 24, suffix: " hrs", label: "To answer a client message", isSample: true },
+  { value: 95, suffix: "%", label: "Of clients stay with us year after year", isSample: true },
+];
+
+export const fullService: { heading: string; text: string[]; items: string[] } = {
+  heading: "One billing partner from the first visit to the final payment",
+  text: [
+    "Running a practice means a hundred small decisions a day. Billing should not be one of them. We take the whole revenue cycle off your hands and keep you informed along the way.",
+    "You keep your EHR, your payers and your way of working. We add a careful team that checks every claim and follows up until it is paid.",
+  ],
+  items: [
+    "Eligibility and benefit checks",
+    "Coding review by certified coders",
+    "Claim scrubbing and submission",
+    "Payment posting and reconciliation",
+    "Denial and appeal management",
+    "Patient statements and balance follow-up",
+  ],
+};
+
+export const platform: { heading: string; text: string; items: string[]; tools: string[] } = {
+  heading: "Everything in one place, working with the tools you already have",
+  text: "You should not need five logins to know where your money is. We bring your billing work together and report on it in plain language.",
+  items: [
+    "Real-time claim status",
+    "Denial tracking by payer",
+    "Payment and deposit reconciliation",
+    "Aging reports by insurer and patient",
+    "Provider and location reports",
+    "Secure messaging with your billing contact",
+    "Credentialing and enrollment tracking",
+    "Monthly review call with your team",
+  ],
+  tools: [
+    "Practice management",
+    "EHR and EMR",
+    "Clearinghouses",
+    "Patient portals",
+    "E-prescribing",
+    "Eligibility tools",
+    "ERA and EFT posting",
+    "Reporting dashboards",
+  ],
+};

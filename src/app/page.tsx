@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { FullService } from "@/components/sections/FullService";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { Hero } from "@/components/sections/Hero";
 import { KeyBenefits } from "@/components/sections/KeyBenefits";
 import { MissionBand } from "@/components/sections/MissionBand";
+import { PlatformBand } from "@/components/sections/PlatformBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ResultsBand } from "@/components/sections/ResultsBand";
 import { StatementReveal } from "@/components/sections/StatementReveal";
@@ -42,11 +44,13 @@ export default function HomePage() {
       <StatementReveal />
       <ResultsBand />
       <ServicesShowcase />
+      <FullService />
       <SpecialtiesMarquee />
       <WhyUs />
       <ComparisonTable />
       <KeyBenefits />
       <ProcessSteps />
+      <PlatformBand />
       <MissionBand />
       {/* Payer and EHR logo rows return here once the owner supplies real logos. */}
       <TestimonialSlider tone="mint" />

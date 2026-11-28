@@ -2,7 +2,7 @@ import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { Container } from "@/components/ui/Container";
-import { resultStats } from "@/data/home";
+import { moreStats, resultStats } from "@/data/home";
 import { images } from "@/data/images";
 import { specialties } from "@/data/specialties";
 import { cn } from "@/lib/utils";
@@ -84,6 +84,27 @@ export function ResultsBand() {
               <StatCounter value={servicesCount.value} suffix={servicesCount.suffix} />
             </p>
           </RevealItem>
+        </RevealGroup>
+        <RevealGroup
+          as="ul"
+          className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-4"
+          stagger={0.08}
+        >
+          {moreStats.map((stat, i) => (
+            <RevealItem
+              as="li"
+              key={stat.label}
+              className={cn(
+                "flex min-h-36 flex-col justify-between rounded-3xl p-4 sm:min-h-44 sm:p-6",
+                i % 2 === 0 ? "bg-mint text-primary" : "bg-sky text-primary",
+              )}
+            >
+              <p className={number}>
+                <StatCounter value={stat.value} suffix={stat.suffix} />
+              </p>
+              <p className="text-base font-medium">{stat.label}</p>
+            </RevealItem>
+          ))}
         </RevealGroup>
       </Container>
     </section>
