@@ -15,14 +15,14 @@ export function LogoMarquee({ items, label }: { items: LogoItem[]; label: string
       {items.map((item) => (
         <li
           key={item.name}
-          className="border-border bg-background rounded-card grid h-20 w-44 shrink-0 place-items-center border px-6"
+          className="border-border bg-background rounded-card grid h-24 w-56 shrink-0 place-items-center border px-4"
         >
           <Image
             src={item.src}
             alt={hidden ? "" : item.name}
-            width={160}
-            height={48}
-            className="h-10 w-auto max-w-full object-contain"
+            width={231}
+            height={81}
+            className="h-16 w-auto max-w-full object-contain"
           />
         </li>
       ))}

@@ -5,6 +5,7 @@ import { FullService } from "@/components/sections/FullService";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { Hero } from "@/components/sections/Hero";
 import { KeyBenefits } from "@/components/sections/KeyBenefits";
+import { LogoSection } from "@/components/sections/LogoSection";
 import { MissionBand } from "@/components/sections/MissionBand";
 import { PlatformBand } from "@/components/sections/PlatformBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
@@ -15,6 +16,7 @@ import { SpecialtiesMarquee } from "@/components/sections/SpecialtiesMarquee";
 import { TestimonialSlider } from "@/components/sections/TestimonialSlider";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { homeFaqs } from "@/data/faqs";
+import { payers } from "@/data/payers";
 
 export const metadata: Metadata = {
   title: { absolute: "Easyclaims Billing | Medical Billing for US Practices" },
@@ -52,7 +54,13 @@ export default function HomePage() {
       <ProcessSteps />
       <PlatformBand />
       <MissionBand />
-      {/* Payer and EHR logo rows return here once the owner supplies real logos. */}
+      <LogoSection
+        tone="background"
+        title="Top Insurance Payers We Work With"
+        description="We submit and follow up claims with the plans your patients carry, from Medicare to the large commercial carriers."
+        items={payers}
+        label="Insurance payers"
+      />
       <TestimonialSlider tone="mint" />
       <FAQSection />
       <CTABanner />
