@@ -20,8 +20,8 @@ export function LogoMarquee({ items, label }: { items: LogoItem[]; label: string
           <Image
             src={item.src}
             alt={hidden ? "" : item.name}
-            width={231}
-            height={81}
+            width={190}
+            height={65}
             className="h-16 w-auto max-w-full object-contain"
           />
         </li>
