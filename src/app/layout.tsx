@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
+import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -55,7 +56,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
-        <SiteShell header={<Header />} footer={<Footer />}>
+        <SiteShell
+          header={
+            <>
+              <TopBar />
+              <Header />
+            </>
+          }
+          footer={<Footer />}
+        >
           {children}
         </SiteShell>
         <JsonLd data={organizationJsonLd} />

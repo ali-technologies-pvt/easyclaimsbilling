@@ -22,9 +22,8 @@ const keyFor = (href: string): MenuKey => (href === "/specialties" ? "specialtie
 const CLOSE_DELAY_MS = 180;
 
 const linkClasses =
-  "relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium text-text transition-colors duration-200 hover:text-primary " +
-  "after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-bright " +
-  "after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 focus-visible:after:scale-x-100";
+  "relative inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-text transition-[color,background-color] duration-200 hover:bg-surface hover:text-primary focus-visible:bg-surface";
+const activeClasses = "bg-mint text-primary";
 
 export function Header() {
   const pathname = usePathname();
@@ -122,7 +121,7 @@ export function Header() {
     >
       {/* Floating pill. Glass is allowed on the header. */}
       <div className="mx-auto h-full max-w-[1760px] px-3 pt-2 sm:px-5">
-        <div className="group-data-[scrolled=true]/header:shadow-lift relative flex h-16 items-center justify-between gap-6 rounded-full border border-transparent px-4 transition-[box-shadow,border-color,background-color] duration-300 lg:pr-3 lg:pl-7">
+        <div className="shadow-soft group-data-[scrolled=true]/header:shadow-lift relative flex h-16 items-center justify-between gap-6 rounded-full border border-transparent px-4 transition-[box-shadow,border-color,background-color] duration-300 lg:pr-3 lg:pl-7">
           <div
             aria-hidden="true"
             className="bg-background border-border pointer-events-none absolute inset-0 overflow-hidden rounded-full border"
@@ -146,7 +145,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={cn(linkClasses, active && "text-primary after:scale-x-100")}
+                        className={cn(linkClasses, active && activeClasses)}
                       >
                         {item.label}
                       </Link>
@@ -168,11 +167,7 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onKeyDown={(e) => onTriggerKeyDown(e, key)}
-                      className={cn(
-                        linkClasses,
-                        "pr-1",
-                        active && "text-primary after:scale-x-100",
-                      )}
+                      className={cn(linkClasses, "pr-1", active && activeClasses)}
                     >
                       {item.label}
                     </Link>
@@ -210,7 +205,7 @@ export function Header() {
               <Phone aria-hidden="true" className="text-accent size-4" />
               {site.phone.display}
             </a>
-            <Button href={site.cta.primary.href} className="rounded-full max-lg:hidden">
+            <Button href={site.cta.primary.href} arrow className="rounded-full max-lg:hidden">
               {site.cta.primary.label}
             </Button>
 
