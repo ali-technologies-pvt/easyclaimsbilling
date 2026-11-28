@@ -88,3 +88,72 @@ export const process: { heading: string; description: string; steps: ProcessStep
     },
   ],
 };
+
+export const comparison: {
+  heading: string;
+  description: string;
+  rows: { topic: string; inHouse: string; us: string }[];
+} = {
+  heading: "In-house billing or Easyclaims: what actually changes",
+  description:
+    "Hiring, training and covering a billing desk is a big job for a small practice. Here is how the two options compare day to day.",
+  rows: [
+    {
+      topic: "Cost",
+      inHouse: "Salaries, benefits, software and training",
+      us: "One clear monthly fee tied to what you collect",
+    },
+    {
+      topic: "Coverage",
+      inHouse: "Billing stops when someone is sick or leaves",
+      us: "A team that covers every day, including busy weeks",
+    },
+    {
+      topic: "Coding know-how",
+      inHouse: "One or two people keeping up with every change",
+      us: "Certified coders who work with your specialty daily",
+    },
+    {
+      topic: "Denials",
+      inHouse: "Worked when there is time",
+      us: "Reviewed, corrected and resent within days",
+    },
+    {
+      topic: "Reporting",
+      inHouse: "Spreadsheets pulled together by hand",
+      us: "A plain monthly summary of billed, paid and open",
+    },
+    {
+      topic: "Your time",
+      inHouse: "Front desk juggles billing and patients",
+      us: "Your team stays focused on patient care",
+    },
+  ],
+};
+
+export const keyBenefits: { title: string; text: string }[] = [
+  {
+    title: "More of every visit gets paid",
+    text: "Clean claims and careful follow-up mean fewer write-offs and less money left on the table.",
+  },
+  {
+    title: "Faster payments",
+    text: "Claims go out within two days of the visit, so cash reaches your account sooner.",
+  },
+  {
+    title: "Lower overhead",
+    text: "No extra hires, billing software licenses or training days to pay for.",
+  },
+  {
+    title: "Fewer errors",
+    text: "Every claim is checked for codes, modifiers and payer rules before it is sent.",
+  },
+  {
+    title: "Rules kept up to date",
+    text: "We track payer and coding changes so you do not have to read the bulletins.",
+  },
+  {
+    title: "Room to grow",
+    text: "Add providers or locations and the billing keeps pace without a new hiring round.",
+  },
+];

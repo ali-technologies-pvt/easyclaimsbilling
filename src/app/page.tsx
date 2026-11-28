@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ComparisonTable } from "@/components/sections/ComparisonTable";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { Hero } from "@/components/sections/Hero";
+import { KeyBenefits } from "@/components/sections/KeyBenefits";
 import { MissionBand } from "@/components/sections/MissionBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ResultsBand } from "@/components/sections/ResultsBand";
@@ -42,6 +44,8 @@ export default function HomePage() {
       <ServicesShowcase />
       <SpecialtiesMarquee />
       <WhyUs />
+      <ComparisonTable />
+      <KeyBenefits />
       <ProcessSteps />
       <MissionBand />
       {/* Payer and EHR logo rows return here once the owner supplies real logos. */}
