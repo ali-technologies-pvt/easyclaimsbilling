@@ -99,7 +99,8 @@ export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
 
             <nav
               aria-label="Mobile"
-              className="flex-1 overflow-y-auto overscroll-contain px-3 py-4"
+              data-lenis-prevent
+              className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-3 py-4"
             >
               <ul className="space-y-1">
                 {mainNav.map((item) => {
