@@ -17,7 +17,6 @@ const checklist = [
 ];
 
 export function Hero() {
-  const accepted = heroStats[0];
   const main = images.homeHero;
   const second = images.heroInset;
   return (
@@ -54,13 +53,13 @@ export function Hero() {
               </Button>
             </div>
             <div className="rise-in mt-10" style={delay("0.74s")}>
-              <ul className="border-primary/15 flex flex-wrap gap-x-8 gap-y-4 border-t pt-6">
-                {heroStats.slice(1, 3).map((stat) => (
+              <ul className="border-primary/15 grid grid-cols-3 gap-4 border-t pt-6">
+                {heroStats.map((stat) => (
                   <li key={stat.label}>
-                    <p className="text-primary text-3xl leading-none font-semibold">
+                    <p className="text-primary text-2xl leading-none font-semibold sm:text-3xl">
                       <StatCounter value={stat.value} suffix={stat.suffix} />
                     </p>
-                    <p className="text-text-muted mt-1.5 max-w-[10rem] text-sm leading-snug">
+                    <p className="text-text-muted mt-1.5 text-xs leading-snug sm:text-sm">
                       {stat.label}
                     </p>
                   </li>
@@ -69,43 +68,45 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[34rem] pb-10 sm:pb-12 lg:col-span-6 lg:max-w-none">
-            {/* Large leaf photo */}
-            <div
-              className="rise-in relative ml-auto aspect-[4/4.4] w-[82%] overflow-hidden rounded-[0_5rem_0_5rem] sm:rounded-[0_7rem_0_7rem] lg:w-[78%]"
-              style={delay("0.3s")}
-            >
-              {main.src && (
-                <FadeImage
-                  src={main.src}
-                  alt={main.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 34vw, 82vw"
-                  className="object-cover object-[50%_14%]"
-                />
-              )}
-            </div>
-            {/* Small leaf photo */}
-            <div
-              className="rise-in border-sky absolute bottom-0 left-0 aspect-square w-[44%] overflow-hidden rounded-[4rem_0_4rem_0] border-[6px] sm:rounded-[5rem_0_5rem_0]"
-              style={delay("0.5s")}
-            >
-              {second.src && (
-                <FadeImage
-                  src={second.src}
-                  alt={second.alt}
-                  fill
-                  sizes="(min-width: 1024px) 15vw, 40vw"
-                  className="object-cover"
-                />
-              )}
+          <div className="relative mx-auto w-full max-w-[34rem] pb-12 lg:col-span-6 lg:max-w-none">
+            <div className="grid grid-cols-2 items-start gap-3 sm:gap-4">
+              {/* Left leaf, sits lower */}
+              <div
+                className="rise-in relative mt-10 aspect-[3/4] overflow-hidden rounded-[3.5rem_0_3.5rem_0] sm:mt-32 sm:rounded-[5.5rem_0_5.5rem_0]"
+                style={delay("0.45s")}
+              >
+                {second.src && (
+                  <FadeImage
+                    src={second.src}
+                    alt={second.alt}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, 42vw"
+                    className="object-cover object-[35%_50%]"
+                  />
+                )}
+              </div>
+              {/* Right leaf, sits higher */}
+              <div
+                className="rise-in relative aspect-[3/4] overflow-hidden rounded-[0_3.5rem_0_3.5rem] sm:rounded-[0_5.5rem_0_5.5rem]"
+                style={delay("0.3s")}
+              >
+                {main.src && (
+                  <FadeImage
+                    src={main.src}
+                    alt={main.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 20vw, 42vw"
+                    className="object-cover object-[50%_20%]"
+                  />
+                )}
+              </div>
             </div>
 
             {/* Floating cards (decorative preview, not real data) */}
             <div
               aria-hidden="true"
-              className="rise-in bg-background text-text shadow-lift absolute top-6 left-0 w-44 rounded-2xl p-3.5 sm:w-52 sm:p-4"
+              className="rise-in bg-background text-text shadow-lift absolute top-0 left-0 hidden w-44 rounded-2xl p-3.5 sm:block sm:w-52 sm:p-4"
               style={delay("0.8s")}
             >
               <p className="text-primary flex items-center gap-2 text-sm font-semibold">
@@ -122,19 +123,18 @@ export function Hero() {
             </div>
             <div
               aria-hidden="true"
-              className="rise-in bg-primary text-background shadow-lift absolute top-[38%] right-0 w-40 rounded-2xl p-3.5 sm:w-48 sm:p-4"
+              className="rise-in bg-primary text-background shadow-lift absolute bottom-2 left-3 hidden w-44 rounded-2xl p-3.5 sm:block sm:w-52 sm:p-4"
               style={delay("0.92s")}
             >
               <p className="text-background/80 flex items-center gap-1.5 text-xs">
-                <TrendingUp className="text-highlight size-4" /> {accepted.label}
+                <TrendingUp className="text-highlight size-4" /> Claim 4823
               </p>
-              <p className="mt-1 text-3xl leading-none font-semibold">
-                <StatCounter value={accepted.value} suffix={accepted.suffix} />
-              </p>
+              <p className="mt-1 text-lg leading-tight font-semibold">Resubmitted and paid</p>
+              <p className="text-background/80 mt-0.5 text-xs">Fixed in 6 days</p>
             </div>
             <div
               aria-hidden="true"
-              className="rise-in bg-background text-text shadow-lift absolute right-2 bottom-0 w-48 rounded-2xl p-3.5 sm:right-4 sm:w-56 sm:p-4"
+              className="rise-in bg-background text-text shadow-lift absolute right-0 bottom-0 w-52 rounded-2xl p-3.5 sm:w-56 sm:p-4"
               style={delay("1.04s")}
             >
               <p className="text-text-muted text-xs">Paid this month</p>
