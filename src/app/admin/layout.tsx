@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { forbidden } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AdminPwa } from "@/components/admin/AdminPwa";
 import { adminForPage } from "@/lib/admin/guard";
@@ -19,17 +20,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const check = await adminForPage();
 
   if (!check.ok) {
-    const closed = check.reason === "not-configured";
+    // Missing or invalid Cloudflare Access token: answer 403.
+    if (check.reason === "unauthorized") forbidden();
     return (
       <div className="bg-surface grid min-h-dvh place-items-center px-5">
         <div className="border-border bg-background rounded-panel shadow-soft max-w-md border p-8 text-center">
-          <h1 className="text-primary text-2xl font-semibold">
-            {closed ? "Admin is not switched on yet" : "Please sign in"}
-          </h1>
+          <h1 className="text-primary text-2xl font-semibold">Admin is not switched on yet</h1>
           <p className="text-text-muted mt-3 text-base">
-            {closed
-              ? "Set up Cloudflare Access for this site and add ACCESS_TEAM_DOMAIN and ACCESS_AUD. Until then the admin stays closed on purpose."
-              : "This area is only for the Easyclaims team. Open it through your team sign-in link and try again."}
+            Set up Cloudflare Access for this site and add ACCESS_TEAM_DOMAIN and ACCESS_AUD. Until
+            then the admin stays closed on purpose.
           </p>
         </div>
       </div>

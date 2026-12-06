@@ -40,6 +40,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Lets the admin answer 403 (forbidden) pages for visitors without a valid Access token.
+  experimental: { authInterrupts: true },
   images: {
     formats: ["image/avif", "image/webp"],
   },
