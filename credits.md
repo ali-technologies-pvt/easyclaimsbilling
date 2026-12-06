@@ -43,3 +43,6 @@ Photographer names are shown on each photo page. Open each link and add the name
 | ---------------------------- | --------------------------------------------------------- |
 | hero/doctor-stethoscope.webp | Supplied by the client for the home hero (552 px wide). Replace with a larger original when available. |
 | hero/home-hero.webp          | Unsplash (see the photo page link once confirmed)         |
+
+## Client image pack
+All photos in `public/images/pack` were supplied by the client (Easyclaims-Billing-Website-Images.zip). Placement follows Image-Placement-Guide.csv; see `src/data/page-images.ts`.

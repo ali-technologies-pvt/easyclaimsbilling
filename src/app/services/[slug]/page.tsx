@@ -68,7 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}
         title={service.title}
         intro={content.heroIntro}
-        image={serviceHeroImage(service.slug, service.title)}
+        image={serviceHeroImage(service.slug)}
       />
       <ServiceOverview
         content={content}

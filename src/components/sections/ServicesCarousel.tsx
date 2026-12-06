@@ -4,9 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { FadeImage } from "@/components/ui/FadeImage";
 import { Icon } from "@/components/ui/Icon";
-import { serviceImages } from "@/data/service-images";
 import type { ServiceSummary } from "@/data/services";
 import { cn } from "@/lib/utils";
 
@@ -30,32 +28,16 @@ function ServiceSlide({
   index: number;
   active: boolean;
 }) {
-  const photo = serviceImages[service.slug];
   const onDark = active || index % 4 < 2;
   return (
     <Link
       href={`/services/${service.slug}`}
       className={cn(
-        "group ease-out-soft relative mt-16 flex min-h-[26rem] flex-col justify-end p-6 transition-transform duration-500",
+        "group ease-out-soft relative mt-4 flex min-h-[20rem] flex-col justify-end p-6 transition-transform duration-500",
         shape,
         active ? "bg-primary text-background scale-100" : cn(sideColors[index % 4], "scale-[0.86]"),
       )}
     >
-      {photo && (
-        <span
-          className={cn(
-            "shadow-lift absolute inset-x-5 -top-14 block h-48 overflow-hidden rounded-[1.5rem_1.5rem_1.5rem_3rem]",
-          )}
-        >
-          <FadeImage
-            src={photo}
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 80vw"
-            className="ease-out-soft object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        </span>
-      )}
       <span
         className={cn(
           "mb-4 grid size-11 place-items-center rounded-full",

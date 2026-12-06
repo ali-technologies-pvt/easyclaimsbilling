@@ -1,4 +1,5 @@
-import { images, type ImageEntry } from "@/data/images";
+import type { ImageEntry } from "@/data/images";
+import { pageImage } from "@/data/page-images";
 
 /**
  * Blog articles. Written for practice owners in plain language.
@@ -32,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     category: "Denials",
     date: "2026-02-10",
     readingMinutes: 5,
-    image: images.svcNotes,
+    image: pageImage("/blog/how-to-reduce-claim-denials"),
     excerpt:
       "Most denials come from a handful of fixable mistakes. Here are the causes to look for first and the habits that prevent them.",
     intro:
@@ -109,7 +110,7 @@ export const blogPosts: BlogPost[] = [
     category: "Credentialing",
     date: "2026-03-04",
     readingMinutes: 5,
-    image: images.svcMonitor,
+    image: pageImage("/blog/how-provider-credentialing-works"),
     excerpt:
       "Credentialing takes weeks, sometimes months. See what happens at each step and how to avoid the delays that hold providers back.",
     intro:
@@ -186,7 +187,7 @@ export const blogPosts: BlogPost[] = [
     category: "Revenue",
     date: "2026-04-15",
     readingMinutes: 4,
-    image: images.homeResults,
+    image: pageImage("/blog/understanding-days-in-accounts-receivable"),
     excerpt:
       "One number tells you how quickly your practice gets paid. Here is how to calculate it and what to do when it creeps up.",
     intro:
@@ -260,7 +261,7 @@ export const blogPosts: BlogPost[] = [
     category: "Eligibility",
     date: "2026-05-20",
     readingMinutes: 4,
-    image: images.svcHands,
+    image: pageImage("/blog/why-eligibility-checks-matter"),
     excerpt:
       "A quick insurance check before the appointment prevents denials and surprise bills. Here is what to confirm and when to do it.",
     intro:

@@ -6,6 +6,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { blogCategories, blogPosts } from "@/data/blog";
+import { pageImage } from "@/data/page-images";
 import { slugify } from "@/lib/utils";
 
 type Params = { category: string };
@@ -41,6 +42,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<Par
         crumbs={[{ label: "Blog", href: "/blog" }, { label: name }]}
         title={`${name}: guides and advice`}
         intro="Short, practical reading for practice owners and managers."
+        image={pageImage(`/blog/category/${category}`)}
       />
       <Section tone="surface">
         <BlogCategoryNav active={name} />
