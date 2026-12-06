@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { forbidden } from "next/navigation";
+import { forbidden, redirect } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AdminPwa } from "@/components/admin/AdminPwa";
 import { adminForPage } from "@/lib/admin/guard";
+import { passwordLoginConfigured } from "@/lib/admin/session";
 
 export const metadata: Metadata = {
   title: { absolute: "Easyclaims Admin" },
@@ -21,6 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (!check.ok) {
     // Missing or invalid Cloudflare Access token: answer 403.
+    if (check.reason === "login") redirect("/admin-login");
     if (check.reason === "unauthorized") forbidden();
     return (
       <div className="bg-surface grid min-h-dvh place-items-center px-5">
@@ -51,7 +53,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             />
             Easyclaims Admin
           </Link>
-          <AdminNav variant="top" />
+          <div className="flex items-center gap-2">
+            <AdminNav variant="top" />
+            {passwordLoginConfigured() && (
+              <form action="/api/admin-logout" method="post">
+                <button
+                  type="submit"
+                  className="text-background/75 hover:bg-background/10 hover:text-background rounded-control min-h-10 px-3 text-[0.9375rem] font-medium transition-colors"
+                >
+                  Sign out
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </header>
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8">{children}</div>

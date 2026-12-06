@@ -28,7 +28,7 @@ export const images = {
     "A smiling doctor in a white coat with a stethoscope and arms crossed",
     552,
     618,
-    "/images/hero/doctor-stethoscope.webp",
+    "/images/hero/doctor-cutout.webp",
   ),
   heroBackdrop: pageImages["/#wide"],
   heroInset: pageImages["/"],

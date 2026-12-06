@@ -2,7 +2,6 @@ import { BadgeCheck, CheckCircle2, ClipboardCheck, TrendingUp } from "lucide-rea
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
-import { FadeImage } from "@/components/ui/FadeImage";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { heroStats } from "@/data/home";
@@ -18,11 +17,10 @@ const checklist = [
 ];
 
 export function Hero() {
-  const main = images.homeHero;
-  const second = images.heroInset;
+  const doctor = images.homeHero;
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="bg-sky relative mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+      <div className="on-dark bg-primary text-background relative mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
         {images.heroBackdrop.src && (
           <Image
             src={images.heroBackdrop.src}
@@ -33,16 +31,16 @@ export function Hero() {
             className="object-cover"
           />
         )}
-        <div aria-hidden="true" className="bg-sky/80 absolute inset-0" />
-        <div className="relative grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:py-20">
-          <div className="lg:col-span-6">
+        <div aria-hidden="true" className="bg-primary/90 absolute inset-0" />
+        <div className="relative grid items-center gap-6 px-6 pt-10 sm:px-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:pt-0">
+          <div className="lg:col-span-6 lg:py-20">
             <MaskedLines
               delay={0.1}
               lines={["Get paid faster,", "with less denials."]}
-              className="text-primary text-[clamp(2.5rem,1.1rem+3.6vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
+              className="text-[clamp(2.5rem,1.1rem+3.6vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
             <p
-              className="rise-in text-text-muted mt-6 max-w-[34rem] text-lg text-pretty md:text-xl"
+              className="rise-in text-background/85 mt-6 max-w-[34rem] text-lg text-pretty md:text-xl"
               style={delay("0.5s")}
             >
               We take care of your claims, follow-up and payer calls, so you can spend your day with
@@ -52,12 +50,18 @@ export function Hero() {
               className="rise-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
               style={delay("0.62s")}
             >
-              <Button href={site.cta.primary.href} size="lg" arrow className="w-full sm:w-auto">
+              <Button
+                href={site.cta.primary.href}
+                variant="highlight"
+                size="lg"
+                arrow
+                className="w-full sm:w-auto"
+              >
                 {site.cta.primary.label}
               </Button>
               <Button
                 href={site.cta.secondary.href}
-                variant="secondary"
+                variant="outlineLight"
                 size="lg"
                 className="w-full sm:w-auto"
               >
@@ -65,13 +69,13 @@ export function Hero() {
               </Button>
             </div>
             <div className="rise-in mt-10" style={delay("0.74s")}>
-              <ul className="border-primary/15 grid grid-cols-3 gap-4 border-t pt-6">
+              <ul className="border-background/20 grid grid-cols-3 gap-4 border-t pt-6">
                 {heroStats.map((stat) => (
                   <li key={stat.label}>
-                    <p className="text-primary text-2xl leading-none font-semibold sm:text-3xl">
+                    <p className="text-2xl leading-none font-semibold sm:text-3xl">
                       <StatCounter value={stat.value} suffix={stat.suffix} />
                     </p>
-                    <p className="text-text-muted mt-1.5 text-xs leading-snug sm:text-sm">
+                    <p className="text-background/80 mt-1.5 text-xs leading-snug sm:text-sm">
                       {stat.label}
                     </p>
                   </li>
@@ -80,45 +84,24 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[34rem] pb-12 lg:col-span-6 lg:max-w-none">
-            <div className="grid grid-cols-2 items-start gap-3 sm:gap-4">
-              {/* Left leaf, sits lower */}
-              <div
-                className="rise-in relative mt-10 aspect-[3/4] overflow-hidden rounded-[3.5rem_0_3.5rem_0] sm:mt-32 sm:rounded-[5.5rem_0_5.5rem_0]"
-                style={delay("0.45s")}
-              >
-                {second.src && (
-                  <FadeImage
-                    src={second.src}
-                    alt={second.alt}
-                    fill
-                    sizes="(min-width: 1024px) 20vw, 42vw"
-                    className="object-cover object-[35%_50%]"
-                  />
-                )}
-              </div>
-              {/* Right leaf, sits higher */}
-              <div
-                className="rise-in relative aspect-[3/4] overflow-hidden rounded-[0_3.5rem_0_3.5rem] sm:rounded-[0_5.5rem_0_5.5rem]"
+          <div className="relative mx-auto w-full max-w-[26rem] self-end lg:col-span-6 lg:max-w-[32rem]">
+            {doctor.src && (
+              <Image
+                src={doctor.src}
+                alt={doctor.alt}
+                width={doctor.width}
+                height={doctor.height}
+                priority
+                sizes="(min-width: 1024px) 32rem, 26rem"
+                className="rise-in relative block h-auto w-full"
                 style={delay("0.3s")}
-              >
-                {main.src && (
-                  <FadeImage
-                    src={main.src}
-                    alt={main.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 20vw, 42vw"
-                    className="object-cover object-[50%_20%]"
-                  />
-                )}
-              </div>
-            </div>
+              />
+            )}
 
             {/* Floating cards (decorative preview, not real data) */}
             <div
               aria-hidden="true"
-              className="rise-in bg-background text-text shadow-lift absolute top-0 left-0 hidden w-44 rounded-2xl p-3.5 sm:block sm:w-52 sm:p-4"
+              className="rise-in bg-background text-text shadow-lift absolute top-10 -left-6 hidden w-52 rounded-2xl p-4 xl:block"
               style={delay("0.8s")}
             >
               <p className="text-primary flex items-center gap-2 text-sm font-semibold">
@@ -135,18 +118,18 @@ export function Hero() {
             </div>
             <div
               aria-hidden="true"
-              className="rise-in bg-primary text-background shadow-lift absolute bottom-2 left-3 hidden w-44 rounded-2xl p-3.5 sm:block sm:w-52 sm:p-4"
+              className="rise-in bg-highlight text-primary shadow-lift absolute bottom-24 -left-10 hidden w-52 rounded-2xl p-4 xl:block"
               style={delay("0.92s")}
             >
-              <p className="text-background/80 flex items-center gap-1.5 text-xs">
-                <TrendingUp className="text-highlight size-4" /> Claim 4823
+              <p className="flex items-center gap-1.5 text-xs">
+                <TrendingUp className="size-4" /> Claim 4823
               </p>
               <p className="mt-1 text-lg leading-tight font-semibold">Resubmitted and paid</p>
-              <p className="text-background/80 mt-0.5 text-xs">Fixed in 6 days</p>
+              <p className="mt-0.5 text-xs">Fixed in 6 days</p>
             </div>
             <div
               aria-hidden="true"
-              className="rise-in bg-background text-text shadow-lift absolute right-0 bottom-0 w-52 rounded-2xl p-3.5 sm:w-56 sm:p-4"
+              className="rise-in bg-background text-text shadow-lift absolute right-0 bottom-6 hidden w-56 rounded-2xl p-4 sm:block lg:-right-4"
               style={delay("1.04s")}
             >
               <p className="text-text-muted text-xs">Paid this month</p>

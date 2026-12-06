@@ -1,5 +1,6 @@
 import { getEnv } from "@/lib/db";
 import { isProduction } from "@/lib/security";
+import { passwordLoginConfigured, SESSION_COOKIE, verifySessionToken } from "./session";
 
 /**
  * Admin sign-in is handled by Cloudflare Access, which sits in front of /admin.
@@ -12,7 +13,8 @@ type Claims = { aud?: string | string[]; iss?: string; exp?: number; email?: str
 
 export type AdminUser = { email: string };
 export type AdminCheck =
-  { ok: true; user: AdminUser } | { ok: false; reason: "not-configured" | "unauthorized" };
+  | { ok: true; user: AdminUser }
+  | { ok: false; reason: "not-configured" | "unauthorized" | "login" };
 
 let keyCache: { at: number; keys: Jwk[] } | null = null;
 
@@ -103,23 +105,39 @@ function cookieValue(header: string | null, name: string): string | undefined {
 export async function checkAdmin(headers: Headers): Promise<AdminCheck> {
   const team = getEnv("ACCESS_TEAM_DOMAIN");
   const audience = getEnv("ACCESS_AUD");
+  const accessOn = Boolean(team && audience);
+  const passwordOn = passwordLoginConfigured();
 
-  if (!team || !audience) {
+  if (!accessOn && !passwordOn) {
     // Never leave the admin open in production. Locally it is open so it can be built and tested.
     if (isProduction) return { ok: false, reason: "not-configured" };
     return { ok: true, user: { email: "local-dev@example.com" } };
   }
 
-  const token =
-    headers.get("cf-access-jwt-assertion") ??
-    cookieValue(headers.get("cookie"), "CF_Authorization");
-  if (!token) return { ok: false, reason: "unauthorized" };
+  let email = "";
 
-  try {
-    const claims = await verifyToken(token, teamHost(team), audience);
-    if (!claims?.email) return { ok: false, reason: "unauthorized" };
-    return { ok: true, user: { email: claims.email } };
-  } catch {
-    return { ok: false, reason: "unauthorized" };
+  // Layer 1 (optional): Cloudflare Access token, checked when the Access secrets are set.
+  if (accessOn && team && audience) {
+    const token =
+      headers.get("cf-access-jwt-assertion") ??
+      cookieValue(headers.get("cookie"), "CF_Authorization");
+    if (!token) return { ok: false, reason: "unauthorized" };
+    try {
+      const claims = await verifyToken(token, teamHost(team), audience);
+      if (!claims?.email) return { ok: false, reason: "unauthorized" };
+      email = claims.email;
+    } catch {
+      return { ok: false, reason: "unauthorized" };
+    }
   }
+
+  // Layer 2 (optional): username and password session, checked when ADMIN_USERNAME and
+  // ADMIN_PASSWORD are set.
+  if (passwordOn) {
+    const user = await verifySessionToken(cookieValue(headers.get("cookie"), SESSION_COOKIE));
+    if (!user) return { ok: false, reason: "login" };
+    email ||= user;
+  }
+
+  return { ok: true, user: { email } };
 }

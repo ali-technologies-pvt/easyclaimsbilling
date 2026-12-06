@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { ImageSlot } from "@/components/ui/ImageSlot";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { whyUs } from "@/data/home";
+import { images } from "@/data/images";
 import { site } from "@/data/site";
 import { cn, tintAt } from "@/lib/utils";
 
@@ -19,6 +21,13 @@ export function WhyUs() {
             <Button href={site.cta.secondary.href} arrow>
               {site.cta.secondary.label}
             </Button>
+          </Reveal>
+          <Reveal className="mt-10 hidden lg:block">
+            <ImageSlot
+              image={images.heroInset}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="aspect-[4/3] w-full rounded-3xl border-0"
+            />
           </Reveal>
         </div>
 

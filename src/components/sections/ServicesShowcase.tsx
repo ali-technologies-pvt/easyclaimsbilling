@@ -12,11 +12,9 @@ export function ServicesShowcase() {
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
-            <h2 className="text-primary text-h2 mb-3 font-semibold">Our Services</h2>
             <SectionHeading
-              as="h3"
-              title="Everything your practice needs to get paid"
-              description="From the first eligibility check to the final payment, we cover every step of your revenue cycle."
+              title="Our Services"
+              description="Everything your practice needs to get paid, from the first eligibility check to the final payment."
             />
           </Reveal>
           <Reveal delay={0.1}>
