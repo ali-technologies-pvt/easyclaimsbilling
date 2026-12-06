@@ -7,6 +7,13 @@ import { inputClass } from "@/components/ui/form";
 import type { FaqGroup } from "@/data/faqs";
 
 /** Grouped FAQ accordions with a search box that filters across every group. */
+const groupSubtitle: Record<string, string> = {
+  pricing: "What billing costs and how our agreements work.",
+  "getting-started": "How we set up your practice and who you will talk to.",
+  security: "How we protect your data and handle patient privacy.",
+  results: "What reports you receive and how we measure progress.",
+};
+
 export function FaqExplorer({ groups }: { groups: FaqGroup[] }) {
   const [query, setQuery] = useState("");
   const id = useId();
@@ -60,7 +67,12 @@ export function FaqExplorer({ groups }: { groups: FaqGroup[] }) {
       <div className="mt-14 space-y-14" aria-live="polite">
         {filtered.map((group) => (
           <section key={group.id} className="grid gap-6 lg:grid-cols-12 lg:gap-14">
-            <h2 className="text-h3 text-primary font-semibold lg:col-span-4">{group.title}</h2>
+            <div className="lg:col-span-4">
+              <h2 className="text-h3 text-primary font-semibold">{group.title}</h2>
+              {groupSubtitle[group.id] && (
+                <p className="text-text-muted mt-2">{groupSubtitle[group.id]}</p>
+              )}
+            </div>
             <div className="lg:col-span-8">
               <FAQAccordion items={group.faqs} />
             </div>

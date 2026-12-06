@@ -172,7 +172,10 @@ export default async function SpecialtyPage({ params }: { params: Promise<Params
 
       <Section tone="background">
         <Reveal>
-          <SectionHeading title="Other specialties we support" />
+          <SectionHeading
+            title="Other specialties we support"
+            description="Every specialty has its own coding rules. Explore how we support practices like yours."
+          />
         </Reveal>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((s) => (

@@ -121,6 +121,9 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       </article>
       <Section tone="surface">
         <h2 className="text-h2 text-primary font-semibold">Keep reading</h2>
+        <p className="text-text-muted mt-3 max-w-[62ch] text-lg">
+          More practical billing guidance from our team.
+        </p>
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {more.map((p) => (
             <li key={p.slug}>

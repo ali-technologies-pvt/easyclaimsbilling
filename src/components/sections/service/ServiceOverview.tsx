@@ -24,7 +24,11 @@ export function ServiceOverview({
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <SectionHeading eyebrow="Overview" title={content.overviewHeading} />
+          <SectionHeading
+            eyebrow="Overview"
+            title={content.overviewHeading}
+            description="A closer look at what this service covers and how it works for your practice."
+          />
           <div className="text-text-muted mt-6 space-y-4 text-lg text-pretty">
             {content.overview.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

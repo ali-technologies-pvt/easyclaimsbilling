@@ -55,6 +55,9 @@ export default function FreeAnalysisPage() {
           <div className="lg:col-span-6">
             <Reveal>
               <h2 className="text-h3 text-primary font-semibold">What you will get</h2>
+              <p className="text-text-muted mt-2 text-lg">
+                A plain-language review of your billing, with no cost and no obligation.
+              </p>
             </Reveal>
             <ul className="mt-6 space-y-3">
               {included.map((item) => (

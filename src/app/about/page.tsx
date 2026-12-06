@@ -53,7 +53,10 @@ export default function AboutPage() {
           </Reveal>
           <div className="lg:col-span-6">
             <Reveal>
-              <SectionHeading title={aboutStory.heading} />
+              <SectionHeading
+                title={aboutStory.heading}
+                description="How we started, and what we promise every practice we work with."
+              />
             </Reveal>
             <div className="mt-6 space-y-4">
               {aboutStory.paragraphs.map((p) => (

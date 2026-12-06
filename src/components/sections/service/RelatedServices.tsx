@@ -15,6 +15,7 @@ export function RelatedServices({ slugs }: { slugs: string[] }) {
           align="center"
           eyebrow="Related services"
           title="Services that work well together"
+          description="Many practices pair this service with the ones below for a smoother revenue cycle."
         />
       </Reveal>
       <RevealGroup as="ul" className="mt-12 grid gap-5 md:grid-cols-3" stagger={0.1}>
