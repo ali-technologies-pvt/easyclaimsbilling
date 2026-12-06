@@ -45,10 +45,10 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
             <ImageSlot
-              image={images.homeWhy}
+              image={images.aboutStory}
               sizes="(min-width: 1024px) 560px, 92vw"
               className="aspect-[4/3] w-full rounded-3xl"
-              position="75% 40%"
+              position="50% 18%"
             />
           </Reveal>
           <div className="lg:col-span-6">

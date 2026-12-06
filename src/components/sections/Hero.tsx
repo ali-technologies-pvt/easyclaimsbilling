@@ -1,4 +1,5 @@
 import { BadgeCheck, CheckCircle2, ClipboardCheck, TrendingUp } from "lucide-react";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { FadeImage } from "@/components/ui/FadeImage";
@@ -22,7 +23,18 @@ export function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="bg-sky relative mx-auto max-w-[1760px] overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
-        <div className="grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:py-20">
+        {images.heroBackdrop.src && (
+          <Image
+            src={images.heroBackdrop.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        )}
+        <div aria-hidden="true" className="bg-sky/80 absolute inset-0" />
+        <div className="relative grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:py-20">
           <div className="lg:col-span-6">
             <MaskedLines
               delay={0.1}

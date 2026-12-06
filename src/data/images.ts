@@ -28,6 +28,12 @@ export const images = {
     618,
     "/images/hero/doctor-stethoscope.webp",
   ),
+  heroBackdrop: entry(
+    "A nurse and a colleague reviewing patient billing on a computer in a bright clinic",
+    1600,
+    1067,
+    "/images/process/billing-workstation.webp",
+  ),
   heroInset: entry(
     "A doctor talking with an older patient across a table",
     1067,
@@ -35,12 +41,6 @@ export const images = {
     "/images/hero/home-hero.webp",
   ),
   // Rest of the home page
-  homeWhy: entry(
-    "A smiling nurse in navy scrubs with her arms crossed",
-    1500,
-    2073,
-    "/images/hero/nurse-portrait.webp",
-  ),
   homeFull: entry(
     "A smiling doctor in a white coat talking with two patients",
     1600,
@@ -52,6 +52,12 @@ export const images = {
     2400,
     1200,
     "/images/about/consult-wide.webp",
+  ),
+  aboutStory: entry(
+    "A smiling doctor in a white coat with a stethoscope",
+    1000,
+    1250,
+    "/images/process/team-conversation.webp",
   ),
   // Menus and other pages
   megaMenuFeatured: entry(

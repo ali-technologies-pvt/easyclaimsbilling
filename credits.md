@@ -29,7 +29,6 @@ Photographer names are shown on each photo page. Open each link and add the name
 
 | File                          | Unsplash photo page                     |
 | ----------------------------- | --------------------------------------- |
-| hero/nurse-portrait.webp      | https://unsplash.com/photos/_4xStiTXY1o |
 | about/team-tablet.webp        | https://unsplash.com/photos/DbCfSrTnflA |
 | about/consult-wide.webp       | https://unsplash.com/photos/XjpH81N6rDc |
 | services/dental-visit.webp    | https://unsplash.com/photos/BiknMFl7iOw |

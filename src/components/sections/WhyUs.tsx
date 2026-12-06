@@ -1,14 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { whyUs } from "@/data/home";
-import { images } from "@/data/images";
 import { site } from "@/data/site";
 import { cn, tintAt } from "@/lib/utils";
 
-/** Heading and photo on the left, four colorful benefit cards on the right. */
+/** Heading on the left, four colorful benefit cards on the right. */
 export function WhyUs() {
   return (
     <section className="bg-canvas py-14 sm:py-20 md:py-28">
@@ -21,14 +19,6 @@ export function WhyUs() {
             <Button href={site.cta.secondary.href} arrow>
               {site.cta.secondary.label}
             </Button>
-          </Reveal>
-          <Reveal className="mt-10 hidden lg:block">
-            <ImageSlot
-              image={images.homeWhy}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              position="50% 22%"
-              className="aspect-[4/3] w-full rounded-3xl border-0"
-            />
           </Reveal>
         </div>
 
