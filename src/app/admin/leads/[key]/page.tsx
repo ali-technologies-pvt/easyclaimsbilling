@@ -1,5 +1,5 @@
 import { asc, eq } from "drizzle-orm";
-import { ArrowLeft, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Mail, Phone, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageviews, visitorSessions } from "@/db/schema";
@@ -133,6 +133,12 @@ export default async function LeadPage({ params }: { params: Promise<{ key: stri
 
         <Panel title="Follow up" className="h-fit lg:col-span-2">
           <LeadControls leadKey={lead.key} status={lead.status} notes={lead.notes ?? ""} />
+          <Link
+            href={`/admin/clients/new?lead=${lead.key}`}
+            className="border-primary text-primary hover:bg-primary hover:text-background rounded-control mt-6 inline-flex min-h-11 items-center gap-2 border px-5 text-sm font-semibold transition-colors"
+          >
+            <UserPlus aria-hidden className="size-4" /> Convert to client
+          </Link>
         </Panel>
       </div>
     </>

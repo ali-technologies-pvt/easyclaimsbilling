@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { HideOnPaths } from "./HideOnPaths";
 import { Logo } from "./Logo";
 import { LazyNewsletterForm } from "./LazyNewsletterForm";
-import { footerSpecialties, legalLinks, quickLinks, site, socials } from "@/data/site";
+import { footerSpecialties, legalLinks, quickLinks, site, visibleSocials } from "@/data/site";
 import { services } from "@/data/services";
 
 const footerLink =
@@ -70,8 +70,8 @@ export function Footer() {
                 <Logo variant="full" className="w-52" />
               </span>
               <p className="text-background/80 mt-5 max-w-sm">{site.description}</p>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social profiles">
-                {socials.map((social) => (
+              <ul className="mt-6 flex flex-wrap gap-2 empty:hidden" aria-label="Social profiles">
+                {visibleSocials.map((social) => (
                   <li key={social.label}>
                     <a
                       href={social.href}

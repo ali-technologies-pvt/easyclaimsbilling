@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="bg-background py-24 md:py-32">
+    <section className="bg-canvas py-24 md:py-32">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent text-h2 font-semibold tabular-nums">404</p>

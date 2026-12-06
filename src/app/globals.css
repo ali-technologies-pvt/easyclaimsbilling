@@ -15,7 +15,8 @@
   --color-mint: #d9f4ec;
   --color-sky: #d9eafb;
   --color-background: #ffffff;
-  --color-surface: #f2f8fa;
+  --color-surface: #e8f2f4;
+  --color-canvas: #f1f7fc;
   --color-text: #0f1f3d;
   --color-text-muted: #4a5871;
   --color-border: #d8e4ea;
@@ -62,7 +63,7 @@ html {
 }
 
 body {
-  background: var(--color-background);
+  background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-body);

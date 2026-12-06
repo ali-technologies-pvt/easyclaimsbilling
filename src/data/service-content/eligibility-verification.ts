@@ -7,8 +7,6 @@ export const eligibilityVerification: ServiceContent = {
     "Confirm coverage and patient costs before every visit. Easyclaims Billing verifies insurance eligibility so you avoid denied claims and surprise bills.",
   heroIntro:
     "Many denials start before the patient walks in. We confirm coverage and benefits ahead of every visit, so you know what will be paid and what the patient owes.",
-  heroImage: "aboutHero",
-  overviewImage: "megaMenuFeatured",
   overviewHeading: "Know the coverage before the visit begins",
   overview: [
     "Eligibility verification is a simple question: is this patient's insurance active, and what does it cover? Insurance changes often. Plans end, employers switch carriers and deductibles reset.",

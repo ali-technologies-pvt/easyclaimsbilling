@@ -7,8 +7,6 @@ export const revenueCycleManagement: ServiceContent = {
     "One team handles your whole revenue cycle, from patient registration to final payment. See how Easyclaims Billing keeps cash flowing and denials low.",
   heroIntro:
     "Revenue cycle management is everything between a patient booking a visit and your practice receiving the last dollar. We run that whole journey for you, so no step falls through the cracks.",
-  heroImage: "aboutHero",
-  overviewImage: "homeWhy",
   overviewHeading: "One team from the first call to the final payment",
   overview: [
     "Most practices split billing across several people or vendors. One person checks insurance, another sends claims, a third chases late payments. Things get lost between hands.",
@@ -26,7 +24,7 @@ export const revenueCycleManagement: ServiceContent = {
     },
     {
       title: "Claim submission",
-      text: "Claims are scrubbed for errors and sent electronically to the right payer, usually within two days of the visit.",
+      text: "Claims are scrubbed for errors and sent electronically to the right payer, usually within 24 hours of the visit.",
     },
     {
       title: "Payment posting",
@@ -66,7 +64,7 @@ export const revenueCycleManagement: ServiceContent = {
   stats: [
     { value: 30, suffix: "%", label: "Fewer days waiting on payment", isSample: true },
     { value: 98, suffix: "%", label: "Claims accepted on first submission", isSample: true },
-    { value: 2, suffix: " days", label: "Typical time to send a clean claim", isSample: true },
+    { value: 24, suffix: " hours", label: "Typical time to send a clean claim", isSample: true },
   ],
   whoFor: [
     {

@@ -19,7 +19,7 @@ export type Value = { title: string; text: string; icon: LucideIcon };
 
 export const values: Value[] = [
   {
-    title: "Clear and honest",
+    title: "Transparency",
     text: "We explain things in plain words and share the numbers, including the ones we would rather not.",
     icon: Eye,
   },

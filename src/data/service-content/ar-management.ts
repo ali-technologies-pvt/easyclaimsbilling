@@ -7,8 +7,6 @@ export const arManagement: ServiceContent = {
     "Recover unpaid claims and bring A/R days down. Easyclaims Billing follows up on old balances, works denials and keeps your accounts receivable healthy.",
   heroIntro:
     "Unpaid claims do not fix themselves. We chase every open balance, find out why it is stuck, and bring money home that your practice has already earned.",
-  heroImage: "homeCta",
-  overviewImage: "homeWhy",
   overviewHeading: "Turn old, unpaid claims back into cash",
   overview: [
     "Accounts receivable, or A/R, is the money insurers and patients owe you for care already given. The longer a claim sits unpaid, the less likely it is to be collected.",

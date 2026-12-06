@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/about", type: "website" },
 };
 
+/** Team profiles stay hidden until the client supplies real names. */
+const showTeam = false;
+
 const initials = (name: string) =>
   name
     .split(" ")
@@ -35,7 +38,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About" }]}
         title="A billing team that treats your claims like its own"
         intro="We help practices spend less time on paperwork and more time with patients. This is who we are and how we work."
-        image={images.aboutTeam}
+        image={images.aboutHero}
       />
 
       <Section tone="background">
@@ -104,41 +107,43 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
-      <Section tone="sky">
-        <Reveal>
-          <SectionHeading
-            title="The people you will work with"
-            description="Sample profiles. We will replace them with our real team before launch."
-          />
-        </Reveal>
-        <RevealGroup
-          as="ul"
-          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-          stagger={0.07}
-        >
-          {team.map((member) => (
-            <RevealItem
-              as="li"
-              key={member.name}
-              className="bg-background border-border rounded-3xl border p-5 sm:p-7"
-            >
-              <div className="flex items-center gap-4 sm:block">
-                <span
-                  aria-hidden="true"
-                  className="bg-primary text-background grid size-12 shrink-0 place-items-center rounded-full text-lg font-semibold sm:size-16 sm:text-xl"
-                >
-                  {initials(member.name)}
-                </span>
-                <div className="sm:mt-5">
-                  <h3 className="text-h4 text-primary font-semibold">{member.name}</h3>
-                  <p className="text-accent text-small font-semibold">{member.role}</p>
+      {showTeam && (
+        <Section tone="sky">
+          <Reveal>
+            <SectionHeading
+              title="The people you will work with"
+              description="The specialists who look after your account."
+            />
+          </Reveal>
+          <RevealGroup
+            as="ul"
+            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            stagger={0.07}
+          >
+            {team.map((member) => (
+              <RevealItem
+                as="li"
+                key={member.name}
+                className="bg-background border-border rounded-3xl border p-5 sm:p-7"
+              >
+                <div className="flex items-center gap-4 sm:block">
+                  <span
+                    aria-hidden="true"
+                    className="bg-primary text-background grid size-12 shrink-0 place-items-center rounded-full text-lg font-semibold sm:size-16 sm:text-xl"
+                  >
+                    {initials(member.name)}
+                  </span>
+                  <div className="sm:mt-5">
+                    <h3 className="text-h4 text-primary font-semibold">{member.name}</h3>
+                    <p className="text-accent text-small font-semibold">{member.role}</p>
+                  </div>
                 </div>
-              </div>
-              <p className="text-text-muted mt-3">{member.bio}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Section>
+                <p className="text-text-muted mt-3">{member.bio}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Section>
+      )}
 
       <ProcessSteps />
       <CTABanner />

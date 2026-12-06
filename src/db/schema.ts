@@ -110,3 +110,32 @@ export const adminSettings = sqliteTable("admin_settings", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),
 });
+
+/**
+ * Practices that signed up. Business contact details only, never patient information.
+ * Created by hand in the admin app or converted from a lead.
+ */
+export const clients = sqliteTable(
+  "clients",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    practice: text("practice").notNull(),
+    contactName: text("contact_name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    specialty: text("specialty"),
+    ehr: text("ehr"),
+    /** Agreed service or fee, free text, for example "Full billing, 2.99%". */
+    plan: text("plan"),
+    /** onboarding, active, paused or ended. */
+    stage: text("stage").notNull().default("onboarding"),
+    notes: text("notes"),
+    /** Lead this client came from, for example "demo-5". */
+    sourceLead: text("source_lead"),
+    createdAt: createdAt(),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (table) => [index("clients_stage_idx").on(table.stage)],
+);

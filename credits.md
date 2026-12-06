@@ -37,3 +37,10 @@ Photographer names are shown on each photo page. Open each link and add the name
 | services/consult-clinic.webp  | https://unsplash.com/photos/iyeUwItlIPk |
 | services/paperwork-hands.webp | https://unsplash.com/photos/8WYkI3cEZm8 |
 | services/tablet-closeup.webp  | https://unsplash.com/photos/J5UTvRgse7Q |
+
+## Client-supplied photos
+
+| File                         | Source                                                    |
+| ---------------------------- | --------------------------------------------------------- |
+| hero/doctor-stethoscope.webp | Supplied by the client for the home hero (552 px wide). Replace with a larger original when available. |
+| hero/home-hero.webp          | Unsplash (see the photo page link once confirmed)         |

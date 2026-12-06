@@ -7,8 +7,6 @@ export const dentalBilling: ServiceContent = {
     "Dental billing built around CDT codes, insurance estimates and treatment plans. Easyclaims Billing helps dental offices collect more with less paperwork.",
   heroIntro:
     "Dental billing has its own codes, its own insurance rules and its own patient conversations. We handle it all, so your team can stay chairside.",
-  heroImage: "aboutHero",
-  overviewImage: "megaMenuFeatured",
   overviewHeading: "Billing that speaks fluent dentistry",
   overview: [
     "Dental offices work differently from medical offices. Plans have annual maximums, waiting periods and frequency limits, and treatment is often paid in part by insurance and in part by the patient.",

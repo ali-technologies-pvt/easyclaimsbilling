@@ -44,7 +44,7 @@ export default function ServicesPage() {
         crumbs={[{ label: "Services" }]}
         title="Everything your practice needs to get paid"
         intro="From the first insurance check to the final payment, our services cover the full billing journey. Choose what you need, and we handle the rest."
-        image={images.aboutHero}
+        image={images.servicesHero}
       />
       <Section tone="surface">
         <Reveal>

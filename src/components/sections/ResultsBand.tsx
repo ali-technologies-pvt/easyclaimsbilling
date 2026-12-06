@@ -1,13 +1,15 @@
-import { FullBleedPhoto } from "@/components/ui/FullBleedPhoto";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { Container } from "@/components/ui/Container";
 import { moreStats, resultStats } from "@/data/home";
-import { images } from "@/data/images";
 import { specialties } from "@/data/specialties";
 import { cn } from "@/lib/utils";
 
-const chips = specialties.slice(0, 12).map((s) => s.name);
+const major = ["Family Medicine", "Oncology", "Psychiatry", "Internal Medicine"];
+const chips = [
+  ...major,
+  ...specialties.map((s) => s.name).filter((name) => !major.includes(name)),
+].slice(0, 12);
 
 const tileBase =
   "relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl p-4 sm:min-h-80 sm:p-6";
@@ -19,7 +21,7 @@ export function ResultsBand() {
   const label = "text-base font-medium sm:text-lg";
 
   return (
-    <section className="bg-background pt-4 pb-14 sm:pt-6 sm:pb-20 md:pb-28">
+    <section className="bg-canvas pt-4 pb-14 sm:pt-6 sm:pb-20 md:pb-28">
       <Container>
         <RevealGroup
           as="ul"
@@ -61,15 +63,9 @@ export function ResultsBand() {
             as="li"
             className={cn(
               tileBase,
-              "on-dark text-background order-last col-span-2 min-h-56 sm:order-none sm:col-span-1",
+              "on-dark bg-primary text-background order-last col-span-2 min-h-56 sm:order-none sm:col-span-1",
             )}
           >
-            <FullBleedPhoto
-              image={images.homeResults}
-              position="40% 50%"
-              sizes="(min-width: 1024px) 25vw, 50vw"
-            />
-            <div aria-hidden="true" className="bg-primary/55 absolute inset-0" />
             <div className="relative mt-auto">
               <p className={number}>
                 <StatCounter value={practices.value} suffix={practices.suffix} />

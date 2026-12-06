@@ -11,7 +11,7 @@ import { cn, tintAt } from "@/lib/utils";
 /** Heading and photo on the left, four colorful benefit cards on the right. */
 export function WhyUs() {
   return (
-    <section className="bg-background py-14 sm:py-20 md:py-28">
+    <section className="bg-canvas py-14 sm:py-20 md:py-28">
       <Container className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <Reveal>
@@ -26,7 +26,7 @@ export function WhyUs() {
             <ImageSlot
               image={images.homeWhy}
               sizes="(min-width: 1024px) 40vw, 100vw"
-              position="75% 30%"
+              position="50% 22%"
               className="aspect-[4/3] w-full rounded-3xl border-0"
             />
           </Reveal>

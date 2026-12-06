@@ -10,7 +10,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How long does onboarding take?",
     answer:
-      "Most practices are set up within a few weeks. We connect to your EHR, learn your payers and fee schedules, and review open claims before we take over. Your team only needs to answer a few questions along the way.",
+      "Most practices are set up within a few days. We connect to your EHR, learn your payers and fee schedules, and review open claims before we take over. Your team only needs to answer a few questions along the way.",
   },
   {
     question: "Is my data safe with you?",
@@ -35,7 +35,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Who will I talk to?",
     answer:
-      "You get a named billing expert for your practice. You can call or email that person directly, and they know your providers, payers and history, so you never start from zero.",
+      "You will be assigned a dedicated account manager for your practice. You can call or email that person directly, and they know your providers, payers and history, so you never start from zero.",
   },
   {
     question: "We already have a billing company. Can we still switch?",

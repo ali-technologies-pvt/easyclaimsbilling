@@ -20,7 +20,7 @@ export type Stat = {
 export const heroStats: Stat[] = [
   { value: 98, suffix: "%", label: "Claims accepted on first submission", isSample: true },
   { value: 30, suffix: "%", label: "Fewer days waiting on payment", isSample: true },
-  { value: 48, suffix: " hrs", label: "From visit to claim sent", isSample: true },
+  { value: 24, suffix: " hrs", label: "From visit to claim sent", isSample: true },
 ];
 
 export const resultStats: Stat[] = [
@@ -116,12 +116,12 @@ export const comparison: {
     {
       topic: "Denials",
       inHouse: "Worked when there is time",
-      us: "Reviewed, corrected and resent within days",
+      us: "Reviewed, corrected and resent within 24 hours",
     },
     {
       topic: "Reporting",
       inHouse: "Spreadsheets pulled together by hand",
-      us: "A plain monthly summary of billed, paid and open",
+      us: "A plain monthly summary of billed, paid and open claims",
     },
     {
       topic: "Your time",
@@ -138,7 +138,7 @@ export const keyBenefits: { title: string; text: string }[] = [
   },
   {
     title: "Faster payments",
-    text: "Claims go out within two days of the visit, so cash reaches your account sooner.",
+    text: "Claims go out within 24 hours of the visit, so cash reaches your account sooner.",
   },
   {
     title: "Lower overhead",
@@ -160,10 +160,10 @@ export const keyBenefits: { title: string; text: string }[] = [
 
 /** Second row of number tiles. Sample figures, replace with real results before launch. */
 export const moreStats: Stat[] = [
-  { value: 48, suffix: " hrs", label: "From visit to claim sent", isSample: true },
+  { value: 24, suffix: " hrs", label: "From visit to claim sent", isSample: true },
   { value: 30, suffix: "%", label: "Fewer days waiting on payment", isSample: true },
   { value: 24, suffix: " hrs", label: "To answer a client message", isSample: true },
-  { value: 95, suffix: "%", label: "Of clients stay with us year after year", isSample: true },
+  { value: 99, suffix: "%", label: "Of clients stay with us year after year", isSample: true },
 ];
 
 export const fullService: { heading: string; text: string[]; items: string[] } = {
@@ -193,7 +193,7 @@ export const platform: { heading: string; text: string; items: string[]; tools: 
     "Provider and location reports",
     "Secure messaging with your billing contact",
     "Credentialing and enrollment tracking",
-    "Monthly review call with your team",
+    "Weekly review call with your team",
   ],
   tools: [
     "Practice management",

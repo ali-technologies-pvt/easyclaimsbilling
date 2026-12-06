@@ -1,4 +1,4 @@
-import { LogoMarquee } from "@/components/ui/LogoMarquee";
+import { LogoSlider } from "@/components/ui/LogoSlider";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, type SectionTone } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,7 +20,7 @@ export function LogoSection({ tone, title, description, items, label }: LogoSect
         <SectionHeading align="center" title={title} description={description} />
       </Reveal>
       <Reveal delay={0.1} className="mt-10">
-        <LogoMarquee items={items} label={label} />
+        <LogoSlider items={items} label={label} viewAllLabel="View all insurances" />
       </Reveal>
     </Section>
   );

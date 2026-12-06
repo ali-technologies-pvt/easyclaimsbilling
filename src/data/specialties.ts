@@ -182,8 +182,17 @@ const slugify = (name: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-export const specialties: Specialty[] = entries.map(([name, description]) => ({
-  slug: slugify(name),
-  name,
-  description,
-}));
+/** Most requested specialties lead every list and slider. */
+const featured = ["Family Medicine", "Internal Medicine", "Oncology", "Psychiatry"];
+const rank = (name: string) => {
+  const index = featured.indexOf(name);
+  return index === -1 ? featured.length : index;
+};
+
+export const specialties: Specialty[] = entries
+  .map(([name, description]) => ({
+    slug: slugify(name),
+    name,
+    description,
+  }))
+  .sort((a, b) => rank(a.name) - rank(b.name));

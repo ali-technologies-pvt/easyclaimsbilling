@@ -1,9 +1,7 @@
 import { Check, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { images } from "@/data/images";
 import { site } from "@/data/site";
 import { LazyContactForm } from "./LazyContactForm";
 
@@ -15,23 +13,11 @@ const promises = [
 
 /** Final call to action with a short contact form. */
 export function CTABanner() {
-  const hasPhoto = Boolean(images.homeCta.src);
   return (
     <section
       id="free-analysis"
       className="on-dark bg-primary text-background relative isolate overflow-hidden py-20 md:py-28"
     >
-      {hasPhoto && (
-        <>
-          <ImageSlot
-            image={images.homeCta}
-            parallax
-            sizes="100vw"
-            className="absolute inset-0 -z-20 rounded-none border-0"
-          />
-          <div aria-hidden="true" className="bg-primary/80 absolute inset-0 -z-10" />
-        </>
-      )}
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <SectionHeading

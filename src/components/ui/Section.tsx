@@ -6,7 +6,7 @@ export type SectionTone =
   "background" | "surface" | "tint" | "dark" | "blue" | "teal" | "mint" | "sky";
 
 const tones: Record<SectionTone, string> = {
-  background: "bg-background text-text",
+  background: "bg-canvas text-text",
   surface: "bg-surface text-text",
   tint: "bg-tint text-text",
   dark: "on-dark bg-primary text-background",

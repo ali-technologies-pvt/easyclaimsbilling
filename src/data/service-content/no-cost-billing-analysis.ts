@@ -7,8 +7,6 @@ export const noCostBillingAnalysis: ServiceContent = {
     "Find out where your practice is losing revenue with a free billing analysis from Easyclaims Billing. No obligation, plain-language findings, clear next steps.",
   heroIntro:
     "Not sure how healthy your billing really is? Let us look. We review your claims and payments for free and show you what is slipping away.",
-  heroImage: "homeCta",
-  overviewImage: "aboutTeam",
   overviewHeading: "A free look under the hood, with no strings attached",
   overview: [
     "Many practices lose money quietly. A few underpaid claims here, some old balances there, a denial pattern nobody has time to study. Together, it adds up.",

@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/utils";
 /** Layout shared by the Privacy Policy, Terms and HIPAA notice. */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
-    <section className="bg-background pt-8 pb-24 md:pt-12">
+    <section className="bg-canvas pt-8 pb-24 md:pt-12">
       <Container>
         <Breadcrumbs items={[{ label: doc.title }]} />
         <div className="mx-auto mt-10 max-w-[44rem]">

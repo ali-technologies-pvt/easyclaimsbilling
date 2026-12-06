@@ -36,7 +36,7 @@ export default function FaqsPage() {
         crumbs={[{ label: "FAQs" }]}
         title="Questions practice owners ask us"
         intro="Clear answers about cost, setup, security and results. If yours is missing, we are happy to answer it."
-        image={images.heroInset}
+        image={images.faqsHero}
       />
       <Section tone="surface">
         <FaqExplorer groups={faqGroups} />

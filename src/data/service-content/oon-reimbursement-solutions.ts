@@ -7,8 +7,6 @@ export const oonReimbursementSolutions: ServiceContent = {
     "Recover fair payment for out-of-network care. We handle OON claims, negotiation and appeals, including No Surprises Act disputes, for US providers.",
   heroIntro:
     "Out-of-network care often gets paid at a fraction of its value. We help you file stronger claims, negotiate and appeal, so you receive fair payment for the work you did.",
-  heroImage: "homeCta",
-  overviewImage: "aboutHero",
   overviewHeading: "Fair payment for care outside the network",
   overview: [
     "When a provider is not in a patient's insurance network, the insurer often pays less, delays payment or denies the claim. The patient may then receive a bill they did not expect.",

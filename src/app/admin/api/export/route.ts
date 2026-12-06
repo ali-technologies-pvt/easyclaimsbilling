@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminForApi } from "@/lib/admin/guard";
+import { listClients } from "@/lib/admin/clients";
 import { listLeads, listSubscribers } from "@/lib/admin/leads";
 import { getDb } from "@/lib/db";
 
@@ -17,8 +18,8 @@ export async function GET(request: Request) {
   if ("response" in auth) return auth.response;
 
   const db = getDb();
-  const kind =
-    new URL(request.url).searchParams.get("type") === "subscribers" ? "subscribers" : "leads";
+  const type = new URL(request.url).searchParams.get("type");
+  const kind = type === "subscribers" ? "subscribers" : type === "clients" ? "clients" : "leads";
   const lines: string[] = [];
 
   if (kind === "leads") {
@@ -51,6 +52,41 @@ export async function GET(request: Request) {
           l.specialty,
           l.message,
           l.notes,
+        ]
+          .map(cell)
+          .join(","),
+      );
+    }
+  } else if (kind === "clients") {
+    lines.push(
+      [
+        "Added (UTC)",
+        "Stage",
+        "Practice",
+        "Contact",
+        "Email",
+        "Phone",
+        "Specialty",
+        "EHR",
+        "Plan",
+        "Notes",
+      ]
+        .map(cell)
+        .join(","),
+    );
+    for (const c of db ? await listClients(db, 2000) : []) {
+      lines.push(
+        [
+          iso(c.createdAt),
+          c.stage,
+          c.practice,
+          c.contactName,
+          c.email,
+          c.phone,
+          c.specialty,
+          c.ehr,
+          c.plan,
+          c.notes,
         ]
           .map(cell)
           .join(","),

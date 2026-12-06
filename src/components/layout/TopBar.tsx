@@ -1,14 +1,16 @@
 import { Clock, Mail, Phone } from "lucide-react";
 import { site } from "@/data/site";
 
-/** Thin contact strip above the header. Desktop only, so phones keep their space. */
+/** Thin strip above the header: pricing offer on every screen, contact details on desktop. */
 export function TopBar() {
   const item = "inline-flex items-center gap-2";
   return (
-    <div className="on-dark bg-primary text-background hidden text-sm lg:block">
-      <div className="mx-auto flex h-10 max-w-[1760px] items-center justify-between px-5">
-        <p className="text-background/85">Medical billing for practices across the United States</p>
-        <ul className="flex items-center gap-6">
+    <div className="on-dark bg-primary text-background text-sm">
+      <div className="mx-auto flex h-10 max-w-[1760px] items-center justify-center px-5 lg:justify-between">
+        <p className="font-semibold">
+          Medical Billing Starting @ <span className="text-highlight">2.99%</span>
+        </p>
+        <ul className="hidden items-center gap-6 lg:flex">
           <li className={item}>
             <Clock aria-hidden="true" className="text-highlight size-4" />
             {site.hours.text}

@@ -8,11 +8,13 @@ import { ServicesCarousel } from "./ServicesCarousel";
 /** All services in a centered-focus carousel. Each card links to its own page. */
 export function ServicesShowcase() {
   return (
-    <section className="bg-background overflow-hidden pt-4 pb-20 md:pt-8 md:pb-28">
+    <section className="bg-canvas overflow-hidden pt-4 pb-20 md:pt-8 md:pb-28">
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
+            <h2 className="text-primary text-h2 mb-3 font-semibold">Our Services</h2>
             <SectionHeading
+              as="h3"
               title="Everything your practice needs to get paid"
               description="From the first eligibility check to the final payment, we cover every step of your revenue cycle."
             />

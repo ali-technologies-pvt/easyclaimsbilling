@@ -1,12 +1,9 @@
-import { FadeImage } from "@/components/ui/FadeImage";
 import { Section } from "@/components/ui/Section";
-import { images } from "@/data/images";
 import { keyBenefits } from "@/data/home";
 import { tintAt } from "@/lib/utils";
 
 /** Six benefits of outsourcing, on pastel cards with a photo banner above. */
 export function KeyBenefits() {
-  const photo = images.homeCta;
   return (
     <Section tone="background">
       <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
@@ -18,18 +15,6 @@ export function KeyBenefits() {
           hours back for your patients.
         </p>
       </div>
-
-      {photo.src && (
-        <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-3xl md:mt-12 md:rounded-[2.25rem]">
-          <FadeImage
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            className="object-cover"
-          />
-        </div>
-      )}
 
       <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {keyBenefits.map((item, i) => (

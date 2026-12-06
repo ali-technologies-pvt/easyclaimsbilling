@@ -85,7 +85,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<Params
     {
       question: "How quickly can we get started?",
       answer:
-        "Most practices are set up within a few weeks. Begin with a free billing analysis and we will show you where claims are being held up and what to fix first.",
+        "Most practices are set up within a few days. Begin with a free billing analysis and we will show you where claims are being held up and what to fix first.",
     },
   ];
 

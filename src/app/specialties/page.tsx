@@ -39,7 +39,7 @@ export default function SpecialtiesPage() {
         crumbs={[{ label: "Specialties" }]}
         title="Billing that speaks your specialty"
         intro="Every specialty has its own codes, rules and payer habits. Search for yours and see how we keep claims clean and payments on time."
-        image={images.aboutHero}
+        image={images.specialtiesHero}
       />
       <Section tone="surface">
         <Suspense fallback={<div className="min-h-96" />}>

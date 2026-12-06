@@ -7,8 +7,6 @@ export const priorAuthorization: ServiceContent = {
     "We handle prior authorization requests, follow-ups and appeals so your patients get care without delays and your claims are not denied for missing approval.",
   heroIntro:
     "Waiting on an insurer's approval should not hold up a patient's care. We manage prior authorizations from request to answer, so your team can get back to patients.",
-  heroImage: "aboutTeam",
-  overviewImage: "blogDefault",
   overviewHeading: "Approvals handled, so care is never delayed",
   overview: [
     "A prior authorization is permission from the insurer before a service, test or medicine is provided. Without it, the claim can be denied, even when the care was needed.",

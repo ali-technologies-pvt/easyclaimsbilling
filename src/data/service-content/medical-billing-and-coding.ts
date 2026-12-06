@@ -7,8 +7,6 @@ export const medicalBillingAndCoding: ServiceContent = {
     "Accurate coding and careful claim submission that cut rejections and speed up payment. Learn how Easyclaims Billing keeps your claims clean.",
   heroIntro:
     "Every claim starts with the right codes. We turn your visit notes into accurate codes and clean claims, so payers say yes the first time.",
-  heroImage: "megaMenuFeatured",
-  overviewImage: "blogDefault",
   overviewHeading: "Right codes in, faster payments out",
   overview: [
     "Medical coding is the translation of what happened in the exam room into short codes that insurers understand. One wrong digit can mean a rejected claim or a lower payment.",
@@ -66,7 +64,7 @@ export const medicalBillingAndCoding: ServiceContent = {
   stats: [
     { value: 98, suffix: "%", label: "Claims accepted on first submission", isSample: true },
     { value: 24, suffix: " hrs", label: "To resolve a simple rejection", isSample: true },
-    { value: 2, suffix: " days", label: "From visit to claim sent", isSample: true },
+    { value: 24, suffix: " hours", label: "From visit to claim sent", isSample: true },
   ],
   whoFor: [
     {
@@ -95,7 +93,7 @@ export const medicalBillingAndCoding: ServiceContent = {
     {
       question: "Who does the coding?",
       answer:
-        "Trained coders who work in your specialty. They know the common procedures and the payer rules that apply to them.",
+        "Certified Professional Coders (CPC) who work in your specialty. They know the common procedures and the payer rules that apply to them.",
     },
     {
       question: "What happens if a note is unclear?",
@@ -104,8 +102,7 @@ export const medicalBillingAndCoding: ServiceContent = {
     },
     {
       question: "How quickly do you send claims?",
-      answer:
-        "Most clean claims go out within two business days of receiving the visit notes. Faster is possible for urgent cases.",
+      answer: "Within 24 hours of receiving the visit notes. Faster is possible for urgent cases.",
     },
     {
       question: "Do you handle rejected claims too?",

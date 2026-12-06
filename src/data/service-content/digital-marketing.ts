@@ -7,8 +7,6 @@ export const digitalMarketing: ServiceContent = {
     "Help local patients find your practice online. Easyclaims Billing offers website, local search and reputation support built for healthcare providers.",
   heroIntro:
     "A full schedule is the first step to healthy revenue. We help patients in your area find your practice, trust it, and book a visit.",
-  heroImage: "megaMenuFeatured",
-  overviewImage: "aboutHero",
   overviewHeading: "Fill your schedule with the right patients",
   overview: [
     "Most new patients start with a search on their phone. They look for a provider nearby, read a few reviews, and glance at a website. If your practice is hard to find, they call someone else.",

@@ -2,11 +2,16 @@ import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { images } from "@/data/images";
+import type { ImageEntry } from "@/data/images";
 import type { ServiceContent } from "@/data/service-content";
 
-export function ServiceOverview({ content }: { content: ServiceContent }) {
-  const image = images[content.overviewImage];
+export function ServiceOverview({
+  content,
+  image,
+}: {
+  content: ServiceContent;
+  image: ImageEntry;
+}) {
   return (
     <Section tone="background">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">

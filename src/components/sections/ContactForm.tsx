@@ -141,6 +141,7 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
                     {s.name}
                   </option>
                 ))}
+                <option value="Other">Other</option>
               </select>
             </Field>
             <Field

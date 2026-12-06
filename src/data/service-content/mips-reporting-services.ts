@@ -7,8 +7,6 @@ export const mipsReportingServices: ServiceContent = {
     "Meet MIPS requirements without the stress. Easyclaims Billing tracks measures, submits your data and helps you avoid Medicare payment penalties.",
   heroIntro:
     "Medicare's quality program can raise or lower your payments each year. We track the measures, submit your data on time, and help you protect your reimbursement.",
-  heroImage: "aboutTeam",
-  overviewImage: "homeWhy",
   overviewHeading: "Stay on top of MIPS without losing your weekends",
   overview: [
     "MIPS, the Merit-based Incentive Payment System, is a Medicare program that scores providers on quality, cost, improvement activities and technology use. The score affects future Medicare payments.",

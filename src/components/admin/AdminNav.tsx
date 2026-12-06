@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, LayoutDashboard, Mail, Radio, Settings } from "lucide-react";
+import { Briefcase, Inbox, LayoutDashboard, Mail, Radio, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "/admin/clients", label: "Clients", icon: Briefcase },
   { href: "/admin/visitors", label: "Visitors", icon: Radio },
   { href: "/admin/subscribers", label: "Subscribers", icon: Mail },
   { href: "/admin/settings", label: "Settings", icon: Settings },
@@ -44,7 +45,7 @@ export function AdminNav({ variant }: { variant: "top" | "bottom" }) {
   return (
     <nav
       aria-label="Admin"
-      className="border-border bg-background fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="border-border bg-background fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {items.map(({ href, label, icon: Icon, exact }) => (
         <Link
@@ -52,7 +53,7 @@ export function AdminNav({ variant }: { variant: "top" | "bottom" }) {
           href={href}
           aria-current={active(href, exact) ? "page" : undefined}
           className={cn(
-            "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-medium",
+            "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.625rem] font-medium",
             active(href, exact) ? "text-primary" : "text-text-muted",
           )}
         >

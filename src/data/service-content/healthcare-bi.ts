@@ -7,8 +7,6 @@ export const healthcareBi: ServiceContent = {
     "Turn billing data into clear dashboards and simple reports. Easyclaims Billing helps practice owners see collections, denials and trends at a glance.",
   heroIntro:
     "Your billing system holds the answers to most business questions, but they are buried in reports. We turn that data into clear pictures you can act on.",
-  heroImage: "aboutTeam",
-  overviewImage: "blogDefault",
   overviewHeading: "See your practice's numbers without digging for them",
   overview: [
     "Business intelligence, or BI, simply means using data to make better decisions. For a practice, that could be spotting which payer pays slowest or which service earns the most.",

@@ -26,7 +26,7 @@ export function Hero() {
           <div className="lg:col-span-6">
             <MaskedLines
               delay={0.1}
-              lines={["Get paid faster,", "with fewer denials."]}
+              lines={["Get paid faster,", "with less denials."]}
               className="text-primary text-[clamp(2.5rem,1.1rem+3.6vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
             />
             <p

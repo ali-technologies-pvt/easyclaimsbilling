@@ -40,7 +40,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         title="Let us talk about your practice"
         intro="Questions about billing, pricing or switching? Send a message or call. A real person replies within one business day."
-        image={images.heroInset}
+        image={images.contactHero}
         actions={false}
       />
       <Section tone="background" className="pt-12 md:pt-16">
@@ -71,9 +71,6 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-text-muted mt-8 text-sm">
-              Contact details are placeholders until the real ones are added.
-            </p>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.1}>
             <div className="border-border bg-background shadow-soft rounded-3xl border p-6 sm:p-8">

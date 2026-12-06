@@ -21,42 +21,82 @@ const entry = (alt: string, width = 1200, height = 900, src: string | null = nul
 });
 
 export const images = {
-  megaMenuFeatured: entry(
-    "A doctor talking with a patient in a bright clinic office",
-    2000,
-    1125,
-    "/images/services/consult-clinic.webp",
-  ),
+  // Home hero: both photos are used only here.
   homeHero: entry(
+    "A smiling doctor in a white coat with a stethoscope and arms crossed",
+    552,
+    618,
+    "/images/hero/doctor-stethoscope.webp",
+  ),
+  heroInset: entry(
+    "A doctor talking with an older patient across a table",
+    1067,
+    1600,
+    "/images/hero/home-hero.webp",
+  ),
+  // Rest of the home page
+  homeWhy: entry(
     "A smiling nurse in navy scrubs with her arms crossed",
     1500,
     2073,
     "/images/hero/nurse-portrait.webp",
   ),
-  homeWhy: entry(
-    "Two clinicians reviewing information together on a tablet",
-    1800,
-    1277,
-    "/images/about/team-tablet.webp",
+  homeFull: entry(
+    "A smiling doctor in a white coat talking with two patients",
+    1600,
+    1067,
+    "/images/cta/smiling-provider.webp",
   ),
-  homeResults: entry(
+  missionBand: entry(
+    "A doctor with a laptop talking with a patient at his desk",
+    2400,
+    1200,
+    "/images/about/consult-wide.webp",
+  ),
+  // Menus and other pages
+  megaMenuFeatured: entry(
+    "A doctor with a mother and her daughter in a bright clinic",
+    1200,
+    800,
+    "/images/services/provider-with-family.webp",
+  ),
+  servicesHero: entry(
     "A doctor in a white coat speaking with a patient at a desk",
     2000,
     1125,
     "/images/services/consult-doctor.webp",
   ),
-  homeCta: entry(
+  specialtiesHero: entry(
+    "A doctor in a white coat writing notes at a bright desk",
+    1400,
+    1400,
+    "/images/about/provider-notes.webp",
+  ),
+  aboutHero: entry(
     "A doctor in conversation with a patient in a clinic office",
     2000,
     1125,
     "/images/services/consult-clinic.webp",
   ),
-  heroInset: entry(
-    "A doctor in conversation with a patient in a clinic office",
+  contactHero: entry(
+    "A nurse and an older patient smiling while they review a tablet together",
     2000,
-    1125,
-    "/images/services/consult-clinic.webp",
+    987,
+    "/images/about/wide-home-visit.webp",
   ),
+  faqsHero: entry(
+    "Two clinicians reviewing information together on a tablet",
+    1800,
+    1277,
+    "/images/about/team-tablet.webp",
+  ),
+  blogDefault: entry(
+    "A calculator and stethoscope on a clean white desk",
+    1400,
+    934,
+    "/images/blog/calculator-stethoscope.webp",
+  ),
+  // Blog post covers
   svcMonitor: entry(
     "A clinician holding a tablet beside a colleague",
     1800,
@@ -75,29 +115,11 @@ export const images = {
     1333,
     "/images/services/dental-visit.webp",
   ),
-  missionBand: entry(
-    "A dental hygienist smiling while treating a relaxed patient",
-    2400,
-    1200,
-    "/images/about/dental-wide.webp",
-  ),
-  aboutHero: entry(
+  homeResults: entry(
     "A doctor in a white coat speaking with a patient at a desk",
     2000,
     1125,
     "/images/services/consult-doctor.webp",
-  ),
-  aboutTeam: entry(
-    "A doctor in conversation with a patient in a clinic office",
-    2000,
-    1125,
-    "/images/services/consult-clinic.webp",
-  ),
-  blogDefault: entry(
-    "A clinician holding a tablet beside a colleague",
-    1800,
-    1200,
-    "/images/services/tablet-closeup.webp",
   ),
   testimonialT1: entry("Portrait of a practice manager", 400, 400, "/images/testimonials/t1.webp"),
   testimonialT2: entry(

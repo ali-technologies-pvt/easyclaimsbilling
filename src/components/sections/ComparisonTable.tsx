@@ -17,7 +17,7 @@ export function ComparisonTable() {
         <div className="bg-primary text-background hidden grid-cols-[1fr_1.4fr_1.4fr] gap-4 px-6 py-4 text-sm font-semibold md:grid">
           <span>What matters</span>
           <span>In-house team</span>
-          <span>Easyclaims Billing</span>
+          <span>Easyclaims Billing LLC</span>
         </div>
         <ul className="bg-background divide-border divide-y">
           {comparison.rows.map((row) => (

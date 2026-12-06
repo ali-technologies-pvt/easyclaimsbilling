@@ -1,5 +1,4 @@
 import type { Faq } from "@/data/faqs";
-import type { ImageKey } from "@/data/images";
 import type { Stat } from "@/data/home";
 
 export type ServiceFeature = { title: string; text: string };
@@ -13,8 +12,6 @@ export type ServiceContent = {
   /** 140 to 160 characters. */
   seoDescription: string;
   heroIntro: string;
-  heroImage: ImageKey;
-  overviewImage: ImageKey;
   overviewHeading: string;
   /** Plain-language paragraphs. */
   overview: string[];

@@ -9,7 +9,7 @@ import { site } from "@/data/site";
 
 /** Text with a six-item list on one side and a rounded photo on the other. */
 export function FullService() {
-  const photo = images.homeWhy;
+  const photo = images.homeFull;
   return (
     <Section tone="mint">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">

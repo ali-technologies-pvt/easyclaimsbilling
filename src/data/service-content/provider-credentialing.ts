@@ -7,8 +7,6 @@ export const providerCredentialing: ServiceContent = {
     "We handle provider credentialing and payer enrollment from application to approval, so your providers start seeing insured patients without long delays.",
   heroIntro:
     "A new provider cannot bill an insurer until that insurer approves them. We manage the paperwork and the follow-up, so approval comes sooner and nobody loses income waiting.",
-  heroImage: "aboutTeam",
-  overviewImage: "homeWhy",
   overviewHeading: "Get providers approved without the paperwork stress",
   overview: [
     "Credentialing is how an insurance company checks a provider's license, training and history before allowing them into its network. Enrollment is the step that sets up billing under that contract.",

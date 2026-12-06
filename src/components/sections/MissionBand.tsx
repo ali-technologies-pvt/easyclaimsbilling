@@ -22,7 +22,7 @@ export function MissionBand() {
   if (!images.missionBand.src) return null;
 
   return (
-    <section ref={ref} className="bg-background relative h-[190vh]">
+    <section ref={ref} className="bg-canvas relative h-[190vh]">
       <div className="on-dark text-background sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         <motion.div
           className="rounded-panel absolute inset-0 overflow-hidden"
