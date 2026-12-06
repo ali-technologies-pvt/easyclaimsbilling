@@ -80,9 +80,10 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
           aria-label="Request a free billing analysis"
         >
           <div className="grid gap-x-5 sm:grid-cols-2">
-            <Field id="cf-name" label="Your name" error={errors.name?.message}>
+            <Field id="cf-name" required label="Your name" error={errors.name?.message}>
               <input
                 id="cf-name"
+                aria-required="true"
                 autoComplete="name"
                 aria-invalid={errors.name ? true : undefined}
                 aria-describedby={`cf-name-error`}
@@ -90,9 +91,10 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
                 {...register("name")}
               />
             </Field>
-            <Field id="cf-email" label="Work email" error={errors.email?.message}>
+            <Field id="cf-email" required label="Work email" error={errors.email?.message}>
               <input
                 id="cf-email"
+                aria-required="true"
                 type="email"
                 autoComplete="email"
                 aria-invalid={errors.email ? true : undefined}
@@ -112,9 +114,10 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
                 {...register("phone")}
               />
             </Field>
-            <Field id="cf-practice" label="Practice name" error={errors.practice?.message}>
+            <Field id="cf-practice" required label="Practice name" error={errors.practice?.message}>
               <input
                 id="cf-practice"
+                aria-required="true"
                 autoComplete="organization"
                 aria-invalid={errors.practice ? true : undefined}
                 aria-describedby="cf-practice-error"
@@ -173,6 +176,13 @@ export function ContactForm({ endpoint = "/api/contact" }: { endpoint?: string }
               {...register("website")}
             />
           </div>
+
+          <p className="text-text-muted text-small mb-4">
+            <span aria-hidden="true" className="text-danger">
+              *
+            </span>{" "}
+            Required field
+          </p>
 
           <Turnstile onToken={setToken} resetKey={checks} />
 

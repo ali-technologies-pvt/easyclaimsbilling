@@ -115,7 +115,10 @@ export function ClientForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className={label} htmlFor="practice">
-            Practice name
+            Practice name{" "}
+            <span aria-hidden className="text-danger">
+              *
+            </span>
           </label>
           <input
             id="practice"
@@ -129,7 +132,10 @@ export function ClientForm({
         </div>
         <div>
           <label className={label} htmlFor="contactName">
-            Contact person
+            Contact person{" "}
+            <span aria-hidden className="text-danger">
+              *
+            </span>
           </label>
           <input
             id="contactName"
@@ -143,7 +149,10 @@ export function ClientForm({
         </div>
         <div>
           <label className={label} htmlFor="email">
-            Email
+            Email{" "}
+            <span aria-hidden className="text-danger">
+              *
+            </span>
           </label>
           <input
             id="email"

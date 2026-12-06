@@ -13,16 +13,26 @@ type FieldProps = {
   label: string;
   error?: string;
   optional?: boolean;
+  /** Shows a red asterisk after the label. */
+  required?: boolean;
   className?: string;
   children: ReactNode;
 };
 
 /** Label, control and inline error message with the right aria wiring. */
-export function Field({ id, label, error, optional, className, children }: FieldProps) {
+export function Field({ id, label, error, optional, required, className, children }: FieldProps) {
   return (
     <div className={cn("mb-4", className)}>
       <label htmlFor={id} className="text-small text-primary mb-1.5 block font-semibold">
         {label}
+        {required && (
+          <>
+            <span aria-hidden="true" className="text-danger ml-0.5">
+              *
+            </span>
+            <span className="sr-only"> (required)</span>
+          </>
+        )}
         {optional && <span className="text-text-muted font-normal"> (optional)</span>}
       </label>
       {children}

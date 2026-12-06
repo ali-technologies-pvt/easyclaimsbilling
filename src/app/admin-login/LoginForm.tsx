@@ -47,7 +47,10 @@ export function LoginForm() {
     <form onSubmit={submit} className="mt-6 space-y-4">
       <div>
         <label htmlFor="username" className="text-text mb-1.5 block text-sm font-semibold">
-          Username
+          Username{" "}
+          <span aria-hidden className="text-danger">
+            *
+          </span>
         </label>
         <input
           id="username"
@@ -60,7 +63,10 @@ export function LoginForm() {
       </div>
       <div>
         <label htmlFor="password" className="text-text mb-1.5 block text-sm font-semibold">
-          Password
+          Password{" "}
+          <span aria-hidden className="text-danger">
+            *
+          </span>
         </label>
         <input
           id="password"

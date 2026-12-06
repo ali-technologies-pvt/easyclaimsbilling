@@ -76,13 +76,14 @@ export function NewsletterForm() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="flex-1">
                 <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
+                  Email address (required)
                 </label>
                 <input
                   id="newsletter-email"
                   type="email"
                   autoComplete="email"
-                  placeholder="Your work email"
+                  aria-required="true"
+                  placeholder="Your work email *"
                   aria-invalid={errors.email ? true : undefined}
                   aria-describedby={errors.email ? "newsletter-email-error" : undefined}
                   className="border-border bg-background text-text placeholder:text-text-muted hover:border-secondary/60 focus-visible:border-secondary focus-visible:ring-secondary/25 aria-[invalid=true]:border-danger min-h-12 w-full rounded-full border px-5 transition-[border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:outline-none"
