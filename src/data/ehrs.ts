@@ -18,4 +18,8 @@ export const ehrs: LogoItem[] = [
   { name: "DrChrono", src: "/logos/ehrs/dr.webp", isPlaceholder: false },
   { name: "CareCloud", src: "/logos/ehrs/care-cloud.webp", isPlaceholder: false },
   { name: "CollaborateMD", src: "/logos/ehrs/cm.webp", isPlaceholder: false },
+  { name: "Elation", src: "/logos/ehrs/elation.webp", isPlaceholder: false },
+  { name: "Charm EHR", src: "/logos/ehrs/charm-ehr.webp", isPlaceholder: false },
+  { name: "Unlimited Systems", src: "/logos/ehrs/unlimited-systems.webp", isPlaceholder: false },
+  { name: "CureMD", src: "/logos/ehrs/curemd.webp", isPlaceholder: false },
 ];

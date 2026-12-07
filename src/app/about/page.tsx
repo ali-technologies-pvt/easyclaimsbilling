@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 /** Team profiles stay hidden until the client supplies real names. */
-const showTeam = false;
+const showTeam = true;
 
 const initials = (name: string) =>
   name

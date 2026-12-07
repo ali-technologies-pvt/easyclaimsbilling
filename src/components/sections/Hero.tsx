@@ -73,7 +73,7 @@ export function Hero() {
                 {heroStats.map((stat) => (
                   <li key={stat.label}>
                     <p className="text-2xl leading-none font-semibold sm:text-3xl">
-                      <StatCounter value={stat.value} suffix={stat.suffix} />
+                      <StatCounter value={stat.value} suffix={stat.suffix} once={false} />
                     </p>
                     <p className="text-background/80 mt-1.5 text-xs leading-snug sm:text-sm">
                       {stat.label}

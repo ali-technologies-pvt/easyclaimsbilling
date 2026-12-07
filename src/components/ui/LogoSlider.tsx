@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 import type { LogoItem } from "@/data/payers";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,8 @@ type LogoSliderProps = {
   /** "dark" renders controls for use on a navy band. */
   tone?: "light" | "dark";
   showNames?: boolean;
-  viewAllLabel: string;
+  /** Omit to hide the "view all" button. */
+  viewAllLabel?: string;
 };
 
 /**
@@ -28,24 +29,22 @@ export function LogoSlider({
 }: LogoSliderProps) {
   const track = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const paused = useRef(false);
   const dark = tone === "dark";
 
   useEffect(() => {
     const el = track.current;
-    if (!el) return;
-    const update = () =>
-      setEdge({
-        start: el.scrollLeft <= 4,
-        end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
-      });
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (paused.current || document.hidden) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
+      else {
+        const tile = el.querySelector("li")?.getBoundingClientRect().width ?? 200;
+        el.scrollBy({ left: tile + 16, behavior: "smooth" });
+      }
+    }, 2600);
+    return () => window.clearInterval(id);
   }, []);
 
   const move = (direction: 1 | -1) => {
@@ -81,6 +80,10 @@ export function LogoSlider({
         ref={track}
         aria-label={label}
         data-lenis-prevent
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = false)}
+        onFocus={() => (paused.current = true)}
+        onBlur={() => (paused.current = false)}
         className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-1 pb-1 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => (
@@ -101,29 +104,31 @@ export function LogoSlider({
           type="button"
           className={arrow}
           onClick={() => move(-1)}
-          disabled={edge.start}
+
           aria-label={`Previous ${label.toLowerCase()}`}
         >
           <ChevronLeft aria-hidden="true" className="size-5" />
         </button>
-        <button
-          type="button"
-          onClick={() => dialog.current?.showModal()}
-          className={cn(
-            "text-small inline-flex min-h-12 items-center gap-2 rounded-full border px-5 font-semibold transition-colors duration-200",
-            dark
-              ? "border-background/30 text-background hover:bg-background hover:text-primary"
-              : "border-border bg-background text-primary hover:bg-primary hover:text-background",
-          )}
-        >
-          <LayoutGrid aria-hidden="true" className="size-4" />
-          {viewAllLabel}
-        </button>
+        {viewAllLabel && (
+          <button
+            type="button"
+            onClick={() => dialog.current?.showModal()}
+            className={cn(
+              "text-small inline-flex min-h-12 items-center gap-2 rounded-full border px-5 font-semibold transition-colors duration-200",
+              dark
+                ? "border-background/30 text-background hover:bg-background hover:text-primary"
+                : "border-border bg-background text-primary hover:bg-primary hover:text-background",
+            )}
+          >
+            <LayoutGrid aria-hidden="true" className="size-4" />
+            {viewAllLabel}
+          </button>
+        )}
         <button
           type="button"
           className={arrow}
           onClick={() => move(1)}
-          disabled={edge.end}
+
           aria-label={`Next ${label.toLowerCase()}`}
         >
           <ChevronRight aria-hidden="true" className="size-5" />

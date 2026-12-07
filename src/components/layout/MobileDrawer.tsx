@@ -86,7 +86,7 @@ export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
             transition={slide}
           >
             <div className="border-border flex h-20 shrink-0 items-center justify-between border-b px-5">
-              <Logo className="w-40" />
+              <Logo className="w-44" />
               <button
                 ref={closeRef}
                 type="button"

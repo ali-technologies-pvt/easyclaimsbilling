@@ -24,7 +24,6 @@ export function EhrSection() {
           label="EHR and practice management systems"
           tone="dark"
           showNames
-          viewAllLabel="View all software"
         />
       </Reveal>
     </Section>

@@ -133,7 +133,7 @@ export function Header() {
             />
           </div>
 
-          <Logo priority className="relative w-[9.5rem] lg:w-[11rem]" />
+          <Logo priority className="relative w-[10.5rem] lg:w-[13rem]" />
 
           <nav aria-label="Primary" className="relative hidden lg:block">
             <ul className="flex items-center">

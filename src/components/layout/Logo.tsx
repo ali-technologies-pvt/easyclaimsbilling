@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { site } from "@/data/site";
 
 type LogoProps = {
-  /** `compact` drops the tagline so it stays readable at header size. */
+  /** `full` carries the tagline; `compact` is the same mark without it. */
   variant?: "compact" | "full";
   className?: string;
   priority?: boolean;
@@ -16,7 +16,7 @@ const files = {
 };
 
 /** The owner's logo, linked to the home page. */
-export function Logo({ variant = "compact", className, priority = false }: LogoProps) {
+export function Logo({ variant = "full", className, priority = false }: LogoProps) {
   const file = files[variant];
   return (
     <Link

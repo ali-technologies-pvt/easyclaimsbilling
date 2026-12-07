@@ -3,6 +3,7 @@
 import { FadeImage } from "@/components/ui/FadeImage";
 import { serviceImages } from "@/data/service-images";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -82,7 +83,9 @@ function ServiceSlide({
 
 /** A drag-and-arrow carousel. The centered service is larger and navy, the rest sit back. */
 export function ServicesCarousel({ services }: { services: ServiceSummary[] }) {
-  const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false });
+  const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false }, [
+    Autoplay({ delay: 3200, stopOnInteraction: false, stopOnMouseEnter: true }),
+  ]);
   const [selected, setSelected] = useState(0);
 
   const onSelect = useCallback(() => {

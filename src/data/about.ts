@@ -40,7 +40,7 @@ export const values: Value[] = [
   },
 ];
 
-/** Sample people. Replace with the real team before launch. */
+/** Leadership team. */
 export type TeamMember = { name: string; role: string; bio: string; isSample: boolean };
 
 export const team: TeamMember[] = [
@@ -48,24 +48,24 @@ export const team: TeamMember[] = [
     name: "Amelia Hart",
     role: "Head of Client Success",
     bio: "Amelia makes sure every practice has a clear plan, a named contact and a monthly report that makes sense.",
-    isSample: true,
+    isSample: false,
   },
   {
-    name: "Daniel Okoye",
+    name: "Adam Jeffery",
     role: "Director of Billing Operations",
-    bio: "Daniel leads the claims teams and keeps a close eye on denial trends across payers and specialties.",
-    isSample: true,
+    bio: "Adam leads the claims teams and keeps a close eye on denial trends across payers and specialties.",
+    isSample: false,
   },
   {
-    name: "Priya Nair",
+    name: "Stephanie Jason",
     role: "Lead Certified Coder",
-    bio: "Priya reviews coding for accuracy and trains the team on yearly code and payer policy changes.",
-    isSample: true,
+    bio: "Stephanie reviews coding for accuracy and trains the team on yearly code and payer policy changes.",
+    isSample: false,
   },
   {
-    name: "Samuel Brooks",
+    name: "Zane Alberts",
     role: "Credentialing Manager",
-    bio: "Samuel guides providers through payer enrollment and keeps renewals from slipping through the cracks.",
-    isSample: true,
+    bio: "Zane guides providers through payer enrollment and keeps renewals from slipping through the cracks.",
+    isSample: false,
   },
 ];
