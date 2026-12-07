@@ -10,6 +10,7 @@ import { Logo } from "./Logo";
 import { useScrollLock } from "./SmoothScroll";
 import { mainNav, site } from "@/data/site";
 import { services } from "@/data/services";
+import { specialties } from "@/data/specialties";
 import { cn } from "@/lib/utils";
 
 type MobileDrawerProps = {
@@ -23,7 +24,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const reduce = useReducedMotion();
   const { stop, start } = useScrollLock();
 
@@ -123,13 +124,29 @@ export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
                       </li>
                     );
                   }
+                  const isServices = item.href === "/services";
+                  const expanded = openMenu === item.href;
+                  const panelId = `mobile-menu-${isServices ? "services" : "specialties"}`;
+                  const links = isServices
+                    ? services.map((service) => ({
+                        key: service.slug,
+                        href: `/services/${service.slug}`,
+                        label: service.title,
+                        icon: service.icon,
+                      }))
+                    : specialties.map((specialty) => ({
+                        key: specialty.slug,
+                        href: `/specialties/${specialty.slug}`,
+                        label: specialty.name,
+                        icon: undefined,
+                      }));
                   return (
                     <li key={item.href}>
                       <button
                         type="button"
-                        aria-expanded={servicesOpen}
-                        aria-controls="mobile-services"
-                        onClick={() => setServicesOpen((v) => !v)}
+                        aria-expanded={expanded}
+                        aria-controls={panelId}
+                        onClick={() => setOpenMenu(expanded ? null : item.href)}
                         className={cn(
                           "hover:bg-surface flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-lg font-semibold transition-colors",
                           active ? "text-accent" : "text-primary",
@@ -140,12 +157,12 @@ export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
                           aria-hidden="true"
                           className={cn(
                             "ease-out-soft size-5 transition-transform duration-300",
-                            servicesOpen && "rotate-180",
+                            expanded && "rotate-180",
                           )}
                         />
                       </button>
-                      <div id="mobile-services" hidden={!servicesOpen}>
-                        {servicesOpen && (
+                      <div id={panelId} hidden={!expanded}>
+                        {expanded && (
                           <motion.ul
                             initial={reduce ? false : { opacity: 0, y: -8 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -154,25 +171,27 @@ export function MobileDrawer({ open, onClose, pathname }: MobileDrawerProps) {
                           >
                             <li>
                               <Link
-                                href="/services"
+                                href={item.href}
                                 onClick={onClose}
                                 className="text-accent hover:bg-surface flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-semibold"
                               >
-                                All services
+                                {isServices ? "All services" : "All specialties"}
                               </Link>
                             </li>
-                            {services.map((service) => (
-                              <li key={service.slug}>
+                            {links.map((link) => (
+                              <li key={link.key}>
                                 <Link
-                                  href={`/services/${service.slug}`}
+                                  href={link.href}
                                   onClick={onClose}
                                   className="text-text hover:bg-surface flex min-h-11 items-center gap-3 rounded-lg px-3 text-[0.9375rem] transition-colors"
                                 >
-                                  <Icon
-                                    name={service.icon}
-                                    className="text-secondary size-4 shrink-0"
-                                  />
-                                  {service.title}
+                                  {link.icon && (
+                                    <Icon
+                                      name={link.icon}
+                                      className="text-secondary size-4 shrink-0"
+                                    />
+                                  )}
+                                  {link.label}
                                 </Link>
                               </li>
                             ))}
